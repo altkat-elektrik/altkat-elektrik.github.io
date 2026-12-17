@@ -812,8 +812,8 @@ function see(n){
 }
 function hinge(g){
  const leaves=Q.lidsB[groups[g].kapak]||[],start=performance.now(),end=lids[g]?1:0
- let from=leaves.map(l=>l.pivot.rotation.y)
- function next(now){let t=Math.min(1,(now-start)/250);leaves.forEach(({pivot,sign},j)=>pivot.rotation.y=from[j]+(sign*end*(g==="CD"?1.15:1.396)-from[j])*t);render(true);if(t<1)requestAnimationFrame(next)}
+ let from=leaves.map(l=>l.axis?l.pivot.position[l.axis]:l.pivot.rotation.y)
+ function next(now){let t=Math.min(1,(now-start)/250);leaves[0]?.reveal?.(end?t:1-t);leaves.forEach(({pivot,sign,axis,travel},j)=>axis?pivot.position[axis]=from[j]+(travel*end-from[j])*t:pivot.rotation.y=from[j]+(sign*end*(g==="CD"?1.15:1.396)-from[j])*t);render(true);if(t<1)requestAnimationFrame(next)}
  requestAnimationFrame(next)
 }
 function toggle(g){if(groups[g].tetik==='kapak'){lids[g]=!lids[g];state[g]=+lids[g];hinge(g);clearTimeout(auto[g]);if(lids[g])auto[g]=setTimeout(()=>{if(lids[g]){toggle(g);ui()}},6000)}else state[g]=state[g]?0:(dim[g]||100)/100}
@@ -1083,7 +1083,7 @@ cv.onpointerup=e=>{if(Q.orbit)return;
  if(!n&&k&&!near){
  let g=Q.pickLeaf(x,y),l=g&&S.gruplar.find(o=>o.kapak===g)
  if(g==='Kahve')return act('coffee');if(l){let m=ns[l.armaturler[0]];if(m.oda===room){
- if(previousHover===m&&Math.hypot(m.x+cam.position.x,m.y+cam.position.z)<250)return act('lid:'+l.id)
+ if((previousHover===m||Q.lidsB[g]?.[0]?.axis)&&Math.hypot(m.x+cam.position.x,m.y+cam.position.z)<250)return act('lid:'+l.id)
  hover=m;overlay();return msg(label(m)+' · kapağı açmak için yaklaş ve tekrar dokun')}}}
  if(n&&groups[n.grup]?.tetik==='kapak'&&Math.hypot(n.x+cam.position.x,n.y+cam.position.z)>250)return msg('Kapağa yaklaş')
  if(n?.tur==='termostat'){let i=+n.id-329;hot=heat&&hot===i?0:i;heat=!!hot;ui();render(true);return}

@@ -3779,14 +3779,14 @@
       "id": "213",
       "oda": "Çamaşır",
       "tur": "Işık",
-      "ad": "Çamaşır dolabı",
+      "ad": "Çamaşır üst sürgü",
       "x": 188,
-      "y": 732.75,
+      "y": 731.25,
       "z": 202,
       "yuz": "dolap iç",
       "durum": "yeni",
       "eskiYer": null,
-      "gerekce": "Bağımsız düşük ışık veya dolap içi",
+      "gerekce": "Sürgü açılınca iç ışık yanar.",
       "devre": "AY4",
       "grup": "CD",
       "hamZ": 210,
@@ -3801,7 +3801,7 @@
         },
         "kayma": {
           "x": 188,
-          "y": 27.5,
+          "y": 26.0,
           "z": 202
         },
         "kenar2": {
@@ -3814,17 +3814,17 @@
       "id": "214",
       "oda": "Çocuk",
       "tur": "Işık",
-      "ad": "Çocuk dolabı",
+      "ad": "Çocuk sürgülü dolap",
       "x": 240,
       "y": 1150,
-      "z": 255,
+      "z": 252,
       "yuz": "dolap iç",
       "durum": "yeni",
       "eskiYer": null,
-      "gerekce": "Bağımsız düşük ışık veya dolap içi",
+      "gerekce": "Sürgü açılınca iç ışık yanar.",
       "devre": "AY6",
       "grup": "GD",
-      "hamZ": 263,
+      "hamZ": 260,
       "secenek": "AB",
       "tetik": "kapak",
       "bag": {
@@ -3837,7 +3837,7 @@
         "kayma": {
           "x": 240,
           "y": 1150,
-          "z": 255
+          "z": 252
         }
       },
       "metre": 2.0092
@@ -3846,17 +3846,17 @@
       "id": "215",
       "oda": "Ebeveyn",
       "tur": "Işık",
-      "ad": "Gardırop",
-      "x": 680,
-      "y": 1160,
-      "z": 255,
+      "ad": "Gardırop ilk sürgü",
+      "x": 654,
+      "y": 1168.5,
+      "z": 252,
       "yuz": "dolap iç",
       "durum": "yeni",
       "eskiYer": null,
-      "gerekce": "Bağımsız düşük ışık veya dolap içi",
+      "gerekce": "Sürgü açılınca iç ışık yanar.",
       "devre": "AY8",
       "grup": "ED",
-      "hamZ": 263,
+      "hamZ": 260,
       "secenek": "AB",
       "tetik": "kapak",
       "bag": {
@@ -3867,9 +3867,9 @@
           "z": null
         },
         "kayma": {
-          "x": 680,
-          "y": 1160,
-          "z": 255
+          "x": 654,
+          "y": 1168.5,
+          "z": 252
         }
       },
       "metre": 2.91
@@ -6446,7 +6446,7 @@
     },
     {
       "id": "CD",
-      "ad": "Çamaşır dolabı",
+      "ad": "Çamaşır sürgüsü",
       "armaturler": [
         "213"
       ],
@@ -6456,7 +6456,7 @@
     },
     {
       "id": "GD",
-      "ad": "Çocuk dolabı",
+      "ad": "Çocuk sürgüsü",
       "armaturler": [
         "214"
       ],
@@ -6466,7 +6466,7 @@
     },
     {
       "id": "ED",
-      "ad": "Gardırop",
+      "ad": "Gardırop sürgüsü",
       "armaturler": [
         "215"
       ],

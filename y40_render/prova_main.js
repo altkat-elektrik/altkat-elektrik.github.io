@@ -167,12 +167,19 @@ scene.add(furn,heat,air,plantRoom,electrics);air.add(split)
 let blocks=[],lines=[],shades=[],batch=new Map()
 function mesh(geo,m,x,y,z,parent=root,cast=true){if(qaTag)qaParts.set(geo,[[qaTag,0,geo.attributes.position.count]]);let o=new T.Mesh(geo,m);o.position.set(-x,z,-y);o.castShadow=cast&&!m.transparent&&m!==led;o.receiveShadow=true;parent.add(o);return o}
 function block(b){if(b[4]<173&&b[5]>12)blocks.push(b);if(b[4]<45&&b[5]>9)shades.push(b)}
+const boxTemplates=new Map()
 function box(b,m=wall,hit=false,rad=0,parent=root){let [a,c,d,e,f,h]=b,w=c-a,l=e-d,z=h-f;if(Math.min(w,l,z)<=0)return;if(hit)block(b)
 if(rehearsal&&m===sage&&rad===.17&&rehearsal.gruplar.some(g=>g.kapak===qaTag)&&z>30){
  parent=leafB(qaTag,parent,a,d,w<l?-1:qaTag.includes('Çamaşır')?-1:1)
 }
 if(!rad&&Math.min(w,l,z)>1.1&&[sage,oak,linen,stone,white].includes(m))rad=.17
-let geo=rad?new RoundedBoxGeometry(w,z,l,rad<.35?1:3,rad):new T.BoxGeometry(w,z,l).toNonIndexed()
+const key=[w,z,l,rad].join('/')
+let proto=boxTemplates.get(key)
+if(!proto){
+ proto=rad?new RoundedBoxGeometry(w,z,l,rad<.35?1:3,rad):new T.BoxGeometry(w,z,l).toNonIndexed()
+ boxTemplates.set(key,proto)
+}
+let geo=new T.BufferGeometry().copy(proto)
 if(m===sage&&Math.min(w,l)<=2.1&&Math.max(w,l)>13&&z>10){
  let a=geo.attributes.position,uv=geo.attributes.uv
  for(let i=0;i<a.count;i++)uv.setXY(i,w<l?a.getZ(i):a.getX(i),a.getY(i))
@@ -186,10 +193,12 @@ if(!m.transparent){qaNames.set(geo,qaTag);let key=parent.id+'_'+m.id;if(!batch.h
 return mesh(geo,m,(a+c)/2,(d+e)/2,(f+h)/2,parent)}
 function cylinder(x,y,z,r,h,m,parent=root,rt=r){return mesh(new T.CylinderGeometry(rt,r,h,32),m,x,y,z+h/2,parent)}
 function sphere(x,y,z,w,l,h,m,parent=root){let o=mesh(new T.SphereGeometry(1,20,12),m,x,y,z,parent);o.scale.set(w,l,h);return o}
-function floor(k,x,X,y,Y){let c=document.createElement('canvas');c.width=2048;c.height=2048;let a=c.getContext('2d'),w=k?256:512,h=k?256:1024;a.scale(2,2)
+const floorMaps=new Map()
+function floor(k,x,X,y,Y){if(!floorMaps.has(k)){let c=document.createElement('canvas');c.width=2048;c.height=2048;let a=c.getContext('2d'),w=k?256:512,h=k?256:1024;a.scale(2,2)
 for(let i=0;i<1024;i+=w)for(let j=0;j<1024;j+=h){a.fillStyle=k?'#eee8d9':'#d8d0bf';a.fillRect(i,j,w,h);a.strokeStyle=k?'#c7bfb1':'#b6ae9f';a.lineWidth=k?2.56:1.7;a.strokeRect(i,j,w,h)}
 if(k)for(let i=0;i<=1024;i+=w)for(let j=0;j<=1024;j+=h){a.save();a.translate(i,j);a.rotate(pi/4);a.fillStyle='#879e80';a.fillRect(-13.58,-13.58,27.16,27.16);a.restore()}
-let t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set((X-x)/(k?80:120),(Y-y)/(k?80:120));t.offset.set(-X/(k?80:120),y/(k?80:120));t.colorSpace=T.SRGBColorSpace;t.anisotropy=r.capabilities.getMaxAnisotropy();let m=mat(0xffffff,t,.56);surface(m,'marble_01',105,.23,.08,.47,'floor');let geo=new T.PlaneGeometry(X-x,Y-y,y===689?260:1,y===689?73:1)
+floorMaps.set(k,new T.CanvasTexture(c))}
+let t=floorMaps.get(k).clone();t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set((X-x)/(k?80:120),(Y-y)/(k?80:120));t.offset.set(-X/(k?80:120),y/(k?80:120));t.colorSpace=T.SRGBColorSpace;t.anisotropy=r.capabilities.getMaxAnisotropy();let m=mat(0xffffff,t,.56);surface(m,'marble_01',105,.23,.08,.47,'floor');let geo=new T.PlaneGeometry(X-x,Y-y,y===689?260:1,y===689?73:1)
 if(y===(D3.a0+D3.a1)/2){let p=geo.attributes.position;for(let i=0;i<p.count;i++){let d=Math.max(Math.abs((X+x)/2-p.getX(i)-126),Math.abs((y+Y)/2+p.getY(i)-755));p.setZ(i,Math.min(0,(d-55)*.01))}geo.computeVertexNormals()}
 mesh(geo,m,(x+X)/2,(y+Y)/2,0,scene,false).rotation.x=-pi/2}
 floor(true,-1,376,-1,((D1.a0+D1.a1)/2));floor(true,-1,((D2.a0+D2.a1)/2),((D1.a0+D1.a1)/2),((D3.a0+D3.a1)/2));floor(false,376,879,-52,((D1.a0+D1.a1)/2));floor(false,((D2.a0+D2.a1)/2),519,((D1.a0+D1.a1)/2),((D3.a0+D3.a1)/2));floor(false,0,519,((D3.a0+D3.a1)/2),834);floor(false,0,879,834,1150);floor(false,0,309+westX,1150,1254);floor(false,497.5+bathX,879,1150,1254)
@@ -1031,15 +1040,85 @@ glb('kanepe_melaina_131',[740,820,314.2,458,0,88],pi/2,olive)
 root=tvCover;plant(647,400,42,.78);root=furn;plant(79,640+northDelta,89,1);plant((529+bedX),1107,85,.8);plant(586,854,51,.7)
 // Gardıroplar
 const childCloset=new T.Group();furn.add(childCloset)
-for(let [z,h] of [[0,208],[208,255]]){
-qaTag='Çocuk gardırop';root=childCloset
-cabinet([234,292,1034.08,1235,z,h],4,'e');if(!z)block([232,234,1034.08,1235,0,208]);root=furn
-
-qaTag='Gardırop';cabinet([563,854,1162.5,1235,z,h],6)
-cabinet([515,563,1154,1235,z,h===255?269:h],1)}
-box([515,560,1153,1163,0,268],sage)
-qaTag='Çocuk gardırop';box([232,292,1034.08,1235,255,269],sage)
-qaTag='Gardırop';box([563,854,1162.5,1235,255,269],sage)
+const slidesY40=[]
+function wardrobe(name,face,start,end,front,depth,z,h,count,base=furn){
+ // Kapalı cephelerin arkasındaki rafları ilk harekette bir kez hazırla.
+ const inside=new T.Group(),contents=[]
+ base.add(inside)
+ function reveal(v){
+  if(v>0&&contents.length){
+   for(const build of contents)build()
+   contents.length=0
+   for(const [key,[parent,m,geos]] of batch)if(parent===inside){
+    mesh(mergeGeometries(geos),m,0,0,0,inside)
+    batch.delete(key)
+   }
+   boxTemplates.clear()
+  }
+  inside.visible=v>0
+ }
+ const child=face==='e',wash=face==='n',parent=face==='s',w=end-start
+ const thick=wash?1:1.6,gap=wash?1.4:1.3,d=2*thick+gap+.8,back=depth-.8
+ const leaf=(w-.4+2.4*(count-1))/count,pitch=leaf-2.4
+ const rect=(l,r,a,b,t,u)=>child?[front+a,front+b,start+l,start+r,t,u]:[start+l,start+r,...(wash?[front-b,front-a]:[front+a,front+b]),t,u]
+ function panel(l,r,a,b,t,u,m,g=base,rad=.08){box(rect(l,r,a,b,t,u),m,false,rad,g)}
+ for(const edge of [0,w-.12])panel(edge,edge+.12,0,d,z,h,sage,base,.025)
+ block(rect(0,w,0,depth,z,h))
+ const low=parent?-48:0
+ panel(low,w,back,depth,z,h,oak)
+ panel(low,low+1.6,d,back,z,h,sage)
+ panel(w-1.6,w,d,back,z,h,sage)
+ for(let k of [z,h-1.6])panel(low+1.6,w-1.6,d,back,k,k+1.6,oak)
+ for(let k of [z+.24,h-.59])for(let t of [0,thick+gap])panel(.3,w-.3,t+.2,t+thick-.2,k,k+.35,dark)
+ if(parent){
+  block([515,563,1153,1235,0,255])
+  box([515,562.98,1153,front+d,0,255],sage,false,.12,base)
+  box([515,563,1153,1235,255,269],sage,false,.12,base)
+ }
+ for(let i=0;i<count;i++){
+  let l=.2+pitch*i,r=l+leaf,t=i%2?0:thick+gap
+  let pivot=new T.Group();base.add(pivot)
+  let axis=child?'z':'x',travel=child?(i===1?pitch:0):(i===0?-(count===3?pitch-2.8:pitch):0)
+  const item={name,reveal,pivot,axis,travel,range:rect(l,r,t,t+thick,z+.6,h-.6)}
+  slidesY40.push(item)
+  ;(lidsB[name]??=[]).push(item)
+  panel(l,r,t+.09,t+thick,z+.6,h-.6,sage,pivot,.13)
+  let handle=i===0?r-5:l+3.8
+  panel(handle,handle+1.2,t+.02,t+.09,z+.63,h-.63,bronze,pivot,.03)
+  panel(handle+.27,handle+.94,t,t+.02,z+.76,h-.76,dark,pivot,0)
+  let a=i*w/count+2,b=(i+1)*w/count-2
+  if(i)panel(a-2.8,a-1.2,d,back,z+1.6,h-1.6,oak)
+  if((wash&&z&&i===0)||(child&&i===1)||(parent&&i===0)){
+   const mid=wash?72:child?1150-start:91,dep=wash?6.5:8,Z=wash?202:252
+   panel(mid-2,mid+2,dep-.55,dep+.55,Z-.5,Z+.5,white)
+   panel(mid-1,mid+1,dep-.56,dep+.56,Z+.5,h-1.6,nickel)
+  }
+  contents.push(()=>{
+  function shelf(l,r,a,b,t,u,m,g=inside,rad=.08){panel(l,r,a,b,t,u,m,inside,rad)}
+  if(!wash){
+   shelf(parent&&!i?low+1.6:a,b,d,back,z+48,z+49.6,oak)
+   shelf(parent&&!i?low+1.6:a,b,d,back,h-48,h-46.4,oak)
+   const mid=(d+back)/2
+   shelf(a,b,mid,mid+2,h-62,h-60,nickel)
+   for(let j=0;j<8;j++){
+    let x=a+6+j*5
+    shelf(x,x+.65,mid+.6,mid+1.2,h-70,h-62,bronze)
+    shelf(x-1.6,x+2,mid-18,mid+18,h-158+j%3*6,h-70,[linen,cloth,weave,white][j%4],base,1.2)
+   }
+  }else shelf(a,b,d,back,z+38,z+39.6,oak)
+  for(let level of (wash?[z+1.6,z+39.6]:[z+1.6,h-46.4]))for(let j=0;j<3;j++){
+   let v=level+j*5.2
+   shelf(a+4,Math.min(b-2,a+38),d+3,back-2,v,v+5,[linen,weave,cloth][j],base,1.3)
+  }
+  })
+ }
+}
+qaTag='Çocuk gardırop';
+wardrobe('Çocuk gardırop','e',1034.08,1235,232,60,0,255,2,childCloset)
+box([232,292,1034.08,1235,255,269],sage)
+qaTag='Gardırop';
+wardrobe('Gardırop','s',563,854,1160.5,74.5,0,255,3)
+box([563,854,1160.5,1235,255,269],sage)
 // Balkon
 qaTag='Balkon köşe';for(let b of [[715,853,75,133],[801,864,-47,75]]){box([...b,0,31],oak,true,2);box([...b,31,44],cloth,false,5)}
 for(let x of [748,817])box([x-33,x+33,113,133,42,86],weave,false,6)
@@ -1073,7 +1152,8 @@ root=furn
 for(let z of [1,90])for(let i=0;i<42;i+=5)box([32.7,33,(699+laundryY)+i,(702+laundryY)+i,z,z+.32],nickel)
 for(let y of [(699+laundryY),(742+laundryY)])for(let i=0;i<88;i+=5)box([32.7,33,y,y+.3,i,i+3],nickel)
 qaTag='';for(let i=0;i<6;i++){let x=162+i*20;box([x-1,x+1,(800+machineY),(807+machineY),157,159],bronze);sphere(x,(800+machineY),158,2,2,2,oak)}
-qaTag='Çamaşır dolabı';cabinet([116,229,(697+laundryY),(728+laundryY),0,90],2,'n');cabinet([116,291,(697+laundryY),(728+laundryY),90,209],3,'n')
+qaTag='Çamaşır dolabı';wardrobe('Çamaşır dolabı','n',116,229,728+laundryY,31,0,90,2)
+wardrobe('Çamaşır dolabı','n',116,291,728+laundryY,31,90,209,2)
 box([291.05,291.95,(697+laundryY),(730+laundryY),0,209],sage,true)
 
 
@@ -1544,7 +1624,7 @@ for(let [y,z,m] of [[(805+machineY),60,flow],[(808+machineY),39,back]]){
 }
 root=scene
 
-function finish(){
+function finish(){boxTemplates.clear();
 for(let [parent,m,geos] of batch.values()){const merged=mergeGeometries(geos);mesh(merged,m,0,0,0,parent)
  let offset=0,parts=[]
  for(const geo of geos){let n=geo.attributes.position.count,key=qaNames.get(geo);if(key)parts.push([key,offset,n]);offset+=n}
@@ -2247,6 +2327,6 @@ function pickLeaf(x,y){
  for(let [name,leaves] of Object.entries(lidsB))for(let l of leaves){let hit=ray.intersectObject(l.pivot,true)[0];if(hit&&hit.distance<best){best=hit.distance;match=name}}
  return match
 }
-window.qa={bathReturn,circuits,radiant,bindOrbit,around,placeDolly,serviceB,threeB:T,nightTrimB,screenMat,plantRoom,fixturesB,shellBlocks,legacyB,pickLeaf,devicesB,lidsB,keysB,furn,air,render,saveView(){let a=[x,y,yaw,pitch],b=top,c=orbit;return ()=>{[x,y,yaw,pitch]=a;view(b);if(c)around()}},wall,qaParts,qaModels,renderer:r,get orbit(){return orbit},turnView,dolly,scene,cam,roof,outside,reflectors,get ek(){return ekMeasure()},get stats9(){return {calls:r.info.render.calls,panels:branches.length,zones:circuits.map(c=>c.name),dpr:r.getPixelRatio(),spots}},get acEdges(){const b=new T.Box3().setFromObject(split,true);return [-b.max.x,-b.min.x]},get system(){return {heat:heat.visible,floor:radiant.visible,count:circuits.length,boiler:plantRoom.visible}},get heatBounds(){return branches.map(g=>new T.Box3().setFromObject(g,true).min.y)},lights,layers,stoolMeasure,focusPlan,northSeat,split,ortho,get acSize(){return new T.Box3().setFromObject(split,true).getSize(new T.Vector3()).toArray()},seams,hvac,get north(){let b=new T.Box3().setFromObject(northSeat,true);return {edge:-b.min.z,net:585+northDelta+b.min.z,park:585+northDelta-seatBox[3]}},eye:160,detay,tesis,showDetail,frames:0,zone,pins,jump,view,free,record,blocks,get state(){return {x,y,yaw,top,ready,calls:r.info.render.calls,tri:r.info.render.triangles}}}
+window.qa={slidesY40,bathReturn,circuits,radiant,bindOrbit,around,placeDolly,serviceB,threeB:T,nightTrimB,screenMat,plantRoom,fixturesB,shellBlocks,legacyB,pickLeaf,devicesB,lidsB,keysB,furn,air,render,saveView(){let a=[x,y,yaw,pitch],b=top,c=orbit;return ()=>{[x,y,yaw,pitch]=a;view(b);if(c)around()}},wall,qaParts,qaModels,renderer:r,get orbit(){return orbit},turnView,dolly,scene,cam,roof,outside,reflectors,get ek(){return ekMeasure()},get stats9(){return {calls:r.info.render.calls,panels:branches.length,zones:circuits.map(c=>c.name),dpr:r.getPixelRatio(),spots}},get acEdges(){const b=new T.Box3().setFromObject(split,true);return [-b.max.x,-b.min.x]},get system(){return {heat:heat.visible,floor:radiant.visible,count:circuits.length,boiler:plantRoom.visible}},get heatBounds(){return branches.map(g=>new T.Box3().setFromObject(g,true).min.y)},lights,layers,stoolMeasure,focusPlan,northSeat,split,ortho,get acSize(){return new T.Box3().setFromObject(split,true).getSize(new T.Vector3()).toArray()},seams,hvac,get north(){let b=new T.Box3().setFromObject(northSeat,true);return {edge:-b.min.z,net:585+northDelta+b.min.z,park:585+northDelta-seatBox[3]}},eye:160,detay,tesis,showDetail,frames:0,zone,pins,jump,view,free,record,blocks,get state(){return {x,y,yaw,top,ready,calls:r.info.render.calls,tri:r.info.render.triangles}}}
 T.DefaultLoadingManager.onLoad=()=>dirty=true
 Promise.all(todo).then(()=>{finish();size();hour();if(!lite&&r.extensions.has("EXT_color_buffer_float"))localMetal();loop(performance.now());ready=true;if(onlyHeat)openHeat();$('#busy').hidden=true;setTimeout(()=>$('#info').hidden=true,4200)}).catch(e=>{$('#busy').textContent='Model açılamadı · '+e.message;console.error(e)})
