@@ -1139,7 +1139,7 @@ qaTag='';rod([(315.5+westX),1057,65],[(320.5+westX),1057,65],2.5,1.4,chrome)
 cylinder(359,1123,0,9,25,ceramic);cylinder(359,1123,25,9.2,.6,bronze);cylinder(359,1123,25.6,9.2,1.3,ash)
 box([366,370,1120,1126,1,2],steel)
 
-qaTag='Lavabo dolabı';cabinet([(453+bathX),(498+bathX),(1046+lavY),(1115+lavY),29,65],1,'e',oak,2);box([(453+bathX),(455+bathX),(1046+lavY),(1115+lavY),65,83],oak)
+qaTag='Lavabo dolabı';cabinet([(453+bathX),(498+bathX),(1046+lavY),(1115+lavY),29,65],1,'e',oak,2);box([(453+bathX),(455+bathX),(1046+lavY),(1115+lavY),65,83],oak);for(let a of [(1046+lavY),(1114+lavY)])box([(455+bathX),(498+bathX),a,a+1,65,83],sage)
 qaTag='Lavabo';vessel((448+bathX),(498+bathX),(1045+lavY),(1116+lavY),85,[(457+bathX),(485+bathX)],[(1059+lavY),(1101+lavY)],14,ceramic,ceramic)
 box([(488+bathX),(498+bathX),(1045+lavY),(1116+lavY),85,110],tile)
 qaTag='Lavabo bataryası';rod([(488+bathX),(1080+lavY),103],[(485+bathX),(1080+lavY),103],3.2,3.2,steel)
