@@ -151,7 +151,7 @@ const rehearsal=self!==window.parent&&window.parent.datasetB
 const innerWall=Object.fromEntries(P.walls.map(w=>[w.id,w])),{D1,D2,D3,D4,D5,D6}=innerWall
 const northDelta=D3.a0-682 // Kuzey sırası ve doğu kolunun son modülü
 const laundryY=D3.a1+P.siva-697,machineY=D4.a0-P.siva-807,childY=D4.a1+P.siva-823.5,
-bathX=D6.a0-P.siva-498.5,bathY=D5.a1+P.siva-963,westX=D2.a1+P.siva-308.5,bedX=D6.a1+P.siva-515
+bathX=D6.a0-P.siva-498.5,bathY=D5.a1+P.siva-963,lavY=(1034+bathY+1149-71)/2-1045,westX=D2.a1+P.siva-308.5,bedX=D6.a1+P.siva-515
 if(rehearsal)for(let n of rehearsal.noktalar)parent.bagCoz(n,P)
 const lidsB={},keysB={}
 function leafB(name,base,x,y,sign){
@@ -646,7 +646,7 @@ if(name==='salon')p.material.fragmentShader=p.material.fragmentShader.replace('b
 p.position.set(-x,z,-y);p.rotation.y=angle;p.name=name;reflectors.push(p);furn.add(p)}
 const arch=new T.Shape();arch.moveTo(-36,0);arch.lineTo(36,0);arch.lineTo(36,54);arch.absarc(0,54,36,0,pi,false);arch.closePath()
 panel('ebeveyn',new T.ShapeGeometry(arch),(518.25+bedX),1076,99,-pi/2,0xbcb6a8)
-panel('banyo',new T.PlaneGeometry(65,75),(481.5+bathX),1080,148,pi/2,0xaaaaaa)
+panel('banyo',new T.PlaneGeometry(65,75),(481.5+bathX),(1080+lavY),148,pi/2,0xaaaaaa)
 panel('salon',new T.PlaneGeometry(144,82),660,520.55,121.5,0,0x464849)
 // 13.12 · Y40
 const bronze=mat(0x916e43,null,.34,.7),ash=mat(0xa58360),ceramic=mat(0xfffbf4,null,.26),warm=new T.MeshBasicMaterial({color:new T.Color(3.8,2.07,.85),toneMapped:false})
@@ -1139,12 +1139,12 @@ qaTag='';rod([(315.5+westX),1057,65],[(320.5+westX),1057,65],2.5,1.4,chrome)
 cylinder(359,1123,0,9,25,ceramic);cylinder(359,1123,25,9.2,.6,bronze);cylinder(359,1123,25.6,9.2,1.3,ash)
 box([366,370,1120,1126,1,2],steel)
 
-qaTag='Lavabo dolabı';cabinet([(453+bathX),(498+bathX),1046,1115,29,65],1,'e',oak,2);box([(453+bathX),(455+bathX),1046,1115,65,83],oak)
-qaTag='Lavabo';vessel((448+bathX),(498+bathX),1045,1116,85,[(457+bathX),(485+bathX)],[1059,1101],14,ceramic,ceramic)
-box([(488+bathX),(498+bathX),1045,1116,85,110],tile)
-qaTag='Lavabo bataryası';rod([(488+bathX),1080,103],[(485+bathX),1080,103],3.2,3.2,steel)
-pipe([[(486+bathX),1080,103],[(477+bathX),1080,103],[(473+bathX),1080,102.8],[(470.9+bathX),1080,101]],1.18,chrome)
-rod([(488+bathX),1091,103],[(484+bathX),1091,103],2.35,2.35,steel);rod([(484+bathX),1091,103],[(484+bathX),1091,109],.65,.65,chrome)
+qaTag='Lavabo dolabı';cabinet([(453+bathX),(498+bathX),(1046+lavY),(1115+lavY),29,65],1,'e',oak,2);box([(453+bathX),(455+bathX),(1046+lavY),(1115+lavY),65,83],oak)
+qaTag='Lavabo';vessel((448+bathX),(498+bathX),(1045+lavY),(1116+lavY),85,[(457+bathX),(485+bathX)],[(1059+lavY),(1101+lavY)],14,ceramic,ceramic)
+box([(488+bathX),(498+bathX),(1045+lavY),(1116+lavY),85,110],tile)
+qaTag='Lavabo bataryası';rod([(488+bathX),(1080+lavY),103],[(485+bathX),(1080+lavY),103],3.2,3.2,steel)
+pipe([[(486+bathX),(1080+lavY),103],[(477+bathX),(1080+lavY),103],[(473+bathX),(1080+lavY),102.8],[(470.9+bathX),(1080+lavY),101]],1.18,chrome)
+rod([(488+bathX),(1091+lavY),103],[(484+bathX),(1091+lavY),103],2.35,2.35,steel);rod([(484+bathX),(1091+lavY),103],[(484+bathX),(1091+lavY),109],.65,.65,chrome)
 qaTag='';const reflection=new Reflector(new T.PlaneGeometry(125.3,207.8),{color:0x989998,textureWidth:mobile||lite?512:768,textureHeight:mobile||lite?512:768,multisample:mobile?0:4,clipBias:.0001})
 reflection.position.set(-(434.75+bathX),104,-1148.94);reflection.name='banyo';reflection.raycast=()=>{}
 Object.assign(reflection.material,{transparent:true,depthWrite:false})
@@ -1175,16 +1175,16 @@ for(let y of [1159,1172]){rod([(497.5+bathX),y,110],[(492.5+bathX),y,110],3.25,3
 pipe([[(497.5+bathX),1185,90],[(490.5+bathX),1185,86],[(485.5+bathX),1186,52],[(481.5+bathX),1194,39],[(482.5+bathX),1161,58],[(490.5+bathX),1158,135]],.76,steel)
 rod([(497.5+bathX),1158,138],[(490.5+bathX),1158,138],2,2,chrome);cylinder((490.5+bathX),1158,134,1.65,21,chrome);rod([(491.5+bathX),1158,155],[(489.5+bathX),1158,155],5,5,steel)
 
-qaTag='Aynalı dolap';box([(482+bathX),(498+bathX),1045,1116,110,188],oak);box([(481.7+bathX),(482+bathX),1058,1114,111,186],mirror)
-box([(470+bathX),(498+bathX),1044,1117,188,192],oak);let vanityBulbs=[]
-qaTag='';for(let y of [1061,1099]){cylinder((476+bathX),y,187,3,1,nickel);vanityBulbs.push(cylinder((476+bathX),y,186.6,2.5,.5,warm))}
-const vanityLight=light((461+bathX),1080,172,2050,148)
+qaTag='Aynalı dolap';box([(482+bathX),(498+bathX),(1045+lavY),(1116+lavY),110,188],oak);box([(481.7+bathX),(482+bathX),(1058+lavY),(1114+lavY),111,186],mirror)
+box([(470+bathX),(498+bathX),(1044+lavY),(1117+lavY),188,192],oak);let vanityBulbs=[]
+qaTag='';for(let y of [(1061+lavY),(1099+lavY)]){cylinder((476+bathX),y,187,3,1,nickel);vanityBulbs.push(cylinder((476+bathX),y,186.6,2.5,.5,warm))}
+const vanityLight=light((461+bathX),(1080+lavY),172,2050,148)
 root=heat
-qaTag='Havlupan';for(let y of [1121,1143])cylinder((493+bathX),y,89,1,57,nickel)
-for(let z=89;z<147;z+=5)box([(491+bathX),(493+bathX),1120,1144,z,z+1.8],nickel,false,.8)
+qaTag='Havlupan';for(let y of [1130,1146])cylinder((493+bathX),y,89,1,57,nickel)
+for(let z=89;z<147;z+=5)box([(491+bathX),(493+bathX),1129,1147,z,z+1.8],nickel,false,.8)
 qaTag='';root=furn
-root=heat;softened((488+bathX),1132,122,4,17,24,linen)
-for(let z of [112,115])box([(485.8+bathX),(486.2+bathX),1124,1140,z,z+.45],oat);root=furn
+root=heat;softened((488+bathX),1138,122,4,13,24,linen)
+for(let z of [112,115])box([(485.8+bathX),(486.2+bathX),1132,1144,z,z+.45],oat);root=furn
 const bathReturn=new T.Group(),bathParent=root
 bathParent.add(bathReturn);root=bathReturn
 // Kör köşe. Uzun kol kesintisiz, kısa kol 2 cm sabit dönüşle başlar.
@@ -1856,7 +1856,7 @@ r.domElement.addEventListener('pointerdown',e=>startPick=[e.clientX,e.clientY])
 const targets=[
 ['C03',70,130,797,808,52,155],['S02',0,8,210,646,176,240],['S02',65,128,0,20,0,256],['S02',0,9,911,1032,179,240],['S02',106,226,1226,1235,177,240],['S06',384,403,525,529,105,115],['G03',155,218,695,732,20,88],['H03',307,510,540,556,1,220],['H03',290,314,635,810,210,220],['B13',310,497.5,1220,1234,0,101],
 ['M03',12,38,330,347,92,131],['M02',12,62,274,375,65,94],['M01',6,68,212,(620+northDelta),85,88.5],['M05',8,110,239,276,9,84],['M04',8,66,276,386,10,68],['M06',7,69,386,446,9,86],['M08',8,108,446,495,9,85],['M07',7,115,(620+northDelta),(679+northDelta),8,86],['M09',0,34,374,493,146,269],['M10',115,290,(585+northDelta),(679+northDelta),0,269],['M11',7,68,496,557,10,162],['M13',212,275,323,458,0,89],['M12',182,303,293,488,90,94],['M14',0,54,111.1,212.2,0,269],['M15',0,31,383,493,90,146],
-['B02',404,497.5,1180,1208,214,223],['B03',309,497.5,1150,1235,-3,1],['B04',378,408,1234,1241,89,156],['B05',478.5,498.5,1151,1216,32,166],['B06',300.5,316,1052,1111,54,117],['B07',315.5,369.5,1063,1099,8,48],['B06',309,330,1052,1110,118,269],['B10',470,491,1072,1096,99,109],['B09',448,498,1045,1116,27,88],['B11',471,498,1045,1116,110,192],['B12',b12Left,498+bathX,963+bathY,1034+bathY,0,269],['B12',486,499,1119,1145,80,147],
+['B02',404,497.5,1180,1208,214,223],['B03',309,497.5,1150,1235,-3,1],['B04',378,408,1234,1241,89,156],['B05',478.5,498.5,1151,1216,32,166],['B06',300.5,316,1052,1111,54,117],['B07',315.5,369.5,1063,1099,8,48],['B06',309,330,1052,1110,118,269],['B10',470,491,1072+lavY,1096+lavY,99,109],['B09',448,498,1045+lavY,1116+lavY,27,88],['B11',471,498,1045+lavY,1116+lavY,110,192],['B12',b12Left,498+bathX,963+bathY,1034+bathY,0,269],['B12',486,499,1128,1148,80,147],
 ['C01',0,31,701,741,115,190],['C03',7,130,747,807,17,181],['C04',120,132,749,761,-1,2],['C05',230,291,697,734,0,91],['C06',75,100,697,723,16,142],['C07',311,315,636,722,0,207],['S04',383.5,493.5,153,180,211,245],['S01',510,766,164,186,1,263],['S02',839,859,214,482.5,0,260],['S03',587,735,515,528,78,165],['S03',560,760,488,528,18,43],['H01',497,507,714,772,221.5,257.5],['E02',515,855,1153,1235,0,269],['E01',559,830,834,912,50,189],['J01',100,190,824,850,211,245],['J01',232,292,1034.08,1235,0,269],['A01',715,860,-47,134,0,96],['B01',372,497.5,1149,1150,0,208]]
 r.domElement.addEventListener('pointerup',e=>{
  if(top||power||!startPick||Math.hypot(e.clientX-startPick[0],e.clientY-startPick[1])>5)return
@@ -1889,14 +1889,14 @@ points(0,27,'Buzdolabı rezervi',[141,(679+northDelta),40])
 points(0,28,'Duş',[497.5,1166,110],[497.5,1185,90],[497.5,1194,220])
 points(1,29,'Çizgi kanal',[392.5,1219.5,-1.39]);points(1,29,'PM_K • üst dirseği ölç, X484,5 veya 494,5',[484.5,1228,null])
 points(1,30,'WC',[315.5,1081,22]);points(0,30,'Rezervuar / taharet',[315.5,1081,105],[315.5,1057,65])
-points(0,31,'Lavabo',[488,1080,103]);points(1,31,'Lavabo',[488,1080,52])
-points(0,33,'Kaçak algısı',[25,333,0],[69,765,0],[184,705,0],[476,1080,0])
+points(0,31,'Lavabo',[488,1080+lavY,103]);points(1,31,'Lavabo',[488,1080+lavY,52])
+points(0,33,'Kaçak algısı',[25,333,0],[69,765,0],[184,705,0],[476,1080+lavY,0])
 points(0,34,'Balkon • beklemede',[738,134,60])
 points(1,38,'Salon klima',[406,153,207]);points(1,39,'Çocuk klima',[106,(824+childY),212],[0,870,208]);points(1,40,'Ebeveyn klima',[740,834,212],[860,867,208])
 let idx=[['76'],['73','74'],['75'],['71','72','122'],['58','69','70'],[...Array.from({length:6},(_,i)=>String(i+59)),'78','79'],['77'],['92','93'],['88','89','90','91','07'],[],['85'],['83','84','86','87','121'],['82','50','51','52'],[],['80','81'],['53','54','55','56','118'],['57','95','108'],[],['109','110','111']]
 idx[notes.findIndex(note=>note[0].startsWith('J01 · 119'))]=['119','120']
 for(let p of pins){if(p.type==='Kumanda')continue;let i=lights[p.net]&&p.type==='Anahtar'?12:idx.findIndex(ids=>ids?.includes(p.id));points(2,i,p.id+' '+p.name+(notes[i]?.[0].includes('ÇAKIŞMA')?' • çakışma':''),[p.a,p.b,p.z])}
-for(let [n,i,...q] of [['Ada merkezi',4,[242.5,390.5,0]],['Ayna',8,[(498+bathX),1080,183]],['Fan',9,[353,1235,218],[410,946,200]],['TS',10,[148,(807+machineY),150]],['Gece',14,[405,880,269]],['Data / güç',15,[660,527,31],[680,527,31],[680,527,119]],['Kaçak',17,[220,697,130]]])points(2,i,n+' • aday',...q)
+for(let [n,i,...q] of [['Ada merkezi',4,[242.5,390.5,0]],['Ayna',8,[(498+bathX),1080+lavY,183]],['Fan',9,[353,1235,218],[410,946,200]],['TS',10,[148,(807+machineY),150]],['Gece',14,[405,880,269]],['Data / güç',15,[660,527,31],[680,527,31],[680,527,119]],['Kaçak',17,[220,697,130]]])points(2,i,n+' • aday',...q)
 function toggleServices(){if(media)mediaView()
  if(power)toggle();switches(false);serviceOn=!serviceOn;spec.hidden=true;service.hidden=!serviceOn;svc.classList.toggle('active',serviceOn);document.body.classList.toggle('services',serviceOn)
  if(serviceOn){previousView=top;view(true);selected=null;showList()}else {acReset();view(previousView)}
