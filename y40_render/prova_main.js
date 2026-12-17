@@ -653,8 +653,8 @@ p.material.fragmentShader=p.material.fragmentShader.replace('blendOverlay( base.
 }
 if(name==='salon')p.material.fragmentShader=p.material.fragmentShader.replace('blendOverlay( base.rgb, color )','vec3(.009,.012,.016)+.062*min(base.rgb,vec3(.78))')
 p.position.set(-x,z,-y);p.rotation.y=angle;p.name=name;reflectors.push(p);furn.add(p)}
-const arch=new T.Shape();arch.moveTo(-36,0);arch.lineTo(36,0);arch.lineTo(36,54);arch.absarc(0,54,36,0,pi,false);arch.closePath()
-panel('ebeveyn',new T.ShapeGeometry(arch),(518.25+bedX),1076,99,-pi/2,0xbcb6a8)
+const arch=new T.Shape();arch.moveTo(-36,0);arch.lineTo(36,0);arch.lineTo(36,43.5);arch.absarc(0,43.5,36,0,pi,false);arch.closePath()
+panel('ebeveyn',new T.ShapeGeometry(arch),(518.25+bedX),1076,120,-pi/2,0xbcb6a8)
 panel('banyo',new T.PlaneGeometry(65,75),(481.5+bathX),(1080+lavY),148,pi/2,0xaaaaaa)
 panel('salon',new T.PlaneGeometry(144,82),660,520.55,121.5,0,0x464849)
 // 13.12 · Y40
