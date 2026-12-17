@@ -62,15 +62,15 @@ diffuseColor.rgb*=1.+${power}*(texture2D(fabric,uvw).r-.55);
 ${m===wall?`vec2 xy=-posW.xz;
 float edge=min(min(abs(xy.x-55.),abs(xy.x-805.)),min(abs(xy.y-208.),abs(xy.y-488.)));
 if(xy.x<366.)edge=xy.y>375.?999.:min(abs(xy.x-40.),min(abs(xy.y-40.),abs(xy.x-326.)));else edge=min(abs(xy.x-820.),min(abs(xy.y-193.),abs(xy.y-488.)));
-if(xy.y<0.||xy.x>366.&&xy.y<153.)edge=999.;if(xy.y>545.)edge=(xy.x>308.&&xy.x<500.&&xy.y<946.)?min(min(abs(xy.x-349.),abs(xy.x-460.)),min(abs(xy.y-585.),abs(xy.y-906.))):999.;
+if(xy.y<0.||xy.x>366.&&xy.y<153.)edge=999.;if(xy.y>${(D1.a1+P.siva).toFixed(3)})edge=(xy.x>${(D2.a1+P.siva).toFixed(3)}&&xy.x<500.&&xy.y<${(D5.a0-P.siva).toFixed(3)})?min(min(abs(xy.x-${(D2.a1+42).toFixed(3)}),abs(xy.x-460.)),min(abs(xy.y-${(D1.a1+42).toFixed(3)}),abs(xy.y-${(D5.a0-42).toFixed(3)}))):999.;
 
 diffuseColor.rgb*=.68+.32*smoothstep(0.,45.,posW.y);
 
 if(posW.y>254. && n.y>.85)diffuseColor.rgb*=vec3(1.95,2.19,2.58);
 float hLight=245.-posW.y;
 if(n.y<.4&&hLight>0.&&edge<90.){
-float across=xy.y>545.?min(abs(xy.x-329.),abs(xy.x-480.)):min(abs(xy.y-173.),min(abs(xy.y-508.),abs(xy.x-840.)));
-float along=xy.y>545.?xy.y-637.:(abs(xy.x-840.)<36.?xy.y-243.:xy.x-415.);
+float across=xy.y>${(D1.a1+P.siva).toFixed(3)}?min(abs(xy.x-${(D2.a1+22).toFixed(3)}),abs(xy.x-480.)):min(abs(xy.y-173.),min(abs(xy.y-508.),abs(xy.x-840.)));
+float along=xy.y>${(D1.a1+P.siva).toFixed(3)}?xy.y-637.:(abs(xy.x-840.)<36.?xy.y-243.:xy.x-415.);
 float coneD=length(vec2(mod(along+51.,102.)-51.,across));
 float fall=(1.-smoothstep(.28,.53,coneD/max(hLight,1.)))*exp(-hLight*.011);
 diffuseColor.rgb+=(xy.x>366.&&xy.y<530.?spotPower:1.)*vec3(.66,.32,.108)*fall;
@@ -111,7 +111,7 @@ roughnessFactor=clamp(roughnessFactor*(.74+.46*rug),.12,1.);
 ${style==='marble'||style==='island'?`float streak=texture2D(paper,uvP).r;
 if(axis.y>.9 && surfPos.y>85. && surfPos.y<94.){
  float X=-surfPos.x,Y=-surfPos.z;
- float fall=(Y<102.||Y>375.&&Y<558.)?abs(X-26.):(X<195.&&Y>617.?abs(Y-652.):500.);
+ float fall=(Y<102.||Y>375.&&Y<558.)?abs(X-26.):(X<195.&&Y>${(617+northDelta).toFixed(2)}?abs(Y-${(652+northDelta).toFixed(2)}):500.);
  diffuseColor.rgb+=vec3(.52,.29,.105)*exp(-fall*fall/430.);
 }
 if(axis.x>.92 && -surfPos.x<10.){
@@ -148,7 +148,11 @@ surface(linen,'rough_linen',38,.72,.47,.9)
 surface(stone,'marble_01',115,.12,.03,.36)
 surface(tile,'marble_01',124,.38,.16,.46)
 const rehearsal=self!==window.parent&&window.parent.datasetB
-if(rehearsal)for(let n of rehearsal.noktalar)n.hamZ=+(n.z+rehearsal.pay).toFixed(3)
+const innerWall=Object.fromEntries(P.walls.map(w=>[w.id,w])),{D1,D2,D3,D4,D5,D6}=innerWall
+const northDelta=D3.a0-682 // Kuzey sırası ve doğu kolunun son modülü
+const laundryY=D3.a1+P.siva-697,machineY=D4.a0-P.siva-807,childY=D4.a1+P.siva-823.5,
+bathX=D6.a0-P.siva-498.5,bathY=D5.a1+P.siva-963,westX=D2.a1+P.siva-308.5,bedX=D6.a1+P.siva-515
+if(rehearsal)for(let n of rehearsal.noktalar)parent.bagCoz(n,P)
 const lidsB={},keysB={}
 function leafB(name,base,x,y,sign){
  let pivot=new T.Group(),part=new T.Group()
@@ -186,9 +190,9 @@ function floor(k,x,X,y,Y){let c=document.createElement('canvas');c.width=2048;c.
 for(let i=0;i<1024;i+=w)for(let j=0;j<1024;j+=h){a.fillStyle=k?'#eee8d9':'#d8d0bf';a.fillRect(i,j,w,h);a.strokeStyle=k?'#c7bfb1':'#b6ae9f';a.lineWidth=k?2.56:1.7;a.strokeRect(i,j,w,h)}
 if(k)for(let i=0;i<=1024;i+=w)for(let j=0;j<=1024;j+=h){a.save();a.translate(i,j);a.rotate(pi/4);a.fillStyle='#879e80';a.fillRect(-13.58,-13.58,27.16,27.16);a.restore()}
 let t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set((X-x)/(k?80:120),(Y-y)/(k?80:120));t.offset.set(-X/(k?80:120),y/(k?80:120));t.colorSpace=T.SRGBColorSpace;t.anisotropy=r.capabilities.getMaxAnisotropy();let m=mat(0xffffff,t,.56);surface(m,'marble_01',105,.23,.08,.47,'floor');let geo=new T.PlaneGeometry(X-x,Y-y,y===689?260:1,y===689?73:1)
-if(y===689){let p=geo.attributes.position;for(let i=0;i<p.count;i++){let d=Math.max(Math.abs((X+x)/2-p.getX(i)-126),Math.abs((y+Y)/2+p.getY(i)-755));p.setZ(i,Math.min(0,(d-55)*.01))}geo.computeVertexNormals()}
+if(y===(D3.a0+D3.a1)/2){let p=geo.attributes.position;for(let i=0;i<p.count;i++){let d=Math.max(Math.abs((X+x)/2-p.getX(i)-126),Math.abs((y+Y)/2+p.getY(i)-755));p.setZ(i,Math.min(0,(d-55)*.01))}geo.computeVertexNormals()}
 mesh(geo,m,(x+X)/2,(y+Y)/2,0,scene,false).rotation.x=-pi/2}
-floor(true,-1,376,-1,536);floor(true,-1,300,536,689);floor(false,376,879,-52,536);floor(false,300,519,536,689);floor(false,0,519,689,834);floor(false,0,879,834,1150);floor(false,0,309,1150,1254);floor(false,497.5,879,1150,1254)
+floor(true,-1,376,-1,((D1.a0+D1.a1)/2));floor(true,-1,((D2.a0+D2.a1)/2),((D1.a0+D1.a1)/2),((D3.a0+D3.a1)/2));floor(false,376,879,-52,((D1.a0+D1.a1)/2));floor(false,((D2.a0+D2.a1)/2),519,((D1.a0+D1.a1)/2),((D3.a0+D3.a1)/2));floor(false,0,519,((D3.a0+D3.a1)/2),834);floor(false,0,879,834,1150);floor(false,0,309+westX,1150,1254);floor(false,497.5+bathX,879,1150,1254)
 qaTag='S:Merdiven';for(let [a,b,c,d,z] of P.steps)box([a,b,c,d,-65,z],stone);qaTag='';
 const frost=Object.assign(mat(0xf3eee0),{transparent:true,opacity:.78});const record={}
 // G2 • Salon yüzü. Mevcut süpürgeliğin yalnız ön çıkıntısını geri çek.
@@ -352,7 +356,7 @@ box([498.5,500,814.5,839.5,0,H],wall);box([498.46,498.51,814.5,839.5,0,7.5],whit
 for(let w of P.walls){
 qaTag="W:"+w.id;let {id,axis,r0,r1,a0,a1,ops}=w,inner=/^D\d/.test(id),s=inner?P.siva:0,A=a0-(id==="M_D"?P.siva:s),B=a1+s,end=w.h||H
 let b=(i,j,u,v,z,h)=>axis==='x'?[i,j,u,v,z,h]:[u,v,i,j,z,h],put=(i,j,u,v,z,h,m,hit=false)=>{
- const recess={D6:[[1128,1153,498,516,0,H]],K:[[378,408,1235,1243,89,119],[378,408,1235,1243,126,156]],D2:[[1052,1110,300.5,309,0,116]],D4:[[150,230,806,811.5,20,80]],M_D:[[714,772,499,507,221.5,257.5]]}
+ const recess={D6:[[1128,1153,499,516,0,H]],K:[[378,408,1235,1243,89,119],[378,408,1235,1243,126,156]],D2:[[1052,1110,300.5+westX,309+westX,0,116]],D4:[[150,230,806+machineY,811.5+machineY,20,80]],M_D:[[714,772,499,507,221.5,257.5]]}
  function cut(a,c,d,e,f,g,k){
   if(c<=a||e<=d||g<=f)return
   let q=recess[id]?.[k]
@@ -367,6 +371,7 @@ let b=(i,j,u,v,z,h)=>axis==='x'?[i,j,u,v,z,h]:[u,v,i,j,z,h],put=(i,j,u,v,z,h,m,h
  cut(i,j,u,v,z,h,0)
 }
 record[id]=[r0,r1,a0,a1];let start=r0
+if(id==='D4'){const k=P.cols.find(c=>c.id==='K3');if(B>k.y1){put(0,r0,k.y1,B,0,end,wall,true);put(0,r0,B,B+.04,0,7.5,white)}}
 // D1'in açık uç yüzünde eksik sıvayı D2 bitmiş yüzüne kadar döndür.
 if(id==='D1'){
  const d=P.walls.find(w=>w.id==='D2')
@@ -399,7 +404,7 @@ put(i,j,A,B,h-2,h,white)
 let margin=(j-i-o.net)/2
 for(let u of [i,j-margin])put(u,u+margin,A+2,B-2,0,h-2,white,true)
 if(o.park){let [l,q]=o.park,t=n==='Çocuk'?A-5:B+1;put(l,q,t,t+4,0,h-2,white,true);put(Math.min(l,i),Math.max(q,j),t-1,t+5,208,211,white);let x=l<i?q-8:l+6;put(x,x+3,t-.2,t+4.2,90,104,nickel);put(x+.4,x+2.6,t-.26,t+4.26,90.5,103.5,dark)}
-else{box([310,314,B,B+80,0,h-2],white,true);box([309,321,B+62,B+74,98,100],nickel,false,.8);box([314,315,B+70,B+75,96,101],nickel,false,.7)}
+else{box([i+3,i+7,B,B+80,0,h-2],white,true);box([i+2,i+14,B+62,B+74,98,100],nickel,false,.8);box([i+7,i+8,B+70,B+75,96,101],nickel,false,.7)}
 continue}
 if(n==='DKAPI')for(let u of [i-5,j])put(u,u+5,A-1.2,A,0,h,white)
 if(n==='DKAPI'||n==='MDIS'){put(i,j,C-4,C+4,z,h,n==='DKAPI'?white:dark,true);put(i,j,A,B,Math.max(z,0),h,white,true);put(i+2,j-2,A-1,A,z+2,h-2,stone);put(i+7,i+21,A-6,A,98,100,nickel);continue}
@@ -455,9 +460,9 @@ qaTag='Sehpa';box([600,720,371,431,36,42],oak,true,3);for(let x of [620,700])cyl
 qaTag='Komodin';for(let x of [595,811]){qaTag="Komodin "+x;cabinet([x-21,x+21,836,872,0,51],1,'n',oak,2);qaTag="";cylinder(x,838,133,2.5,40,led);sphere(x,838,153,5,5,5,nickel);light(x,848,152,390,82)}
 qaTag='';for(let x of [674,730]){box([x-21,x+21,834,837,134,179],oak);box([x-19,x+19,837,838,136,177],white);box([x-15,x+15,838,838.2,141,172],art)}
 
-qaTag='Şifonyer';cabinet([515,558,1028,1124,0,97],1,'w',sage,5);box([515,560,1028,1124,97,100],oak)
-qaTag='Ayna';for(let [x,m,d] of [[516,led,37],[517,mirror,36]]){box([x,x+1,1076-d,1076+d,120,164],m);let t=cylinder(x+.5,1076,163.5,d,1,m);t.rotation.z=pi/2}
-qaTag='';light(535,1076,159,480,96)
+qaTag='Şifonyer';cabinet([(515+bedX),(558+bedX),1028,1124,0,97],1,'w',sage,5);box([(515+bedX),(560+bedX),1028,1124,97,100],oak)
+qaTag='Ayna';for(let [x,m,d] of [[(516+bedX),led,37],[(517+bedX),mirror,36]]){box([x,x+1,1076-d,1076+d,120,164],m);let t=cylinder(x+.5,1076,163.5,d,1,m);t.rotation.z=pi/2}
+qaTag='';light((535+bedX),1076,159,480,96)
 
 
 // Kapalı cephede 3 mm'lik derzin piksel içindeki gerçek kaplama oranı.
@@ -492,16 +497,16 @@ function finishDoor(side,depth,lo,hi,z,Z,group=root){
 }
 function upperCab(b,n,side='s',a=null,c=null){
  const [x,X,y,Y,z,Z]=b,w=side==='w'
- block(b);let shell=b.slice();if(y===589)shell[2]=587;if(rehearsal&&rehearsal.gruplar.some(g=>g.kapak===qaTag))innerB(b);else box(shell,sage)
+ block(b);let shell=b.slice();if(y===(589+northDelta))shell[2]=(587+northDelta);if(rehearsal&&rehearsal.gruplar.some(g=>g.kapak===qaTag))innerB(b);else box(shell,sage)
  const lo=a??(w?y:x),hi=c??(w?Y:X)
  if(rehearsal&&rehearsal.gruplar.some(g=>g.kapak===qaTag)){
  for(let i=0;i<n;i++)finishDoor(side,y-2,lo+(hi-lo)*i/n,lo+(hi-lo)*(i+1)/n,z,Z,leafB(qaTag,root,lo+(hi-lo)*i/n,y-2,1))
  return}
- for(let i=0;i<n;i++)finishDoor(side,w?X+2:(y===589?585:y-2),lo+(hi-lo)*i/n,lo+(hi-lo)*(i+1)/n,z,Z)
+ for(let i=0;i<n;i++)finishDoor(side,w?X+2:(y===(589+northDelta)?(585+northDelta):y-2),lo+(hi-lo)*i/n,lo+(hi-lo)*(i+1)/n,z,Z)
 }
 
-qaTag='Üst dolap';upperCab([0,31,493,558,160.3,269],1,'w');upperCab([0,31,558,572.3,160.3,269],1,'w');qaTag="Kuzey üst dolap";upperCab([0,31,647,680,146,269],1,'w');upperCab([31,115,650,680,146,269],2,'s',33,115);qaTag="Buzdolabı üstü";upperCab([195,292,589,680,198,269],2,'s',195,292)
-qaTag='Fırın paneli';box([8,66,496,556,69.5,84.3],black);qaTag="Tezgâh altı arkalık";for(let [a,b,c,d] of [[212.2,447,10,87.95],[495,679,10,87.95],[447,495,10,24],[447,495,46,87.95]])box([0,7,a,b,c,d],stone)
+qaTag='Üst dolap';upperCab([0,31,493,558,160.3,269],1,'w');upperCab([0,31,558,572.3,160.3,269],1,'w');qaTag="Kuzey üst dolap";upperCab([0,31,(647+northDelta),(680+northDelta),146,269],1,'w');upperCab([31,115,(650+northDelta),(680+northDelta),146,269],2,'s',33,115);qaTag="Buzdolabı üstü";upperCab([195,292,(589+northDelta),(680+northDelta),198,269],2,'s',195,292)
+qaTag='Fırın paneli';box([8,66,496,556,69.5,84.3],black);qaTag="Tezgâh altı arkalık";for(let [a,b,c,d] of [[212.2,447,10,87.95],[495,(679+northDelta),10,87.95],[447,495,10,24],[447,495,46,87.95]])box([0,7,a,b,c,d],stone)
 qaTag='';
 // Kilitli yerleşime bağlı ince parçalar
 const v3=([x,y,z])=>new T.Vector3(-x,z,-y)
@@ -585,11 +590,11 @@ let color=null
 if(/^(evye|ocak)/.test(m))continue;if(m.startsWith('kanepe')){m='kanepe_wowin';b=[522,750,211.2,305.2,1,96];color=cloth}
 
 if(m.startsWith('yatak_tek'))continue
-if(m.startsWith('robot')){if(b[0]<100)continue;b=[241.5,276.5,699,734,0,10]}
+if(m.startsWith('robot')){if(b[0]<100)continue;b=[241.5,276.5,(699+laundryY),(734+laundryY),0,10]}
 if(m==='kahve_makinesi'){b=[15,42,148.1,176.1,91,124];a=pi} if(m==='kettle'){b=[17,39,121.1,141.1,91,117];a=pi}
 
 if(m.startsWith('firin'))b=[12.2,67,496.3,555.7,10,69.5]
-if(m.startsWith('camasir'))b=b[4]===0?[7.1,66.9,748,807,0,84.5]:[7.1,66.9,745.7,807,95,179.2]
+if(m.startsWith('camasir'))b=b[4]===0?[7.1,66.9,(748+machineY),(807+machineY),0,84.5]:[7.1,66.9,(745.7+machineY),(807+machineY),95,179.2]
 if(m.startsWith('camasir')){
  qaTag=b[4]?"Kurutma makinesi":"Çamaşır makinesi";const [l,r,y,Y,z,Z]=b;block(b)
  box([l,r-1.7,y,Y,z,Z],white,false,1.1)
@@ -623,7 +628,7 @@ for(let k=0;k<26;k++)rand()} // İç bitkilerin eski tohum sırası
 const cuts=new T.Group();scene.add(cuts);cuts.visible=false
 for(let [a,b,c,d] of lines)box([a,b,c,d,H+.5,H+1],dark,false,0,cuts)
 for(let i=0;i<110+68+11*47560;i++)rand()
-for(let x of [79,93,106]){cylinder(x,649,88,6,13,white);cylinder(x,649,101,6,1,oak)}
+for(let x of [79,93,106]){cylinder(x,(649+northDelta),88,6,13,white);cylinder(x,(649+northDelta),101,6,1,oak)}
 
 for(let x of [574,790])box([x,x+40,836,872,51,53],oak)
 
@@ -640,8 +645,8 @@ p.material.fragmentShader=p.material.fragmentShader.replace('blendOverlay( base.
 if(name==='salon')p.material.fragmentShader=p.material.fragmentShader.replace('blendOverlay( base.rgb, color )','vec3(.009,.012,.016)+.062*min(base.rgb,vec3(.78))')
 p.position.set(-x,z,-y);p.rotation.y=angle;p.name=name;reflectors.push(p);furn.add(p)}
 const arch=new T.Shape();arch.moveTo(-36,0);arch.lineTo(36,0);arch.lineTo(36,54);arch.absarc(0,54,36,0,pi,false);arch.closePath()
-panel('ebeveyn',new T.ShapeGeometry(arch),518.25,1076,99,-pi/2,0xbcb6a8)
-panel('banyo',new T.PlaneGeometry(65,75),481.5,1080,148,pi/2,0xaaaaaa)
+panel('ebeveyn',new T.ShapeGeometry(arch),(518.25+bedX),1076,99,-pi/2,0xbcb6a8)
+panel('banyo',new T.PlaneGeometry(65,75),(481.5+bathX),1080,148,pi/2,0xaaaaaa)
 panel('salon',new T.PlaneGeometry(144,82),660,520.55,121.5,0,0x464849)
 // 13.12 · Y40
 const bronze=mat(0x916e43,null,.34,.7),ash=mat(0xa58360),ceramic=mat(0xfffbf4,null,.26),warm=new T.MeshBasicMaterial({color:new T.Color(3.8,2.07,.85),toneMapped:false})
@@ -671,8 +676,8 @@ for(let a of [628,692])lit('TVL',a,521,155,720,98)
 lit('SP',813,392,244,1580,245)
 const fixturesB=new T.Group();roof.add(fixturesB)
 function lamp(x,y,z,radius=17){cylinder(x,y,z-4,radius,4,bronze,fixturesB);cylinder(x,y,z-5,radius-1,1.7,x===658?lights.L0[1]:warm,fixturesB)}
-const centers=[[658,345,269],[223,352,269],[405,746,269],[79,752,269],[207,752,269],[400,1095,269],[146,1029,269],[684,1034,269],[505,41,269],[744,41,269]]
-for(let [a,b,c] of centers){if(a===405)continue;lamp(a,b,c,b===752||b===41?10:17);if(a===658)lit("L0",a,b,235,5100,385);else light(a,b,235,3600,330)}
+const centers=[[658,345,269],[223,352,269],[405,746,269],[79,(752+(laundryY+machineY)/2),269],[207,(752+(laundryY+machineY)/2),269],[400,1095,269],[146,(1029+childY/2),269],[684,1034,269],[505,41,269],[744,41,269]]
+for(let [a,b,c] of centers){if(a===405)continue;lamp(a,b,c,a===79||a===207||b===41?10:17);if(a===658)lit("L0",a,b,235,5100,385);else light(a,b,235,3600,330)}
 let spots=[]
 function rail(x,y,X,Y,side,area){let horiz=y===Y,dx=X-x,dy=Y-y,off=side*20
 let line=(l,w,z,h,m)=>box(horiz?[Math.min(x,X),Math.max(x,X),y+l-w,y+l+w,z,h]:[x+l-w,x+l+w,Math.min(y,Y),Math.max(y,Y),z,h],m,false,0,roof)
@@ -693,7 +698,8 @@ box([292,820,488,528,256,269],wall,false,0,roof)
 rail(20,40,20,374.2,1,'M');rail(0,20,366,20,1,'M');rail(346,40,346,193,-1,'M')
 
 rail(366,173,860,173,1,'S');rail(840,193,840,488,-1,'S');rail(292,508,860,508,-1,'S')
-rail(309,565,500,565,1,'H');rail(309,926,500,926,-1,'H');for(let a of [329,480])rail(a,585,a,906,a===329?1:-1,'H')
+const hx=D2.a1+2,hy=D1.a1+22,hf=D5.a0-22
+rail(hx,hy,500,hy,1,'H');rail(hx,hf,500,hf,-1,'H');for(let a of [hx+20,480])rail(a,hy+20,a,hf-20,a===480?-1:1,'H')
 
 // Ada
 const marble=surface(mat(0xdacfbf,null,.235),'Marble006',165,.8,.065,.27,'marble')
@@ -724,7 +730,7 @@ for(let q of [[191,348,1],[191,432,1],[301,348,-1],[301,432,-1],[242.5,295,0],[2
 qaTag='';cylinder(245,400,93,11,4,oak,furn,15);for(let a of [0,2,4])sphere(245+6*Math.cos(a),400+6*Math.sin(a),100,4,4,4,mat(0xda8225))
 plant(243,370,93,1.1)
 // Mutfak
-qaTag='Boy dolabı';box([195,196.5,620,679,8,197.98],sage);box([115,196.5,625,678,0,8],dark)
+qaTag='Boy dolabı';box([195,196.5,(620+northDelta),(679+northDelta),8,197.98],sage);box([115,196.5,(625+northDelta),(678+northDelta),0,8],dark)
 qaTag='';const steel=mat(0xd7d3ce,null,.26,.76),chrome=new T.MeshPhysicalMaterial({color:0xe2e0dc,roughness:.14,metalness:.92,clearcoat:.36,clearcoatRoughness:.13}),motion=[]
 chrome.envMapIntensity=1.35;steel.envMapIntensity=1.15
 function slide(id,fn){let g=new T.Group();furn.add(g);g.userData.detail=id;motion.push(v=>fn(g,v));return g}
@@ -743,30 +749,30 @@ function printPanel(txt,w,h,x,y,z,angle=0,color='#f6f1e7'){
 inox.onBeforeCompile=p=>{p.fragmentShader=p.fragmentShader.replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
 float brush=.5+.5*sin(gl_FragCoord.y*1.71);
 roughnessFactor+=.009*(brush-.5);`)}
-qaTag='Buzdolabı';block([198.85,289.65,585,649.7,0,177.5])
-box([198.85,289.65,592,649.7,2,177.5],inox,false,.74)
-box([199.15,289.35,590.8,592,4,176.7],black)
-box([198.85,289.65,585,646,0,4],dark,false,.28)
+qaTag='Buzdolabı';block([198.85,289.65,(585+northDelta),(649.7+northDelta),0,177.5])
+box([198.85,289.65,(592+northDelta),(649.7+northDelta),2,177.5],inox,false,.74)
+box([199.15,289.35,(590.8+northDelta),(592+northDelta),4,176.7],black)
+box([198.85,289.65,(585+northDelta),(646+northDelta),0,4],dark,false,.28)
 for(let [x,X] of [[198.85,248.45],[249.05,289.65]]){
- box([x,X,585.16,591,4,177.5],inox,false,.57)
+ box([x,X,(585.16+northDelta),(591+northDelta),4,177.5],inox,false,.57)
  let a=x<241.75?X-2:x
- box([a,a+2,585.12,585.5,64,127],black,false,.5)
+ box([a,a+2,(585.12+northDelta),(585.5+northDelta),64,127],black,false,.5)
  let q=x<241.75?a:a+1.78
- box([q,q+.22,585.07,585.2,64,127],steel,false,.1)
+ box([q,q+.22,(585.07+northDelta),(585.2+northDelta),64,127],steel,false,.1)
 }
-box([248.75,248.95,585.3,590,6,175],black)
-printPanel('Haier',10,2.3,210.75,585.05,167)
-box([263.75,273.75,585.09,585.1,104,130],panelGlass,false,.45)
-printPanel('−18°',8,2,268.75,585.02,125,0,'#bedce7');printPanel('04°',8,2,268.75,585.02,121)
-for(let z of [108,111,114])box([267.75,269.75,584.9,585.1,z,z+.13],nickel)
-qaTag='Havalandırma';for(let x of [195,291])box([x,x+.98,586,591,178,198],inox,false,.12)
-for(let x of [205,243,281])box([x,x+.65,590,591,178,198],black)
-box([196,291,679,680,178,198],black)
-box([195,196.5,591,619.99,178,198],sage)
+box([248.75,248.95,(585.3+northDelta),(590+northDelta),6,175],black)
+printPanel('Haier',10,2.3,210.75,(585.05+northDelta),167)
+box([263.75,273.75,(585.09+northDelta),(585.1+northDelta),104,130],panelGlass,false,.45)
+printPanel('−18°',8,2,268.75,(585.02+northDelta),125,0,'#bedce7');printPanel('04°',8,2,268.75,(585.02+northDelta),121)
+for(let z of [108,111,114])box([267.75,269.75,(584.9+northDelta),(585.1+northDelta),z,z+.13],nickel)
+qaTag='Havalandırma';for(let x of [195,291])box([x,x+.98,(586+northDelta),(591+northDelta),178,198],inox,false,.12)
+for(let x of [205,243,281])box([x,x+.65,(590+northDelta),(591+northDelta),178,198],black)
+box([196,291,(679+northDelta),(680+northDelta),178,198],black)
+box([195,196.5,(591+northDelta),(619.99+northDelta),178,198],sage)
 // D2 bitişinde kaplama yok.
 // Açık hava yolu, koyu renk eloksallı lameller
-for(let z of [178,197.4])box([196,291,585.6,586,z,z+.55],inox)
-for(let z=179.6;z<197;z+=2.2)box([196,291,586.3,590,z,z+.46],inox,false,.17)
+for(let z of [178,197.4])box([196,291,(585.6+northDelta),(586+northDelta),z,z+.55],inox)
+for(let z=179.6;z<197;z+=2.2)box([196,291,(586.3+northDelta),(590+northDelta),z,z+.46],inox,false,.17)
 
 qaTag='';// S03. Ayrı duvar geçişleri, güç grubu ve alçak gerilim terminalleri
 const tvFace=new T.Group(),tvService=new T.Group();furn.add(tvFace);scene.add(tvService)
@@ -819,7 +825,7 @@ function vessel(a,b,c,d,h,l,w,deep,m,shell){
 }
 // SCH-P34100 · sağ damlalık, arka kumanda şeridi ve tek çalışma haznesi.
 const pvd=mat(0x373a3c,null,.33,.58),graphite=mat(0x272726,null,.44,.2)
-qaTag='Tezgâh';for(let q of [[7,13,212.2,619],[61,67,212.2,619],[13,61,212.2,275.2],[13,61,373.2,619]])box([...q,86,88],marble)
+qaTag='Tezgâh';for(let q of [[7,13,212.2,(619+northDelta)],[61,67,212.2,(619+northDelta)],[13,61,212.2,275.2],[13,61,373.2,(619+northDelta)]])box([...q,86,88],marble)
 qaTag='Evye';for(let q of [[12,24,274.2,374.2],[60,62,274.2,374.2],[24,60,274.2,300.2],[24,60,372.2,374.2]])box([...q,87.7,88.32],pvd,false,.18)
 for(let q of [[23.55,24,300.2,372.2],[60,60.45,300.2,372.2],[24,60,299.75,300.2],[24,60,372.2,372.65]])box([...q,66,88.32],pvd)
 box([23.55,60.45,299.75,372.65,65.4,66],pvd,false,.24)
@@ -849,7 +855,7 @@ cylinder(18,367.8,92.18,1.2,1.6,chrome);cylinder(18,367.8,93.78,.6,.1,black)
 qaTag='Su musluğu';pipe([[17,298.2,88.5],[17,298.2,109],[23,298.2,112],[29,298.2,105]],.59,chrome)
 cylinder(17,298.2,88.5,1.6,5,pvd)
 
-qaTag='Kuzey tezgâhı';box([7,115,619,679,86,88],marble)
+qaTag='Kuzey tezgâhı';box([7,115,(619+northDelta),(679+northDelta),86,88],marble)
 qaTag='Tezgâh arkası';box([0,2,374.25,572.4,88,145.98],marble);box([0,2,558,572.4,145.98,160.3],marble)
 qaTag='Üst dolap';box([0,33,374.2,375.8,146,269],sage)
 
@@ -861,13 +867,13 @@ let hose=cylinder(35,338.2,120,.78,1,black)
 motion.push(v=>{hose.scale.y=1+10*v;hose.position.y=120.5-5*v})
 part(nozzle,[36.75,37.28,337.55,338.85,110,115],dark)
 
-qaTag='Baza';for(let b of [[7,65,212.2,619,8,86],[7,115,619,679,8,86]])block(b)
-for(let [l,u] of [[212,386],[446,679]]){qaTag="Baza "+l;box([7,61,l,u,0,10],dark)}qaTag="Köşe bazası";box([61,114,625,679,0,10],dark)
+qaTag='Baza';for(let b of [[7,65,212.2,(619+northDelta),8,86],[7,115,(619+northDelta),(679+northDelta),8,86]])block(b)
+for(let [l,u] of [[212,386],[446,(679+northDelta)]]){qaTag="Baza "+l;box([7,61,l,u,0,10],dark)}qaTag="Köşe bazası";box([61,114,(625+northDelta),(679+northDelta),0,10],dark)
 qaTag='Alt dolap';for(let y of [239,276,384.6,446,494.9,556]){qaTag="Alt dolap "+y;box([8,64.8,y,y+1.35,10,85.8],sage)}
 for(let y of [494.95,555.78]){qaTag="Alt dolap "+y;box([64.82,66.9,y,y+1.18,10,85.88],sage)}
 for(let [a,b] of [[239,386],[446,494.9]]){qaTag="Dolap kaydı "+a;box([64.9,66.94,a,b,83.08,85.94],sage)}
 qaTag="Alt dolap 213.8";box([7.15,66.92,212.2,213.76,8,85.96],sage,false,.18)
-for(let [a,b] of [[213.8,239],[557.4,618.9]]){qaTag="Alt dolap "+a;cabinet([9,65,a,b,10,86],1,'w',sage,3)}
+for(let [a,b] of [[213.8,239],[557.4,(618.9+northDelta)]]){qaTag="Alt dolap "+a;cabinet([9,65,a,b,10,86],1,'w',sage,3)}
 for(let [a,b] of [[239,276],[276,386],[446,496]]){
 qaTag=a===239?"Çöp çekmecesi":a===276?"Evye dolabı":"Çekmece";box([10,65,a,b,9,10],oak);box([62,65,a,b,82,86],dark)
 }
@@ -917,23 +923,23 @@ for(let z of [24,51]){
  for(let h of [z,z+9])rod([60,389,h],[60,443,h],.38,.38,steel)
  for(let y=390;y<444;y+=6)rod([60,y,z],[60,y,z+9],.25,.25,steel)
  qaTag="";for(let y=398;y<434;y+=5)rod([40,y,z+10],[40,y+1,z+10],10,10,ceramic)}
-qaTag='Köşe dolabı';box([7,115,620,679,10,12],oak);box([113,114.95,621.05,679,10,85.92],sage)
-let corner=hinge('M07',112,620,0,'y',-1.58)
-part(corner,[67,112,619,621,10,85.9],sage);box([112,115,619,621,10,86],sage)
+qaTag='Köşe dolabı';box([7,115,(620+northDelta),(679+northDelta),10,12],oak);box([113,114.95,(621.05+northDelta),(679+northDelta),10,85.92],sage)
+let corner=hinge('M07',112,(620+northDelta),0,'y',-1.58)
+part(corner,[67,112,(619+northDelta),(621+northDelta),10,85.9],sage);box([112,115,(619+northDelta),(621+northDelta),10,86],sage)
 // Ön sepetler çıktıktan sonra arka sepetler yana kayar.
 for(let z of [18,52]){
- for(let y of [626,667])box([11,111,y,y+1.3,z-2,z],steel)
+ for(let y of [(626+northDelta),(667+northDelta)])box([11,111,y,y+1.3,z-2,z],steel)
  for(let x of [71,104]){
  let runner=slide('M07',(g,t)=>g.position.z=24*Math.min(1,Math.max(0,(t-.39)/.33)))
- part(runner,[x,x+1.4,625,668,z-1,z],chrome)}
+ part(runner,[x,x+1.4,(625+northDelta),(668+northDelta),z-1,z],chrome)}
  for(let i of [0,1]){
  let basket=slide('M07',(g,t)=>{let u=Math.min(1,Math.max(0,(t-.39)/.33)),v=Math.max(0,(t-.72)/.28)
  g.position.x=i?0:-52*v;g.position.z=i?48*u:0})
  let a=i?69:17
- qaTag="Köşe dolabı";part(basket,[a,a+39,625,668,z,z+1.7])
- for(let y of [626,667])part(basket,[a,a+39,y,y+.65,z+2,z+7],steel)
- for(let x of [a+1,a+38])part(basket,[x,x+.6,626,667,z+2,z+7],chrome)
-qaTag="";for(let x of [a+10,a+28])for(let y of [636,655]){
+ qaTag="Köşe dolabı";part(basket,[a,a+39,(625+northDelta),(668+northDelta),z,z+1.7])
+ for(let y of [(626+northDelta),(667+northDelta)])part(basket,[a,a+39,y,y+.65,z+2,z+7],steel)
+ for(let x of [a+1,a+38])part(basket,[x,x+.6,(626+northDelta),(667+northDelta),z+2,z+7],chrome)
+qaTag="";for(let x of [a+10,a+28])for(let y of [(636+northDelta),(655+northDelta)]){
  cylinder(x,y,z+1.7,7,12,i?ceramic:olive,basket);cylinder(x,y,z+13.7,7.2,1.3,ash,basket)}}}
 
 qaTag='Üst dolap';upperCab([0,31,375.85,493,186,269],2,'w')
@@ -943,8 +949,8 @@ for(let y of [375.85,434.4]){
  qaTag='Üst dolap';let upper=hinge('M09',32,y,186,'z',-1.3)
  finishDoor('w',33,y,y===434.4?493:434.4,146,186,upper)
 qaTag=""; for(let j=0;j<4;j++)cylinder(21,y+8+j*13,147.6,5,12,ceramic)}
-qaTag='Boy dolabı';upperCab([115,195,621,679,8,146],2)
-upperCab([115,195,621,679,146,269],2)
+qaTag='Boy dolabı';upperCab([115,195,(621+northDelta),(679+northDelta),8,146],2)
+upperCab([115,195,(621+northDelta),(679+northDelta),146,269],2)
 
 qaTag='Ocak';box([11,63,496.9,555.1,84.3,88.8],steel,false,.32)
 for(let j=0;j<4;j++){let y=510+j*10.5;cylinder(59,y,88.8,1.82,1.96,black);cylinder(59,y,90.76,1.66,.14,steel);box([58.9,59.1,y,y+1.48,90.9,91],dark)}
@@ -1018,11 +1024,11 @@ box([414,415,178.94,179,224.45,225.1],edgeAC,false,.08)
 
 printPanel('MITSUBISHI ELECTRIC',16,1.42,450,179.02,231,pi,'#343733')
 qaTag='';root=air
-glb('klima_ic_split',[106,186,824,849,212,242],pi)
+glb('klima_ic_split',[106,186,(824+childY),(849+childY),212,242],pi)
 glb('klima_ic_split',[659,740,834,859,212,242],pi)
 root=furn
 glb('kanepe_melaina_131',[740,820,314.2,458,0,88],pi/2,olive)
-root=tvCover;plant(647,400,42,.78);root=furn;plant(79,640,89,1);plant(529,1107,85,.8);plant(586,854,51,.7)
+root=tvCover;plant(647,400,42,.78);root=furn;plant(79,640+northDelta,89,1);plant((529+bedX),1107,85,.8);plant(586,854,51,.7)
 // Gardıroplar
 const childCloset=new T.Group();furn.add(childCloset)
 for(let [z,h] of [[0,208],[208,255]]){
@@ -1050,67 +1056,67 @@ softened(418,56,59,18,35,35,olive,.16,-.12)
 qaTag='Balkon sehpa';cylinder(491,6,0,11,45,oak);cylinder(491,6,45,25,3,marble);qaTag="";plant(491,6,48,.53)
 qaTag='';block([466,516,-19,31,0,48])
 // Çamaşır odası
-qaTag='Makine rafı';box([7,67,747,807,84.5,95],white)
-box([7.2,66.8,745.15,745.7,95,104],white)
-for(let j=0;j<10;j++)box([11,38,745,745.18,96+j*.7,96.25+j*.7],dark)
-qaTag='Kurutma paneli';box([10,64,745.18,745.76,164,178.6],ceramic,false,.46)
-box([13,32,745,745.25,166,176],panelGlass,false,.26)
-printPanel('02:15',13,3.2,22,744.96,171,0,'#fac689')
-rod([39,744,171],[39,745.22,171],4.1,4.1,steel)
-printPanel('BOSCH',12,2.3,55,745.02,172,0,'#33373a')
+qaTag='Makine rafı';box([7,67,(747+machineY),(807+machineY),84.5,95],white)
+box([7.2,66.8,(745.15+machineY),(745.7+machineY),95,104],white)
+for(let j=0;j<10;j++)box([11,38,(745+machineY),(745.18+machineY),96+j*.7,96.25+j*.7],dark)
+qaTag='Kurutma paneli';box([10,64,(745.18+machineY),(745.76+machineY),164,178.6],ceramic,false,.46)
+box([13,32,(745+machineY),(745.25+machineY),166,176],panelGlass,false,.26)
+printPanel('02:15',13,3.2,22,(744.96+machineY),171,0,'#fac689')
+rod([39,(744+machineY),171],[39,(745.22+machineY),171],4.1,4.1,steel)
+printPanel('BOSCH',12,2.3,55,(745.02+machineY),172,0,'#33373a')
 
 qaTag='Kombi';root=plantRoom
-box([0,27,701,741,116,178.6],ceramic,true,1.7);box([27,27.5,705,737,122,135],dark);box([27.5,28,716,726,125,131],black)
-for(let y of [710,731])sphere(28,y,128,1,2,2,nickel)
-for(let y of [706,714,722,730,737])pipe([[16,y,116],[16,y,95],[13,y,92],[0,y,92]],1,nickel)
+box([0,27,(701+laundryY),(741+laundryY),116,178.6],ceramic,true,1.7);box([27,27.5,(705+laundryY),(737+laundryY),122,135],dark);box([27.5,28,(716+laundryY),(726+laundryY),125,131],black)
+for(let y of [(710+laundryY),(731+laundryY)])sphere(28,y,128,1,2,2,nickel)
+for(let y of [(706+laundryY),(714+laundryY),(722+laundryY),(730+laundryY),(737+laundryY)])pipe([[16,y,116],[16,y,95],[13,y,92],[0,y,92]],1,nickel)
 root=furn
-for(let z of [1,90])for(let i=0;i<42;i+=5)box([32.7,33,699+i,702+i,z,z+.32],nickel)
-for(let y of [699,742])for(let i=0;i<88;i+=5)box([32.7,33,y,y+.3,i,i+3],nickel)
-qaTag='';for(let i=0;i<6;i++){let x=162+i*20;box([x-1,x+1,800,807,157,159],bronze);sphere(x,800,158,2,2,2,oak)}
-qaTag='Çamaşır dolabı';cabinet([116,229,697,728,0,90],2,'n');cabinet([116,291,697,728,90,209],3,'n')
-box([291.05,291.95,697,730,0,209],sage,true)
+for(let z of [1,90])for(let i=0;i<42;i+=5)box([32.7,33,(699+laundryY)+i,(702+laundryY)+i,z,z+.32],nickel)
+for(let y of [(699+laundryY),(742+laundryY)])for(let i=0;i<88;i+=5)box([32.7,33,y,y+.3,i,i+3],nickel)
+qaTag='';for(let i=0;i<6;i++){let x=162+i*20;box([x-1,x+1,(800+machineY),(807+machineY),157,159],bronze);sphere(x,(800+machineY),158,2,2,2,oak)}
+qaTag='Çamaşır dolabı';cabinet([116,229,(697+laundryY),(728+laundryY),0,90],2,'n');cabinet([116,291,(697+laundryY),(728+laundryY),90,209],3,'n')
+box([291.05,291.95,(697+laundryY),(730+laundryY),0,209],sage,true)
 
 
-box([231,291,697,698,0,90],oak);box([230,231,697,730,0,90],sage)
+box([231,291,(697+laundryY),(698+laundryY),0,90],oak);box([230,231,(697+laundryY),(730+laundryY),0,90],sage)
 qaTag='Dikey süpürge';// V15 · duvar yuvasından taşınan 25 × 26 × 126 cm zarf
 const violet=mat(0x59407e,null,.34,.28),copper=mat(0xb78748,null,.28,.62),gun=mat(0x47484c,null,.32,.42)
 const can=mat(0xb9d0cc,null,.12,.16);Object.assign(can,{transparent:true,opacity:.36,depthWrite:false})
-box([81,94,697,699.5,111,140],gun,false,1.15)
-box([81.5,93.5,699.4,708,114,119],gun,false,1)
-box([82.7,92.3,699.4,703,128,136],gun,false,1)
-pipe([[92,699,118],[96,699,110],[101,699,108],[105,699,117],[108,699,121]],.34,black)
-for(let z of [114,137])sphere(87.5,699.5,z,.63,.4,.63,nickel)
+box([81,94,(697+laundryY),(699.5+laundryY),111,140],gun,false,1.15)
+box([81.5,93.5,(699.4+laundryY),(708+laundryY),114,119],gun,false,1)
+box([82.7,92.3,(699.4+laundryY),(703+laundryY),128,136],gun,false,1)
+pipe([[92,(699+laundryY),118],[96,(699+laundryY),110],[101,(699+laundryY),108],[105,(699+laundryY),117],[108,(699+laundryY),121]],.34,black)
+for(let z of [114,137])sphere(87.5,(699.5+laundryY),z,.63,.4,.63,nickel)
 const cleaner=new T.Group();furn.add(cleaner);root=cleaner
 // Filtre, motor ve hazne yatay taşıyıcıdan öne açılır.
 const axle=(y,z,Y,Z,r,R,m)=>rod([87.5,y,z],[87.5,Y,Z],r,R,m)
-axle(703,137,710,134,5.25,5.65,violet)
-for(let i=0;i<14;i++)axle(703+i*.41,137-i*.175,703.16+i*.41,136.94-i*.175,5.46+i*.024,5.46+i*.024,gun)
-axle(709,134,718,129,5.8,5.8,gun)
+axle((703+laundryY),137,(710+laundryY),134,5.25,5.65,violet)
+for(let i=0;i<14;i++)axle((703+laundryY)+i*.41,137-i*.175,(703.16+laundryY)+i*.41,136.94-i*.175,5.46+i*.024,5.46+i*.024,gun)
+axle((709+laundryY),134,(718+laundryY),129,5.8,5.8,gun)
 for(let j=0;j<11;j++){let t=j*pi*2/11,X=87.5+5.6*Math.sin(t),Z=5.6*Math.cos(t)
-rod([X,712+Z*.43,133+Z*.9],[X,718+Z*.43,130+Z*.9],1.72,.92,copper)}
-axle(717,129,717.5,114,5.5,5.2,can)
-axle(717,129,717.5,117,3.6,2.3,nickel)
-axle(717.5,115,717.5,113,5.5,5.5,gun)
-axle(707,130,704,119,1.85,2.3,gun)
-box([83,92,701,714,117,121],gun,false,1.4)
-box([86,89,708,711,126,129],mat(0xb83528),false,.6)
-axle(717.5,113,716,106,2.3,1.68,gun)
-axle(716,106,710,26,1.49,1.49,copper)
-axle(710,26,709,21,1.95,2.15,gun)
-axle(709,21,714,19,2,2.4,gun)
-box([75,100,706,717,16.5,21.6],gun,false,2.1)
-rod([75.5,719.7,18.4],[99.5,719.7,18.4],2.4,2.4,violet)
-for(let x of [75,98])rod([x,711,18.5],[x+2,711,18.5],2.48,2.48,black)
-for(let x of [76,81,86,91,96])rod([x,719.7,18.4],[x+.7,719.7,18.4],2.41,2.41,copper)
-box([76,99,715,720,20.8,21.7],nickel,false,.38)
+rod([X,(712+laundryY)+Z*.43,133+Z*.9],[X,(718+laundryY)+Z*.43,130+Z*.9],1.72,.92,copper)}
+axle((717+laundryY),129,(717.5+laundryY),114,5.5,5.2,can)
+axle((717+laundryY),129,(717.5+laundryY),117,3.6,2.3,nickel)
+axle((717.5+laundryY),115,(717.5+laundryY),113,5.5,5.5,gun)
+axle((707+laundryY),130,(704+laundryY),119,1.85,2.3,gun)
+box([83,92,(701+laundryY),(714+laundryY),117,121],gun,false,1.4)
+box([86,89,(708+laundryY),(711+laundryY),126,129],mat(0xb83528),false,.6)
+axle((717.5+laundryY),113,(716+laundryY),106,2.3,1.68,gun)
+axle((716+laundryY),106,(710+laundryY),26,1.49,1.49,copper)
+axle((710+laundryY),26,(709+laundryY),21,1.95,2.15,gun)
+axle((709+laundryY),21,(714+laundryY),19,2,2.4,gun)
+box([75,100,(706+laundryY),(717+laundryY),16.5,21.6],gun,false,2.1)
+rod([75.5,(719.7+laundryY),18.4],[99.5,(719.7+laundryY),18.4],2.4,2.4,violet)
+for(let x of [75,98])rod([x,(711+laundryY),18.5],[x+2,(711+laundryY),18.5],2.48,2.48,black)
+for(let x of [76,81,86,91,96])rod([x,(719.7+laundryY),18.4],[x+.7,(719.7+laundryY),18.4],2.41,2.41,copper)
+box([76,99,(715+laundryY),(720+laundryY),20.8,21.7],nickel,false,.38)
 root=furn
-block([75,100,697,723,16,142])
+block([75,100,(697+laundryY),(723+laundryY),16,142])
 
-qaTag='';for(let i=0;i<5;i++){let y=162+i*20;rod([i*20+162,800,158],[y,807,158],.88,.88,oak);rod([y,799.6,158],[y,800.4,158],1.62,1.62,bronze)}
-qaTag="Kombi";for(let y of [705,726]){rod([30.6,y,131],[31.4,y,131],.3,.3,white)}
-for(let i=0;i<16;i++)box([30.02,30.22,706+i*1.85,707+i*1.85,176,180],nickel,false,.09)
-box([30.02,30.22,702,740,138,138.25],nickel)
-for(let i=0;i<3;i++)sphere(31.1,713+i*2,120,.28,.27,.27,i===0?warm:gun)
+qaTag='';for(let i=0;i<5;i++){let y=162+i*20;rod([i*20+162,(800+machineY),158],[y,(807+machineY),158],.88,.88,oak);rod([y,(799.6+machineY),158],[y,(800.4+machineY),158],1.62,1.62,bronze)}
+qaTag="Kombi";for(let y of [(705+laundryY),(726+laundryY)]){rod([30.6,y,131],[31.4,y,131],.3,.3,white)}
+for(let i=0;i<16;i++)box([30.02,30.22,(706+laundryY)+i*1.85,(707+laundryY)+i*1.85,176,180],nickel,false,.09)
+box([30.02,30.22,(702+laundryY),(740+laundryY),138,138.25],nickel)
+for(let i=0;i<3;i++)sphere(31.1,(713+laundryY)+i*2,120,.28,.27,.27,i===0?warm:gun)
 qaTag='';// Yumuşak havlu kenarı
 
 for(let x of [663,700]){let w=x===663?36:30;box([x-w/2,x+w/2,402,423,42,44],x===663?weave:sage,false,.4);box([x-w/2+.1,x+w/2-.1,402.3,422.7,42.28,43.7],white,false,.22)}
@@ -1123,106 +1129,107 @@ box([0,1,0,58,-18,18],ash,false,0,lid)
 box([-1,0,0,58,-18,18],white,false,0,lid)
 root=furn
 // Banyo · doğu rezervuar, batı lavabo
-qaTag='Rezervuar';box([300.5,315.5,1052,1110,0,115],tile,true)
-box([314.24,315.54,1068.7,1093.3,91.8,108.2],steel)
-for(let [y,r] of [[1076,3.6],[1087,2.6]]){rod([315.54,y,100],[315.61,y,100],r,r,black);rod([315.61,y,100],[315.67,y,100],r-.18,r-.18,chrome)}
-glb('klozet_asma',[315.5,369.5,1062.75,1099.25,8,43],-pi/2)
-qaTag='Klozet dolabı';cabinet([309,328,1052,1110,118,269],2,'w',sage,2)
-box([300.5,318,1052,1110,115,118],oak)
-qaTag='';rod([315.5,1057,65],[320.5,1057,65],2.5,1.4,chrome)
+qaTag='Rezervuar';box([(300.5+westX),(315.5+westX),1052,1110,0,115],tile,true)
+box([(314.24+westX),(315.54+westX),1068.7,1093.3,91.8,108.2],steel)
+for(let [y,r] of [[1076,3.6],[1087,2.6]]){rod([(315.54+westX),y,100],[(315.61+westX),y,100],r,r,black);rod([(315.61+westX),y,100],[(315.67+westX),y,100],r-.18,r-.18,chrome)}
+glb('klozet_asma',[(315.5+westX),(369.5+westX),1062.75,1099.25,8,43],-pi/2)
+qaTag='Klozet dolabı';cabinet([(309+westX),(328+westX),1052,1110,118,269],2,'w',sage,2)
+box([(300.5+westX),(318+westX),1052,1110,115,118],oak)
+qaTag='';rod([(315.5+westX),1057,65],[(320.5+westX),1057,65],2.5,1.4,chrome)
 cylinder(359,1123,0,9,25,ceramic);cylinder(359,1123,25,9.2,.6,bronze);cylinder(359,1123,25.6,9.2,1.3,ash)
 box([366,370,1120,1126,1,2],steel)
 
-qaTag='Lavabo dolabı';cabinet([453,498,1046,1115,29,65],1,'e',oak,2);box([453,455,1046,1115,65,83],oak)
-qaTag='Lavabo';vessel(448,498,1045,1116,85,[457,485],[1059,1101],14,ceramic,ceramic)
-box([488,498,1045,1116,85,110],tile)
-qaTag='Lavabo bataryası';rod([488,1080,103],[485,1080,103],3.2,3.2,steel)
-pipe([[486,1080,103],[477,1080,103],[473,1080,102.8],[470.9,1080,101]],1.18,chrome)
-rod([488,1091,103],[484,1091,103],2.35,2.35,steel);rod([484,1091,103],[484,1091,109],.65,.65,chrome)
+qaTag='Lavabo dolabı';cabinet([(453+bathX),(498+bathX),1046,1115,29,65],1,'e',oak,2);box([(453+bathX),(455+bathX),1046,1115,65,83],oak)
+qaTag='Lavabo';vessel((448+bathX),(498+bathX),1045,1116,85,[(457+bathX),(485+bathX)],[1059,1101],14,ceramic,ceramic)
+box([(488+bathX),(498+bathX),1045,1116,85,110],tile)
+qaTag='Lavabo bataryası';rod([(488+bathX),1080,103],[(485+bathX),1080,103],3.2,3.2,steel)
+pipe([[(486+bathX),1080,103],[(477+bathX),1080,103],[(473+bathX),1080,102.8],[(470.9+bathX),1080,101]],1.18,chrome)
+rod([(488+bathX),1091,103],[(484+bathX),1091,103],2.35,2.35,steel);rod([(484+bathX),1091,103],[(484+bathX),1091,109],.65,.65,chrome)
 qaTag='';const reflection=new Reflector(new T.PlaneGeometry(125.3,207.8),{color:0x989998,textureWidth:mobile||lite?512:768,textureHeight:mobile||lite?512:768,multisample:mobile?0:4,clipBias:.0001})
-reflection.position.set(-434.75,104,-1148.94);reflection.name='banyo';reflection.raycast=()=>{}
+reflection.position.set(-(434.75+bathX),104,-1148.94);reflection.name='banyo';reflection.raycast=()=>{}
 Object.assign(reflection.material,{transparent:true,depthWrite:false})
 reflection.material.fragmentShader=reflection.material.fragmentShader.replace('color ), 1.0','color ), .115')
 const reflectPass=reflection.onBeforeRender
 reflection.onBeforeRender=function(renderer,world,camera,...rest){if(camera===cam){const hidden=reflectors.filter(q=>q!==this&&q.visible);hidden.forEach(q=>q.visible=false);reflectPass.call(this,renderer,world,camera,...rest);hidden.forEach(q=>q.visible=true)}}
 reflectors.push(reflection);furn.add(reflection)
 const screenMat=new T.MeshPhysicalMaterial({color:0xd4e9e6,roughness:.055,metalness:.13,envMapIntensity:1.65,transparent:true,opacity:.09,clearcoat:1,depthWrite:false})
-qaTag='Duş camı';box([372,497.5,1149,1150,0,208],screenMat,true)
+qaTag='Duş camı';box([(372+bathX),(497.5+bathX),1149,1150,0,208],screenMat,true)
 let tint=Object.assign(mat(0x739590,null,.1,.65),{transparent:true,opacity:.48})
-box([372,372.16,1149,1150,0,208],tint);box([372,497.5,1149,1150,207.8,208],tint)
-box([372,497.5,1148.6,1150.4,-1,.04],nickel);box([497.4,497.5,1148.6,1150.4,0,208],nickel)
+box([(372+bathX),(372.16+bathX),1149,1150,0,208],tint);box([(372+bathX),(497.5+bathX),1149,1150,207.8,208],tint)
+box([(372+bathX),(497.5+bathX),1148.6,1150.4,-1,.04],nickel);box([(497.4+bathX),(497.5+bathX),1148.6,1150.4,0,208],nickel)
 qaTag='';function slope(a,b,c,d,z,h,m){
  let geo=new T.PlaneGeometry(b-a,d-c),v=geo.attributes.position
  for(let i=0;i<v.count;i++){let X=v.getX(i),Y=v.getY(i);v.setXYZ(i,X,Y>0?h:z,-Y)}
  geo.computeVertexNormals();mesh(geo,m,(a+b)/2,(d+c)/2,0)}
-for(let [a,b] of [[309,369],[369,429],[429,497.5]])slope(a,b,1150,1218,0,-1.36,tile)
+for(let [a,b] of [[(309+westX),369],[369,429],[429,(497.5+bathX)]])slope(a,b,1150,1218,0,-1.36,tile)
 for(let x of [369,429])slope(x,x+.2,1150,1218,.015,-1.345,dark)
-slope(309,497.5,1218,1235,-1.42,-1.42,tile)
-box([310,489.5,1218,1221,-2,-1.4],black);box([310.3,489.2,1218.52,1220.48,-1.4,-1.39],steel)
-for(let y of [1218,1220.8])box([310,489.5,y,y+.2,-1.42,-1.36],chrome)
-qaTag='Duş';rod([497.5,1194,220],[496.5,1194,220],3.7,3.7,steel)
-rod([497.5,1194,220],[418,1194,220],1.2,1.2,chrome);cylinder(418,1194,217,1.6,3,chrome)
-cylinder(418,1194,216,12,1.2,chrome);cylinder(418,1194,215.9,11.6,.16,steel)
-for(let a=0;a<32;a++)for(let r of [5,8,10.6])cylinder(418+r*Math.cos(a*pi/16),1194+r*Math.sin(a*pi/16),215.5,.24,.42,dark)
-box([496.5,497.5,1153,1179,105,115],steel,false,1)
-for(let y of [1159,1172]){rod([497.5,y,110],[492.5,y,110],3.25,3.25,chrome);rod([492.5,y,110],[492.5,y,112.9],.23,.23,black)}
-pipe([[497.5,1185,90],[490.5,1185,86],[485.5,1186,52],[481.5,1194,39],[482.5,1161,58],[490.5,1158,135]],.76,steel)
-rod([497.5,1158,138],[490.5,1158,138],2,2,chrome);cylinder(490.5,1158,134,1.65,21,chrome);rod([491.5,1158,155],[489.5,1158,155],5,5,steel)
+slope((309+westX),(497.5+bathX),1218,1235,-1.42,-1.42,tile)
+box([(310+westX),(489.5+bathX),1218,1221,-2,-1.4],black);box([(310.3+westX),(489.2+bathX),1218.52,1220.48,-1.4,-1.39],steel)
+for(let y of [1218,1220.8])box([(310+westX),(489.5+bathX),y,y+.2,-1.42,-1.36],chrome)
+qaTag='Duş';rod([(497.5+bathX),1194,220],[(496.5+bathX),1194,220],3.7,3.7,steel)
+rod([(497.5+bathX),1194,220],[(418+bathX),1194,220],1.2,1.2,chrome);cylinder((418+bathX),1194,217,1.6,3,chrome)
+cylinder((418+bathX),1194,216,12,1.2,chrome);cylinder((418+bathX),1194,215.9,11.6,.16,steel)
+for(let a=0;a<32;a++)for(let r of [5,8,10.6])cylinder((418+bathX)+r*Math.cos(a*pi/16),1194+r*Math.sin(a*pi/16),215.5,.24,.42,dark)
+box([(496.5+bathX),(497.5+bathX),1153,1179,105,115],steel,false,1)
+for(let y of [1159,1172]){rod([(497.5+bathX),y,110],[(492.5+bathX),y,110],3.25,3.25,chrome);rod([(492.5+bathX),y,110],[(492.5+bathX),y,112.9],.23,.23,black)}
+pipe([[(497.5+bathX),1185,90],[(490.5+bathX),1185,86],[(485.5+bathX),1186,52],[(481.5+bathX),1194,39],[(482.5+bathX),1161,58],[(490.5+bathX),1158,135]],.76,steel)
+rod([(497.5+bathX),1158,138],[(490.5+bathX),1158,138],2,2,chrome);cylinder((490.5+bathX),1158,134,1.65,21,chrome);rod([(491.5+bathX),1158,155],[(489.5+bathX),1158,155],5,5,steel)
 
-qaTag='Aynalı dolap';box([482,498,1045,1116,110,188],oak);box([481.7,482,1058,1114,111,186],mirror)
-box([470,498,1044,1117,188,192],oak);let vanityBulbs=[]
-qaTag='';for(let y of [1061,1099]){cylinder(476,y,187,3,1,nickel);vanityBulbs.push(cylinder(476,y,186.6,2.5,.5,warm))}
-const vanityLight=light(461,1080,172,2050,148)
+qaTag='Aynalı dolap';box([(482+bathX),(498+bathX),1045,1116,110,188],oak);box([(481.7+bathX),(482+bathX),1058,1114,111,186],mirror)
+box([(470+bathX),(498+bathX),1044,1117,188,192],oak);let vanityBulbs=[]
+qaTag='';for(let y of [1061,1099]){cylinder((476+bathX),y,187,3,1,nickel);vanityBulbs.push(cylinder((476+bathX),y,186.6,2.5,.5,warm))}
+const vanityLight=light((461+bathX),1080,172,2050,148)
 root=heat
-qaTag='Havlupan';for(let y of [1121,1143])cylinder(493,y,89,1,57,nickel)
-for(let z=89;z<147;z+=5)box([491,493,1120,1144,z,z+1.8],nickel,false,.8)
+qaTag='Havlupan';for(let y of [1121,1143])cylinder((493+bathX),y,89,1,57,nickel)
+for(let z=89;z<147;z+=5)box([(491+bathX),(493+bathX),1120,1144,z,z+1.8],nickel,false,.8)
 qaTag='';root=furn
-root=heat;softened(488,1132,122,4,17,24,linen)
-for(let z of [112,115])box([485.8,486.2,1124,1140,z,z+.45],oat);root=furn
+root=heat;softened((488+bathX),1132,122,4,17,24,linen)
+for(let z of [112,115])box([(485.8+bathX),(486.2+bathX),1124,1140,z,z+.45],oat);root=furn
 const bathReturn=new T.Group(),bathParent=root
 bathParent.add(bathReturn);root=bathReturn
 // Kör köşe. Uzun kol kesintisiz, kısa kol 2 cm sabit dönüşle başlar.
-block([429,498,963,985,0,269]);block([472,498,985,1034,0,269])
-qaTag='Banyo dolabı';box([429,498,963,964.6,0,269],sage)
-for(let x of [429,496.4])box([x,x+1.6,964.6,983,0,269],sage)
-box([496.4,498,983,1034,0,269],sage)
-for(let y of [985,1032.4])box([472,496.4,y,y+1.6,0,269],sage)
+const b12Left=D5.ops[0].r1+5+15.19+1 // 310/92 çerçevesi ve 1 cm serbest pay
+block([(b12Left),(498+bathX),(963+bathY),(985+bathY),0,269]);block([(472+bathX),(498+bathX),(985+bathY),(1034+bathY),0,269])
+qaTag='Banyo dolabı';box([(b12Left),(498+bathX),(963+bathY),(964.6+bathY),0,269],sage)
+for(let x of [(b12Left),(496.4+bathX)])box([x,x+1.6,(964.6+bathY),(983+bathY),0,269],sage)
+box([(496.4+bathX),(498+bathX),(983+bathY),(1034+bathY),0,269],sage)
+for(let y of [(985+bathY),(1032.4+bathY)])box([(472+bathX),(496.4+bathX),y,y+1.6,0,269],sage)
 for(let z of [0,44,89,134,179,224,267]){
- box([430.6,496.4,964.6,983,z,z+1.6],oak)
- box([472,496.4,986.6,1032.4,z,z+1.6],oak)}
+ box([(b12Left+1.6),(496.4+bathX),(964.6+bathY),(983+bathY),z,z+1.6],oak)
+ box([(472+bathX),(496.4+bathX),(986.6+bathY),(1032.4+bathY),z,z+1.6],oak)}
 qaTag='';for(let z of [45.6,90.6,135.6]){
- for(let x of [441,452]){cylinder(x,975,z,3.5,13,ceramic);cylinder(x,975,z+13,3.6,1.3,ash)}
- for(let j=0;j<3;j++)box([477,494,994,1029,z+j*5,z+j*5+4.9],j%2?linen:weave,false,1.9)}
-qaTag='Banyo dolabı';box([470,498,983,985,0,269],sage)
-box([470,472,985,987,0,269],sage)
+ for(let x of [(441+bathX),(452+bathX)]){cylinder(x,(975+bathY),z,3.5,13,ceramic);cylinder(x,(975+bathY),z+13,3.6,1.3,ash)}
+ for(let j=0;j<3;j++)box([(477+bathX),(494+bathX),(994+bathY),(1029+bathY),z+j*5,z+j*5+4.9],j%2?linen:weave,false,1.9)}
+qaTag='Banyo dolabı';box([(470+bathX),(498+bathX),(983+bathY),(985+bathY),0,269],sage)
+box([(470+bathX),(472+bathX),(985+bathY),(987+bathY),0,269],sage)
 for(let [z,h] of [[.15,134.6],[134.9,268.85]]){
- let left=hinge('B12',429,985,0,'y',-1.87),right=hinge('B12',470,1034,0,'y',1.52)
+ let left=hinge('B12',(b12Left),(985+bathY),0,'y',-1.87),right=hinge('B12',(470+bathX),(1034+bathY),0,'y',1.52)
  bathReturn.add(left,right)
- part(left,[429.1,469.8,983,985,z,h],sage)
- part(right,[470,472,987.2,1033.9,z,h],sage)
+ part(left,[(b12Left+.1),(469.8+bathX),(983+bathY),(985+bathY),z,h],sage)
+ part(right,[(470+bathX),(472+bathX),(987.2+bathY),(1033.9+bathY),z,h],sage)
  for(let a of [z+10,z+65,h-10]){
- box([430.6,433,976,983,a,a+3],nickel);box([472,479,1030,1032.4,a,a+3],nickel)}}
+ box([(b12Left+1.6),(b12Left+4),(976+bathY),(983+bathY),a,a+3],nickel);box([(472+bathX),(479+bathX),(1030+bathY),(1032.4+bathY),a,a+3],nickel)}}
 qaTag='';
 root=bathParent
-box([497.5,498.5,1150,1235,0,H],tile,true)
+box([(497.5+bathX),(498.5+bathX),1150,1235,0,H],tile,true)
 
 
 
-for(let [a,b,z] of [[963,1052,0],[1052,1110,116],[1110,1235,0]])box([309,310,a,b,z,269],tile)
-for(let y=970;y<1235;y+=60)box([310,310.1,y,y+.25,y>=1052&&y<1110?116:0,269],stone)
-for(let z=60;z<269;z+=60)for(let [a,b] of z<116?[[963,1052],[1110,1235]]:[[963,1235]])box([310,310.1,a,b,z,z+.24],stone)
+for(let [a,b,z] of [[(963+bathY),1052,0],[1052,1110,116],[1110,1235,0]])box([(309+westX),(310+westX),a,b,z,269],tile)
+for(let y=970;y<1235;y+=60)box([(310+westX),(310.1+westX),y,y+.25,y>=1052&&y<1110?116:0,269],stone)
+for(let z=60;z<269;z+=60)for(let [a,b] of z<116?[[(963+bathY),1052],[1110,1235]]:[[(963+bathY),1235]])box([(310+westX),(310.1+westX),a,b,z,z+.24],stone)
 // K duvarında 8 cep, 2 arka katman, net 6. Önde ek duvar yok.
 for(let z of [89,126])box([378,408,1241,1243,z,z+30],tile)
 
 for(let z of [89,126])for(let i=0;i<3;i++){
  let x=384+i*9,h=15+i*3;cylinder(x,1238,z,2.65,h,i===1?olive:ceramic);cylinder(x,1238,z+h,1.5,3,bronze)}
 const grout=Object.assign(mat(0xcbc4b7),{polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-2})
-for(let z of [60,120,180,240])box([309,497.5,1234.81,1234.9,z,z+.2],grout)
+for(let z of [60,120,180,240])box([(309+westX),(497.5+bathX),1234.81,1234.9,z,z+.2],grout)
 for(let x of [369,489])box([x,x+.2,1234.81,1234.9,0,269],grout)
-for(let z of [60,120,180,240])box([497.33,497.45,1150,1235,z,z+.2],grout)
+for(let z of [60,120,180,240])box([(497.33+bathX),(497.45+bathX),1150,1235,z,z+.2],grout)
 
 
-for(let i=0;i<5;i++){let j=125+i*19;box([j,j+13,700,724,92,140],stone)}
+for(let i=0;i<5;i++){let j=125+i*19;box([j,j+13,(700+laundryY),(724+laundryY),92,140],stone)}
 
 const voile=surface(mat(0xfff8ea),'rough_linen',28,.43,.38,.98)
 Object.assign(voile,{side:T.DoubleSide,transparent:true,opacity:.33,depthWrite:false,forceSinglePass:true})
@@ -1242,7 +1249,7 @@ const pockets=[
  ['P1','y',153,528,860,-1,203,463,233,433,1,-1,2],
  ['P2','x',366,860,153,1,505,757,511,715,1,1,2],
  ['P3','x',0,366,0,1,76,286,106,256,-1,1,2],
- ['P6','y',823.5,1235,0,1,882,1062,911.8,1031.8,-1,1,2],
+ ['P6','y',(823.5+childY),1235,0,1,882,1062,911.8,1031.8,-1,1,2],
  ['P7','x',0,292,1235,-1,76,230,106,226,-1,-1,2],
  ['P9','y',833.5,1235,860,-1,884,1084,914,1054,1,-1,2]
 ].map(([id,axis,lo,hi,wallAt,dir,from,to,a,b,t,f,hem])=>({id,axis,lo,hi,wallAt,dir,base:0,from,to,a,b,t,f,hem}))
@@ -1407,16 +1414,16 @@ for(const [id,name,a,b,side,w,h,watts,type,risk,route] of radiators){
  for(let v=-1.5;v<=1.5;v+=.6)tube(t+5,6+v,H-4+Math.sqrt(5.55-v*v),t+8,6+v,H-4+Math.sqrt(5.55-v*v),.08,lip)
 }
 const manifold=new T.Group();heat.add(manifold);root=furn
-box([150,230,810.8,811.5,20,80],dark)
-for(let x of [150,229])box([x,x+1,801.5,811,20,80],enamel)
-for(let z of [20,79])box([150,230,801.5,811,z,z+1],enamel)
-box([150,230,801.5,802,20,80],enamel,false,.15,furn)
-box([188,192,801,801.5,48,52],nickel,false,.1,furn)
+box([150,230,(810.8+machineY),(811.5+machineY),20,80],dark)
+for(let x of [150,229])box([x,x+1,(801.5+machineY),(811+machineY),20,80],enamel)
+for(let z of [20,79])box([150,230,(801.5+machineY),(811+machineY),z,z+1],enamel)
+box([150,230,(801.5+machineY),(802+machineY),20,80],enamel,false,.15,furn)
+box([188,192,(801+machineY),(801.5+machineY),48,52],nickel,false,.1,furn)
 root=manifold
 for(let z of [39,60]){
- rod([151,806,z],[229,806,z],2,2,nickel)
+ rod([151,(806+machineY),z],[229,(806+machineY),z],2,2,nickel)
  for(let i=0;i<radiators.length;i++){let x=158+8*i
- cylinder(x,806,z,1.65,6,z===60?mat(0xa44831):mat(0x326e89));rod([x,806,z],[x,808,z],.82,.82,white)}}
+ cylinder(x,(806+machineY),z,1.65,6,z===60?mat(0xa44831):mat(0x326e89));rod([x,(806+machineY),z],[x,(808+machineY),z],.82,.82,white)}}
 root=scene
 
 // VARSAYIM • Şematik dağıtım. İki salon ve iki mutfak devresi, kapalı balkon hariç.
@@ -1440,7 +1447,7 @@ const circuits=(()=>{
   }
   out.push(pts.at(-1));return out.filter((p,i)=>!i||Math.hypot(p[0]-out[i-1][0],p[1]-out[i-1][1])>.001)
  }
- const port=i=>154+3.8*i,row=i=>738+(i-2)*3.04
+ const port=i=>154+3.8*i,row=i=>738+laundryY+(i-2)*3.04
  function add(name,region,pts){
   let line=bend(pts)
   // Sıralar arasında yumuşak seviye geçişi, her uçta 8 cm yarım çember.
@@ -1468,7 +1475,7 @@ const circuits=(()=>{
   let j=Math.floor(line.length*.82)
   result.push({name,region,path:line.slice(0,j+1),start:[],end:line.slice(j),x:pts[3][0],y:pts[3][1],pts})
  }
- const feed=i=>[[port(i),798.5],[port(i),row(i)]]
+ const feed=i=>[[port(i),(798.5+machineY)],[port(i),row(i)]]
  const south=i=>{
   let x=317+4*(i-2),y=553+4*(i-2),door=416+6*(i-2)
   return [...feed(i),[x,row(i)],[x,y],[door,y]]
@@ -1477,7 +1484,7 @@ const circuits=(()=>{
   let lead=i<12?south:feed
   add(name,region,[...lead(i),...p,...lead(i+1).reverse()])
  }
- add('ÇM',1,[[154,798.5],[154,790],[77,790],[77,707],[103,707],[103,740],[137,740],[137,758],[97,758],[97,776],[157.8,776],[157.8,798.5]])
+ add('ÇM',1,[[154,(798.5+machineY)],[154,(790+laundryY)],[77,(790+laundryY)],[77,(707+laundryY)],[103,(707+laundryY)],[103,(740+laundryY)],[137,(740+laundryY)],[137,(758+laundryY)],[97,(758+laundryY)],[97,(776+laundryY)],[157.8,(776+laundryY)],[157.8,(798.5+machineY)]])
  pair('M2',2,[[416,518],[281,518],[281,538],[184,538],[184,555],[281,555],[281,575],[185,575],[185,608],[78,608],[78,290],[97,290],[97,589],[165,589],[165,555],[117,555],[117,290],[137,290],[137,535],[157,535],[157,290],[174,290],[174,518],[193,518],[193,498],[260,498],[260,514],[422,514]])
  let m=[[428,510],[315,510],[315,270]]
  for(let j=0;j<14;j++){
@@ -1509,16 +1516,16 @@ const circuits=(()=>{
   if(j%2===0)bed.push([y===844?824:y>=1090?844:850,y],[y===844?824:y>=1090?844:850,y+20.5])
   else if(j<15)bed.push([j===1?578:l,y],[j===1?578:l,y+20.5])
  }
- bed.push([570,1151.5],[570,1020],[524,1020],[524,901],[561,901],[561,881],[486,881],[486,921],[466,921],[466,800],[446,800],[446,936],[426,936],[426,800],[406,800],[406,row(15)])
+ bed.push([570,1151.5],[570,1020],[524,1020],[524,901],[561,901],[561,881],[486,881],[486,921],[466,921],[466,(800+laundryY)],[446,(800+laundryY)],[446,936],[426,936],[426,(800+laundryY)],[406,(800+laundryY)],[406,row(15)])
  pair('Yatak',14,bed,2)
  pair('Banyo',16,[[390,row(16)],[390,972],[416,972],[416,995],[460,995],[460,1011],[342,1011],[342,1124],[488,1124],[488,1140],[321,1140],[321,994],[370,994],[370,row(17)]],2)
  let child=[[346,row(18)],[346,918],[282,918],[282,1023],[262,1023],[262,906],[242,906],[242,1023],[222,1023],[222,1225]]
  for(let j=0;j<20;j++){
-  let y=1225-j*20.65,l=y>1100&&y<1190||y<860?17:10
-  if(j%2===0)child.push([l,y],[l,1225-(j+1)*20.65])
-  else if(j<19)child.push([j===15?222:202,y],[j===15?222:202,1225-(j+1)*20.65])
+  let y=1225-j*((1225-D4.a1-P.siva-9)/19),l=y>1100&&y<1190||y<860?17:10
+  if(j%2===0)child.push([l,y],[l,1225-(j+1)*((1225-D4.a1-P.siva-9)/19)])
+  else if(j<19)child.push([j===15?222:202,y],[j===15?222:202,1225-(j+1)*((1225-D4.a1-P.siva-9)/19)])
  }
- child.push([283,1225-19*20.65],[283,865],[222,865],[222,885],[326,885],[326,row(19)])
+ child.push([283,1225-19*((1225-D4.a1-P.siva-9)/19)],[283,865],[222,865],[222,885],[326,885],[326,row(19)])
  pair('Çocuk',18,child,3)
  return result
 })()
@@ -1527,13 +1534,13 @@ for(let c of circuits){
   for(let j=1;j<pts.length;j++)rod([...pts[j-1],2],[...pts[j],2],.8,.8,m)
  }
  for(let [x,z,m] of [[c.path[0][0],60,flow],[c.end.at(-1)[0],39,back]]){
-  rod([x,z===60?805:808,z],[x,798.5,2],.8,.8,m);cylinder(x,z===60?805:808,z,1.6,5,m)
+  rod([x,z===60?(805+machineY):(808+machineY),z],[x,(798.5+machineY),2],.8,.8,m);cylinder(x,z===60?(805+machineY):(808+machineY),z,1.6,5,m)
  }
 }
-for(let [y,z,m] of [[805,60,flow],[808,39,back]]){
+for(let [y,z,m] of [[(805+machineY),60,flow],[(808+machineY),39,back]]){
  rod([151,y,z],[229,y,z],1.9,1.9,nickel)
  const x=z===60?18:24
- for(let [a,b] of [[[x,718,115],[x,718,z]],[[x,718,z],[x,z===60?732:728,z]],[[x,z===60?732:728,z],[z===60?141:145,z===60?732:728,z]],[[z===60?141:145,z===60?732:728,z],[z===60?141:145,y,z]],[[z===60?141:145,y,z],[151,y,z]]])rod(a,b,1,1,m)
+ for(let [a,b] of [[[x,(718+laundryY),115],[x,(718+laundryY),z]],[[x,(718+laundryY),z],[x,z===60?(732+laundryY):(728+laundryY),z]],[[x,z===60?(732+laundryY):(728+laundryY),z],[z===60?141:145,z===60?(732+laundryY):(728+laundryY),z]],[[z===60?141:145,z===60?(732+laundryY):(728+laundryY),z],[z===60?141:145,y,z]],[[z===60?141:145,y,z],[151,y,z]]])rod(a,b,1,1,m)
 }
 root=scene
 
@@ -1637,8 +1644,9 @@ function fitting(a,b,z,face,socket,cover,twin,parent){
 spots.splice(2,1)
 const legacyB=new T.Group();legacyB.visible=false;scene.add(legacyB)
 for(const p of hesap(window.plan)){
+ const nodeB=rehearsal?.noktalar.find(n=>n.id===p.id);if(nodeB)Object.assign(p,{a:nodeB.x,b:nodeB.y,z:nodeB.z})
  const {side,net,a,b,z,type}=p,twin=['L0','L1','L2'].includes(net),second=['SP','MSP','HSP'].includes(net)
- if(p.id==="77"&&(a!==183||b!==680.5||z!==160))console.warn("77 koordinatını kontrol edin")
+ 
  pins.push(p)
  qaTag="E:"+p.id; if(!rehearsal&&side&&!second)fitting(a,b,z,side,type==='Priz',net==='BA'||net==='BL',twin,rehearsal?legacyB:['KHV','ADA','TEZ','BA','ROB','BUZ','FR','OC','DAV','BM'].includes(net)?furn:electrics);qaTag=''
 }
@@ -1705,7 +1713,7 @@ for(let [corners,name] of boxes){let pts=corners.map(c=>project(...c));if(pts.so
 svg.innerHTML=str;return}
 if(!power){if(onlyHeat||Object.keys(layers).some(k=>k!=='mob'&&layers[k]))return;let m=(a,b,c,d,t)=>{let A=project(a,b),B=project(c,d);line([A,B]);for(let [x,y] of [A,B])line([[x-(b===d?0:6),y-(b===d?6:0)],[x+(b===d?0:6),y+(b===d?6:0)]])
 label((A[0]+B[0])/2,(A[1]+B[1])/2,t,'#834121','',true)}
-if(innerWidth>650){label(...project(234,221).slice(0,2),'Ada · 6 kişilik','#253b30','',true);m(67,405,182.5,405,'115,5');m(182.5,275,302.5,275,'120 cm');m(326,293,326,488,'195 cm');line([project(242.5,630),project(242.5,293)],'#91643f',true);m(242.5,seatBox[3],242.5,585,pulled?'50 net':'80 net');m(181,93,181,293,'200 cm')}
+if(innerWidth>650){label(...project(234,221).slice(0,2),'Ada · 6 kişilik','#253b30','',true);m(67,405,182.5,405,'115,5');m(182.5,275,302.5,275,'120 cm');m(326,293,326,488,'195 cm');line([project(242.5,630),project(242.5,293)],'#91643f',true);m(242.5,seatBox[3],242.5,585+northDelta,((pulled?50:80)+northDelta).toLocaleString('tr')+' net');m(181,93,181,293,'200 cm')}
 else label(...project(242,396).slice(0,2),'120 × 195','#834121','',true)
 }else{
 let data=pins.filter(p=>chosen?p.net===chosen.net:filter<0||p.room===filter)
@@ -1822,7 +1830,7 @@ const liningBtn=tool('lambiri','Lambiri',()=>{
 liningBtn.classList.add('active')
 liningBtn.setAttribute('aria-pressed','true')
 tool('details','Detaylar',()=>{if(!spec.hidden)spec.hidden=true;else showDetail(detay.find(d=>d.oda===rooms[idMap[zone(x,y)]])?.id||'M02')})
-const overrides={M12:'Y293–488 · X242,5 · kuzeyde park 80 cm, 30 cm çekince 50 cm',M13:'Merkez X242,5 Y390,5 · iki yüz +70 cm',C01:'40 × 27 × 62,6 cm örnek gövde · mevcut baca açık, yeni delik yok',B04:'2 × 30 × 30 × 6 cm net · +89 / +126'}
+const overrides={M12:'Y293–488 · X242,5 · kuzeyde park 88,5 cm, 30 cm çekince 58,5 cm',M13:'Merkez X242,5 Y390,5 · iki yüz +70 cm',C01:'40 × 27 × 62,6 cm örnek gövde · mevcut baca açık, yeni delik yok',B04:'2 × 30 × 30 × 6 cm net · +89 / +126'}
 const cards={
  M03:'SCH-P34100 · spiral duş, şelale ve bardak yıkayıcı.',
  M06:'Bosch SMV4IMX62T · 598 × 815 × 550 mm.',
@@ -1837,7 +1845,7 @@ function showDetail(id){
  switches(false);if(serviceOn)toggleServices();if(power)toggle()
  let d=detay.find(i=>i.id===id);if(!d)return
  let txt=(cards[id]?'<strong>Ölçü referansı</strong> · '+cards[id]+'<br><br>':'')+d.panelde_bilgi_metni
- if(id==='M12')txt=txt.replace('301–496','293–488').replace('89 ve tabureyle 72','97 ve tabureyle 80')
+ if(id==='M12')txt=txt.replace('301–496','293–488').replace('89 ve tabureyle 72','105,5 ve tabureyle 88,5')
  
 
  spec.hidden=false;spec.innerHTML='<button class="close" aria-label="Kapat">×</button><small>'+d.oda+'　/　'+id+'</small><h2>'+d.baslik+'</h2><b>Ölçü</b>'+(overrides[id]||d.olcu_cm)+'<p>'+txt+'</p><b>Aşama</b><p>'+d.asama.split(' ').map(k=>phases[k]).join(' → ')+'</p><b>Usta</b><p>'+d.kim+'</p><select aria-label="Detay seç">'+detay.map(o=>'<option value="'+o.id+'">'+o.id+' · '+o.baslik+'</option>').join('')+'</select>'
@@ -1847,8 +1855,8 @@ let startPick
 r.domElement.addEventListener('pointerdown',e=>startPick=[e.clientX,e.clientY])
 const targets=[
 ['C03',70,130,797,808,52,155],['S02',0,8,210,646,176,240],['S02',65,128,0,20,0,256],['S02',0,9,911,1032,179,240],['S02',106,226,1226,1235,177,240],['S06',384,403,525,529,105,115],['G03',155,218,695,732,20,88],['H03',307,510,540,556,1,220],['H03',290,314,635,810,210,220],['B13',310,497.5,1220,1234,0,101],
-['M03',12,38,330,347,92,131],['M02',12,62,274,375,65,94],['M01',6,68,212,620,85,88.5],['M05',8,110,239,276,9,84],['M04',8,66,276,386,10,68],['M06',7,69,386,446,9,86],['M08',8,108,446,495,9,85],['M07',7,115,620,679,8,86],['M09',0,34,374,493,146,269],['M10',115,290,585,679,0,269],['M11',7,68,496,557,10,162],['M13',212,275,323,458,0,89],['M12',182,303,293,488,90,94],['M14',0,54,111.1,212.2,0,269],['M15',0,31,383,493,90,146],
-['B02',404,497.5,1180,1208,214,223],['B03',309,497.5,1150,1235,-3,1],['B04',378,408,1234,1241,89,156],['B05',478.5,498.5,1151,1216,32,166],['B06',300.5,316,1052,1111,54,117],['B07',315.5,369.5,1063,1099,8,48],['B06',309,330,1052,1110,118,269],['B10',470,491,1072,1096,99,109],['B09',448,498,1045,1116,27,88],['B11',471,498,1045,1116,110,192],['B12',429,498,963,1043,0,269],['B12',486,499,1119,1145,80,147],
+['M03',12,38,330,347,92,131],['M02',12,62,274,375,65,94],['M01',6,68,212,(620+northDelta),85,88.5],['M05',8,110,239,276,9,84],['M04',8,66,276,386,10,68],['M06',7,69,386,446,9,86],['M08',8,108,446,495,9,85],['M07',7,115,(620+northDelta),(679+northDelta),8,86],['M09',0,34,374,493,146,269],['M10',115,290,(585+northDelta),(679+northDelta),0,269],['M11',7,68,496,557,10,162],['M13',212,275,323,458,0,89],['M12',182,303,293,488,90,94],['M14',0,54,111.1,212.2,0,269],['M15',0,31,383,493,90,146],
+['B02',404,497.5,1180,1208,214,223],['B03',309,497.5,1150,1235,-3,1],['B04',378,408,1234,1241,89,156],['B05',478.5,498.5,1151,1216,32,166],['B06',300.5,316,1052,1111,54,117],['B07',315.5,369.5,1063,1099,8,48],['B06',309,330,1052,1110,118,269],['B10',470,491,1072,1096,99,109],['B09',448,498,1045,1116,27,88],['B11',471,498,1045,1116,110,192],['B12',b12Left,498+bathX,963+bathY,1034+bathY,0,269],['B12',486,499,1119,1145,80,147],
 ['C01',0,31,701,741,115,190],['C03',7,130,747,807,17,181],['C04',120,132,749,761,-1,2],['C05',230,291,697,734,0,91],['C06',75,100,697,723,16,142],['C07',311,315,636,722,0,207],['S04',383.5,493.5,153,180,211,245],['S01',510,766,164,186,1,263],['S02',839,859,214,482.5,0,260],['S03',587,735,515,528,78,165],['S03',560,760,488,528,18,43],['H01',497,507,714,772,221.5,257.5],['E02',515,855,1153,1235,0,269],['E01',559,830,834,912,50,189],['J01',100,190,824,850,211,245],['J01',232,292,1034.08,1235,0,269],['A01',715,860,-47,134,0,96],['B01',372,497.5,1149,1150,0,208]]
 r.domElement.addEventListener('pointerup',e=>{
  if(top||power||!startPick||Math.hypot(e.clientX-startPick[0],e.clientY-startPick[1])>5)return
@@ -1869,26 +1877,26 @@ r.domElement.addEventListener('pointerup',e=>{
 })
 const kinds=['Su','Gider','Elektrik'],colors=['#136986','#92512d','#876612'],tesis=[]
 function points(k,i,desc,...arr){for(let [a,b,z] of arr)tesis.push({k,i,desc,a,b,z})}
-points(0,19,'Ana vana seçenekleri',[309,1064,55],[309,1020,55],[186,697,55])
-points(0,20,'Güneş',[309,1072,175]);points(0,21,'Termosifon rezervi',[32,697,75],[42,697,75])
-points(1,21,'Emniyet tahliyesi',[52,697,62])
+points(0,19,'Ana vana seçenekleri',[309,1064,55],[309,1020,55],[186,(697+laundryY),55])
+points(0,20,'Güneş',[309,1072,175]);points(0,21,'Termosifon rezervi',[32,(697+laundryY),75],[42,(697+laundryY),75])
+points(1,21,'Emniyet tahliyesi',[52,(697+laundryY),62])
 points(0,22,'Kombi rezervi',[0,721,100]);points(1,22,'Yoğuşma',[0,738,48])
-points(0,23,'Makine vanası',[115,807,105]);points(1,23,'Yıkama / kurutma',[105,807,70],[125,807,70])
-points(1,24,'Yer süzgeci',[126,755,-.5]);points(0,24,'Robot • boş yer',[235,697,40]);points(1,24,'Robot • boş yer',[235,697,25])
+points(0,23,'Makine vanası',[115,(807+machineY),105]);points(1,23,'Yıkama / kurutma',[105,(807+machineY),70],[125,(807+machineY),70])
+points(1,24,'Yer süzgeci',[126,755,-.5]);points(0,24,'Robot • boş yer',[235,(697+laundryY),40]);points(1,24,'Robot • boş yer',[235,(697+laundryY),25])
 points(0,25,'Evye / makine / filtre',[7,346,52],[7,330,52],[7,358,52],[7,318,52])
 points(1,25,'Evye ve sifon',[7,338,47],[7,358,57]);points(1,26,'PM_D • üst dirseği ölç, Y705 veya 728',[8,728,null])
-points(0,27,'Buzdolabı rezervi',[141,679,40])
+points(0,27,'Buzdolabı rezervi',[141,(679+northDelta),40])
 points(0,28,'Duş',[497.5,1166,110],[497.5,1185,90],[497.5,1194,220])
 points(1,29,'Çizgi kanal',[392.5,1219.5,-1.39]);points(1,29,'PM_K • üst dirseği ölç, X484,5 veya 494,5',[484.5,1228,null])
 points(1,30,'WC',[315.5,1081,22]);points(0,30,'Rezervuar / taharet',[315.5,1081,105],[315.5,1057,65])
 points(0,31,'Lavabo',[488,1080,103]);points(1,31,'Lavabo',[488,1080,52])
 points(0,33,'Kaçak algısı',[25,333,0],[69,765,0],[184,705,0],[476,1080,0])
 points(0,34,'Balkon • beklemede',[738,134,60])
-points(1,38,'Salon klima',[406,153,207]);points(1,39,'Çocuk klima',[106,824,212],[0,870,208]);points(1,40,'Ebeveyn klima',[740,834,212],[860,867,208])
+points(1,38,'Salon klima',[406,153,207]);points(1,39,'Çocuk klima',[106,(824+childY),212],[0,870,208]);points(1,40,'Ebeveyn klima',[740,834,212],[860,867,208])
 let idx=[['76'],['73','74'],['75'],['71','72','122'],['58','69','70'],[...Array.from({length:6},(_,i)=>String(i+59)),'78','79'],['77'],['92','93'],['88','89','90','91','07'],[],['85'],['83','84','86','87','121'],['82','50','51','52'],[],['80','81'],['53','54','55','56','118'],['57','95','108'],[],['109','110','111']]
 idx[notes.findIndex(note=>note[0].startsWith('J01 · 119'))]=['119','120']
 for(let p of pins){if(p.type==='Kumanda')continue;let i=lights[p.net]&&p.type==='Anahtar'?12:idx.findIndex(ids=>ids?.includes(p.id));points(2,i,p.id+' '+p.name+(notes[i]?.[0].includes('ÇAKIŞMA')?' • çakışma':''),[p.a,p.b,p.z])}
-for(let [n,i,...q] of [['Ada merkezi',4,[242.5,390.5,0]],['Ayna',8,[498,1080,183]],['Fan',9,[353,1235,218],[410,946,200]],['TS',10,[148,807,150]],['Gece',14,[405,880,269]],['Data / güç',15,[660,527,31],[680,527,31],[680,527,119]],['Kaçak',17,[220,697,130]]])points(2,i,n+' • aday',...q)
+for(let [n,i,...q] of [['Ada merkezi',4,[242.5,390.5,0]],['Ayna',8,[(498+bathX),1080,183]],['Fan',9,[353,1235,218],[410,946,200]],['TS',10,[148,(807+machineY),150]],['Gece',14,[405,880,269]],['Data / güç',15,[660,527,31],[680,527,31],[680,527,119]],['Kaçak',17,[220,697,130]]])points(2,i,n+' • aday',...q)
 function toggleServices(){if(media)mediaView()
  if(power)toggle();switches(false);serviceOn=!serviceOn;spec.hidden=true;service.hidden=!serviceOn;svc.classList.toggle('active',serviceOn);document.body.classList.toggle('services',serviceOn)
  if(serviceOn){previousView=top;view(true);selected=null;showList()}else {acReset();view(previousView)}
@@ -2239,6 +2247,6 @@ function pickLeaf(x,y){
  for(let [name,leaves] of Object.entries(lidsB))for(let l of leaves){let hit=ray.intersectObject(l.pivot,true)[0];if(hit&&hit.distance<best){best=hit.distance;match=name}}
  return match
 }
-window.qa={bathReturn,circuits,radiant,bindOrbit,around,placeDolly,serviceB,threeB:T,nightTrimB,screenMat,plantRoom,fixturesB,shellBlocks,legacyB,pickLeaf,devicesB,lidsB,keysB,furn,air,render,saveView(){let a=[x,y,yaw,pitch],b=top,c=orbit;return ()=>{[x,y,yaw,pitch]=a;view(b);if(c)around()}},wall,qaParts,qaModels,renderer:r,get orbit(){return orbit},turnView,dolly,scene,cam,roof,outside,reflectors,get ek(){return ekMeasure()},get stats9(){return {calls:r.info.render.calls,panels:branches.length,zones:circuits.map(c=>c.name),dpr:r.getPixelRatio(),spots}},get acEdges(){const b=new T.Box3().setFromObject(split,true);return [-b.max.x,-b.min.x]},get system(){return {heat:heat.visible,floor:radiant.visible,count:circuits.length,boiler:plantRoom.visible}},get heatBounds(){return branches.map(g=>new T.Box3().setFromObject(g,true).min.y)},lights,layers,stoolMeasure,focusPlan,northSeat,split,ortho,get acSize(){return new T.Box3().setFromObject(split,true).getSize(new T.Vector3()).toArray()},seams,hvac,get north(){let b=new T.Box3().setFromObject(northSeat,true);return {edge:-b.min.z,net:585+b.min.z,park:585-seatBox[3]}},eye:160,detay,tesis,showDetail,frames:0,zone,pins,jump,view,free,record,blocks,get state(){return {x,y,yaw,top,ready,calls:r.info.render.calls,tri:r.info.render.triangles}}}
+window.qa={bathReturn,circuits,radiant,bindOrbit,around,placeDolly,serviceB,threeB:T,nightTrimB,screenMat,plantRoom,fixturesB,shellBlocks,legacyB,pickLeaf,devicesB,lidsB,keysB,furn,air,render,saveView(){let a=[x,y,yaw,pitch],b=top,c=orbit;return ()=>{[x,y,yaw,pitch]=a;view(b);if(c)around()}},wall,qaParts,qaModels,renderer:r,get orbit(){return orbit},turnView,dolly,scene,cam,roof,outside,reflectors,get ek(){return ekMeasure()},get stats9(){return {calls:r.info.render.calls,panels:branches.length,zones:circuits.map(c=>c.name),dpr:r.getPixelRatio(),spots}},get acEdges(){const b=new T.Box3().setFromObject(split,true);return [-b.max.x,-b.min.x]},get system(){return {heat:heat.visible,floor:radiant.visible,count:circuits.length,boiler:plantRoom.visible}},get heatBounds(){return branches.map(g=>new T.Box3().setFromObject(g,true).min.y)},lights,layers,stoolMeasure,focusPlan,northSeat,split,ortho,get acSize(){return new T.Box3().setFromObject(split,true).getSize(new T.Vector3()).toArray()},seams,hvac,get north(){let b=new T.Box3().setFromObject(northSeat,true);return {edge:-b.min.z,net:585+northDelta+b.min.z,park:585+northDelta-seatBox[3]}},eye:160,detay,tesis,showDetail,frames:0,zone,pins,jump,view,free,record,blocks,get state(){return {x,y,yaw,top,ready,calls:r.info.render.calls,tri:r.info.render.triangles}}}
 T.DefaultLoadingManager.onLoad=()=>dirty=true
 Promise.all(todo).then(()=>{finish();size();hour();if(!lite&&r.extensions.has("EXT_color_buffer_float"))localMetal();loop(performance.now());ready=true;if(onlyHeat)openHeat();$('#busy').hidden=true;setTimeout(()=>$('#info').hidden=true,4200)}).catch(e=>{$('#busy').textContent='Model açılamadı · '+e.message;console.error(e)})

@@ -113,7 +113,7 @@
       "tur": "Işık",
       "ad": "Tavan 1",
       "x": 79,
-      "y": 752,
+      "y": 762.25,
       "z": 269,
       "yuz": "tavan",
       "durum": "var",
@@ -127,13 +127,16 @@
         "tur": "kenar",
         "kenar1": {
           "x": null,
-          "y": null,
+          "y": "D3.a1",
           "z": null
         },
         "kayma": {
           "x": 79,
-          "y": 752,
+          "y": 0,
           "z": 269
+        },
+        "kenar2": {
+          "y": "D4.a0"
         }
       }
     },
@@ -143,7 +146,7 @@
       "tur": "Işık",
       "ad": "Tavan 2",
       "x": 207,
-      "y": 752,
+      "y": 762.25,
       "z": 269,
       "yuz": "tavan",
       "durum": "var",
@@ -157,13 +160,16 @@
         "tur": "kenar",
         "kenar1": {
           "x": null,
-          "y": null,
+          "y": "D3.a1",
           "z": null
         },
         "kayma": {
           "x": 207,
-          "y": 752,
+          "y": 0,
           "z": 269
+        },
+        "kenar2": {
+          "y": "D4.a0"
         }
       }
     },
@@ -203,7 +209,7 @@
       "tur": "Işık",
       "ad": "Tavan",
       "x": 146,
-      "y": 1029,
+      "y": 1035,
       "z": 269,
       "yuz": "tavan",
       "durum": "var",
@@ -217,13 +223,16 @@
         "tur": "kenar",
         "kenar1": {
           "x": null,
-          "y": null,
+          "y": "D4.a1",
           "z": null
         },
         "kayma": {
           "x": 146,
-          "y": 1029,
+          "y": 0.5,
           "z": 269
+        },
+        "kenar2": {
+          "y": "K.a0"
         }
       }
     },
@@ -912,7 +921,7 @@
       "tur": "Işık",
       "ad": "Spot 1",
       "x": 357,
-      "y": 565,
+      "y": 565.625,
       "z": 256,
       "yuz": "tavan",
       "durum": "var",
@@ -927,13 +936,16 @@
         "tur": "kenar",
         "kenar1": {
           "x": null,
-          "y": null,
+          "y": "D1.a1",
           "z": null
         },
         "kayma": {
           "x": 357,
-          "y": 565,
+          "y": 22,
           "z": 256
+        },
+        "kenar2": {
+          "y": null
         }
       }
     },
@@ -943,7 +955,7 @@
       "tur": "Işık",
       "ad": "Spot 2",
       "x": 452.5,
-      "y": 565,
+      "y": 565.625,
       "z": 256,
       "yuz": "tavan",
       "durum": "var",
@@ -958,13 +970,16 @@
         "tur": "kenar",
         "kenar1": {
           "x": null,
-          "y": null,
+          "y": "D1.a1",
           "z": null
         },
         "kayma": {
           "x": 452.5,
-          "y": 565,
+          "y": 22,
           "z": 256
+        },
+        "kenar2": {
+          "y": null
         }
       }
     },
@@ -974,7 +989,7 @@
       "tur": "Işık",
       "ad": "Spot 7",
       "x": 357,
-      "y": 926,
+      "y": 925.25,
       "z": 256,
       "yuz": "tavan",
       "durum": "var",
@@ -989,13 +1004,16 @@
         "tur": "kenar",
         "kenar1": {
           "x": null,
-          "y": null,
+          "y": "D5.a0",
           "z": null
         },
         "kayma": {
           "x": 357,
-          "y": 926,
+          "y": -22,
           "z": 256
+        },
+        "kenar2": {
+          "y": null
         }
       }
     },
@@ -1005,7 +1023,7 @@
       "tur": "Işık",
       "ad": "Spot 6",
       "x": 452.5,
-      "y": 926,
+      "y": 925.25,
       "z": 256,
       "yuz": "tavan",
       "durum": "var",
@@ -1020,13 +1038,16 @@
         "tur": "kenar",
         "kenar1": {
           "x": null,
-          "y": null,
+          "y": "D5.a0",
           "z": null
         },
         "kayma": {
           "x": 452.5,
-          "y": 926,
+          "y": -22,
           "z": 256
+        },
+        "kenar2": {
+          "y": null
         }
       }
     },
@@ -1035,7 +1056,7 @@
       "oda": "Hol",
       "tur": "Işık",
       "ad": "Spot 10",
-      "x": 329,
+      "x": 330.25,
       "y": 638.5,
       "z": 256,
       "yuz": "tavan",
@@ -1050,14 +1071,17 @@
       "bag": {
         "tur": "kenar",
         "kenar1": {
-          "x": null,
+          "x": "D2.a1",
           "y": null,
           "z": null
         },
         "kayma": {
-          "x": 329,
+          "x": 22,
           "y": 638.5,
           "z": 256
+        },
+        "kenar2": {
+          "x": null
         }
       }
     },
@@ -1066,8 +1090,8 @@
       "oda": "Hol",
       "tur": "Işık",
       "ad": "Spot 9",
-      "x": 329,
-      "y": 745.5,
+      "x": 330.25,
+      "y": 745.4375,
       "z": 256,
       "yuz": "tavan",
       "durum": "var",
@@ -1081,14 +1105,18 @@
       "bag": {
         "tur": "kenar",
         "kenar1": {
-          "x": null,
-          "y": null,
+          "x": "D2.a1",
+          "y": "D1.a1",
           "z": null
         },
         "kayma": {
-          "x": 329,
-          "y": 745.5,
+          "x": 22,
+          "y": 0,
           "z": 256
+        },
+        "kenar2": {
+          "y": "D5.a0",
+          "x": null
         }
       }
     },
@@ -1097,7 +1125,7 @@
       "oda": "Hol",
       "tur": "Işık",
       "ad": "Spot 8",
-      "x": 329,
+      "x": 330.25,
       "y": 852.5,
       "z": 256,
       "yuz": "tavan",
@@ -1112,14 +1140,17 @@
       "bag": {
         "tur": "kenar",
         "kenar1": {
-          "x": null,
+          "x": "D2.a1",
           "y": null,
           "z": null
         },
         "kayma": {
-          "x": 329,
+          "x": 22,
           "y": 852.5,
           "z": 256
+        },
+        "kenar2": {
+          "x": null
         }
       }
     },
@@ -1649,7 +1680,7 @@
       "oda": "Salon",
       "tur": "Kumanda",
       "ad": "TV LED",
-      "x": 508,
+      "x": 506,
       "y": 528,
       "z": 110,
       "yuz": "M_G/a0",
@@ -1670,14 +1701,17 @@
       "bag": {
         "tur": "kenar",
         "kenar1": {
-          "x": null,
+          "x": "Salon – hol.r1",
           "y": null,
           "z": null
         },
         "kayma": {
-          "x": 508,
+          "x": 14,
           "y": 528,
           "z": 110
+        },
+        "kenar2": {
+          "x": null
         }
       }
     },
@@ -1811,7 +1845,7 @@
       "tur": "Priz",
       "ad": "Kuzey tezgâh",
       "x": 82,
-      "y": 680.5,
+      "y": 689,
       "z": 110,
       "yuz": "D3/a0",
       "durum": "var",
@@ -1824,13 +1858,16 @@
         "tur": "kenar",
         "kenar1": {
           "x": null,
-          "y": null,
+          "y": "D3.a0",
           "z": null
         },
         "kayma": {
           "x": 82,
-          "y": 680.5,
+          "y": -1.5,
           "z": 110
+        },
+        "kenar2": {
+          "y": null
         }
       }
     },
@@ -1971,7 +2008,7 @@
       "tur": "Priz",
       "ad": "Buzdolabı",
       "x": 183,
-      "y": 680.5,
+      "y": 689,
       "z": 160,
       "yuz": "D3/a0",
       "durum": "taşındı",
@@ -1989,13 +2026,16 @@
         "tur": "kenar",
         "kenar1": {
           "x": null,
-          "y": null,
+          "y": "D3.a0",
           "z": null
         },
         "kayma": {
           "x": 183,
-          "y": 680.5,
+          "y": -1.5,
           "z": 160
+        },
+        "kenar2": {
+          "y": null
         }
       }
     },
@@ -2036,7 +2076,7 @@
       "tur": "Işık",
       "ad": "Üst dolap altı",
       "x": 104,
-      "y": 652,
+      "y": 660.5,
       "z": 145,
       "yuz": "D3/a0",
       "durum": "var",
@@ -2050,13 +2090,16 @@
         "tur": "kenar",
         "kenar1": {
           "x": null,
-          "y": null,
+          "y": "D3.a0",
           "z": null
         },
         "kayma": {
           "x": 104,
-          "y": 652,
+          "y": -30,
           "z": 145
+        },
+        "kenar2": {
+          "y": null
         }
       },
       "metre": 0.7
@@ -2109,7 +2152,7 @@
       "tur": "Anahtar",
       "ad": "Çamaşır makine",
       "x": 268,
-      "y": 807,
+      "y": 817.75,
       "z": 110,
       "yuz": "D4/a0",
       "durum": "taşındı",
@@ -2127,13 +2170,16 @@
         "tur": "kenar",
         "kenar1": {
           "x": null,
-          "y": null,
+          "y": "D4.a0",
           "z": null
         },
         "kayma": {
           "x": 268,
-          "y": 807,
+          "y": -1.5,
           "z": 110
+        },
+        "kenar2": {
+          "y": null
         }
       }
     },
@@ -2175,7 +2221,7 @@
       "tur": "Hat",
       "ad": "Kombi sabit bağlantı",
       "x": 1.5,
-      "y": 711,
+      "y": 720.75,
       "z": 149,
       "yuz": "D/a1",
       "durum": "var",
@@ -2189,13 +2235,16 @@
         "tur": "kenar",
         "kenar1": {
           "x": null,
-          "y": null,
+          "y": "D3.a1",
           "z": null
         },
         "kayma": {
           "x": 1.5,
-          "y": 711,
+          "y": 15.5,
           "z": 149
+        },
+        "kenar2": {
+          "y": null
         }
       },
       "gucW": 9000
@@ -2206,7 +2255,7 @@
       "tur": "Priz",
       "ad": "Robot",
       "x": 241,
-      "y": 698,
+      "y": 707.75,
       "z": 56,
       "yuz": "D3/a1",
       "durum": "var",
@@ -2219,13 +2268,16 @@
         "tur": "kenar",
         "kenar1": {
           "x": null,
-          "y": null,
+          "y": "D3.a1",
           "z": null
         },
         "kayma": {
           "x": 241,
-          "y": 698,
+          "y": 2.5,
           "z": 56
+        },
+        "kenar2": {
+          "y": null
         }
       }
     },
@@ -2235,7 +2287,7 @@
       "tur": "Priz",
       "ad": "Dyson",
       "x": 105.5,
-      "y": 697,
+      "y": 706.75,
       "z": 121,
       "yuz": "D3/a1",
       "durum": "var",
@@ -2248,13 +2300,16 @@
         "tur": "kenar",
         "kenar1": {
           "x": null,
-          "y": null,
+          "y": "D3.a1",
           "z": null
         },
         "kayma": {
           "x": 105.5,
-          "y": 697,
+          "y": 1.5,
           "z": 121
+        },
+        "kenar2": {
+          "y": null
         }
       }
     },
@@ -2305,7 +2360,7 @@
       "oda": "Banyo",
       "tur": "Işık",
       "ad": "Ayna IP65 SELV 24 V",
-      "x": 476,
+      "x": 474.5,
       "y": 1061,
       "z": 187,
       "yuz": "D6/a0",
@@ -2319,14 +2374,17 @@
       "bag": {
         "tur": "kenar",
         "kenar1": {
-          "x": null,
+          "x": "D6.a0",
           "y": null,
           "z": null
         },
         "kayma": {
-          "x": 476,
+          "x": -24,
           "y": 1061,
           "z": 187
+        },
+        "kenar2": {
+          "x": null
         }
       }
     },
@@ -2335,7 +2393,7 @@
       "oda": "Banyo",
       "tur": "Işık",
       "ad": "Ayna IP65 SELV 24 V",
-      "x": 476,
+      "x": 474.5,
       "y": 1099,
       "z": 187,
       "yuz": "D6/a0",
@@ -2349,14 +2407,17 @@
       "bag": {
         "tur": "kenar",
         "kenar1": {
-          "x": null,
+          "x": "D6.a0",
           "y": null,
           "z": null
         },
         "kayma": {
-          "x": 476,
+          "x": -24,
           "y": 1099,
           "z": 187
+        },
+        "kenar2": {
+          "x": null
         }
       }
     },
@@ -2365,8 +2426,8 @@
       "oda": "Banyo",
       "tur": "Priz",
       "ad": "Kapı yanı (kapaklı)",
-      "x": 417.145,
-      "y": 963,
+      "x": 427.395,
+      "y": 963.5,
       "z": 110,
       "yuz": "D5/a1",
       "durum": "taşındı",
@@ -2386,14 +2447,18 @@
       "bag": {
         "tur": "kenar",
         "kenar1": {
-          "x": null,
-          "y": null,
+          "x": "Banyo.r1",
+          "y": "D5.a1",
           "z": null
         },
         "kayma": {
-          "x": 417.145,
-          "y": 963,
+          "x": 16.144999999999982,
+          "y": 1.5,
           "z": 110
+        },
+        "kenar2": {
+          "y": null,
+          "x": null
         }
       }
     },
@@ -2436,7 +2501,7 @@
       "tur": "Anahtar",
       "ad": "Çocuk ana",
       "x": 269.5,
-      "y": 823.5,
+      "y": 835.5,
       "z": 110,
       "yuz": "D4/a1",
       "durum": "taşındı",
@@ -2455,13 +2520,16 @@
         "tur": "kenar",
         "kenar1": {
           "x": null,
-          "y": null,
+          "y": "D4.a1",
           "z": null
         },
         "kayma": {
           "x": 269.5,
-          "y": 823.5,
+          "y": 1.5,
           "z": 110
+        },
+        "kenar2": {
+          "y": null
         }
       },
       "frame": "Çocuk giriş",
@@ -2473,7 +2541,7 @@
       "tur": "Hat",
       "ad": "Klima sabit besleme",
       "x": 194,
-      "y": 824,
+      "y": 836,
       "z": 226,
       "yuz": "D4/a1",
       "durum": "var",
@@ -2486,13 +2554,16 @@
         "tur": "kenar",
         "kenar1": {
           "x": null,
-          "y": null,
+          "y": "D4.a1",
           "z": null
         },
         "kayma": {
           "x": 194,
-          "y": 824,
+          "y": 2,
           "z": 226
+        },
+        "kenar2": {
+          "y": null
         }
       },
       "gizli": true
@@ -2780,7 +2851,7 @@
       "oda": "Ebeveyn",
       "tur": "Priz",
       "ad": "Şifonyer",
-      "x": 515,
+      "x": 514.5,
       "y": 1032.9,
       "z": 110,
       "yuz": "D6/a1",
@@ -2796,14 +2867,17 @@
       "bag": {
         "tur": "kenar",
         "kenar1": {
-          "x": null,
+          "x": "D6.a1",
           "y": null,
           "z": null
         },
         "kayma": {
-          "x": 515,
+          "x": 1.5,
           "y": 1032.9,
           "z": 110
+        },
+        "kenar2": {
+          "x": null
         }
       }
     },
@@ -2812,7 +2886,7 @@
       "oda": "Ebeveyn",
       "tur": "Kumanda",
       "ad": "Şifonyer",
-      "x": 515,
+      "x": 514.5,
       "y": 1040,
       "z": 110,
       "yuz": "D6/a1",
@@ -2833,14 +2907,17 @@
       "bag": {
         "tur": "kenar",
         "kenar1": {
-          "x": null,
+          "x": "D6.a1",
           "y": null,
           "z": null
         },
         "kayma": {
-          "x": 515,
+          "x": 1.5,
           "y": 1040,
           "z": 110
+        },
+        "kenar2": {
+          "x": null
         }
       }
     },
@@ -2849,7 +2926,7 @@
       "oda": "Ebeveyn",
       "tur": "Işık",
       "ad": "Kemer LED",
-      "x": 516,
+      "x": 515.5,
       "y": 1076,
       "z": 159,
       "yuz": "D6/a1",
@@ -2863,14 +2940,17 @@
       "bag": {
         "tur": "kenar",
         "kenar1": {
-          "x": null,
+          "x": "D6.a1",
           "y": null,
           "z": null
         },
         "kayma": {
-          "x": 516,
+          "x": 2.5,
           "y": 1076,
           "z": 159
+        },
+        "kenar2": {
+          "x": null
         }
       }
     },
@@ -3430,8 +3510,8 @@
       "oda": "Hol",
       "tur": "Işık",
       "ad": "Tavan içi LED",
-      "x": 343,
-      "y": 575,
+      "x": 344.25,
+      "y": 575.625,
       "z": 256,
       "yuz": "tavan",
       "durum": "yeni",
@@ -3440,13 +3520,13 @@
       "devre": "AY5",
       "son": [
         466,
-        575,
+        575.625,
         256
       ],
-      "uzunlukCm": 123,
+      "uzunlukCm": 121.75,
       "besleme": [
-        404.5,
-        575,
+        405.125,
+        575.625,
         256
       ],
       "grup": "HLED",
@@ -3455,22 +3535,26 @@
       "bag": {
         "tur": "kenar",
         "kenar1": {
-          "x": null,
-          "y": null,
+          "x": "D2.a1",
+          "y": "D1.a1",
           "z": null
         },
         "kayma": {
-          "x": 343,
-          "y": 575,
+          "x": 36,
+          "y": 32,
           "z": 256
+        },
+        "kenar2": {
+          "x": null,
+          "y": null
         }
       },
       "sonFark": [
-        123,
+        121.75,
         0,
         0
       ],
-      "metre": 1.23
+      "metre": 1.2175
     },
     {
       "id": "207",
@@ -3478,7 +3562,7 @@
       "tur": "Işık",
       "ad": "Tavan içi LED",
       "x": 466,
-      "y": 575,
+      "y": 575.625,
       "z": 256,
       "yuz": "tavan",
       "durum": "yeni",
@@ -3487,13 +3571,13 @@
       "devre": "AY5",
       "son": [
         466,
-        916,
+        915.25,
         256
       ],
-      "uzunlukCm": 341,
+      "uzunlukCm": 339.625,
       "besleme": [
         466,
-        745.5,
+        745.4375,
         256
       ],
       "grup": "HLED",
@@ -3503,21 +3587,24 @@
         "tur": "kenar",
         "kenar1": {
           "x": null,
-          "y": null,
+          "y": "D1.a1",
           "z": null
         },
         "kayma": {
           "x": 466,
-          "y": 575,
+          "y": 32,
           "z": 256
+        },
+        "kenar2": {
+          "y": null
         }
       },
       "sonFark": [
         0,
-        341,
+        339.625,
         0
       ],
-      "metre": 3.41
+      "metre": 3.39625
     },
     {
       "id": "208",
@@ -3525,7 +3612,7 @@
       "tur": "Işık",
       "ad": "Tavan içi LED",
       "x": 466,
-      "y": 916,
+      "y": 915.25,
       "z": 256,
       "yuz": "tavan",
       "durum": "yeni",
@@ -3533,14 +3620,14 @@
       "gerekce": "Spot ekseni ve perde cebinden içeride",
       "devre": "AY5",
       "son": [
-        343,
-        916,
+        344.25,
+        915.25,
         256
       ],
-      "uzunlukCm": 123,
+      "uzunlukCm": 121.75,
       "besleme": [
-        404.5,
-        916,
+        405.125,
+        915.25,
         256
       ],
       "grup": "HLED",
@@ -3550,29 +3637,32 @@
         "tur": "kenar",
         "kenar1": {
           "x": null,
-          "y": null,
+          "y": "D5.a0",
           "z": null
         },
         "kayma": {
           "x": 466,
-          "y": 916,
+          "y": -32,
           "z": 256
+        },
+        "kenar2": {
+          "y": null
         }
       },
       "sonFark": [
-        -123,
+        -121.75,
         0,
         0
       ],
-      "metre": 1.23
+      "metre": 1.2175
     },
     {
       "id": "209",
       "oda": "Hol",
       "tur": "Işık",
       "ad": "Tavan içi LED",
-      "x": 343,
-      "y": 916,
+      "x": 344.25,
+      "y": 915.25,
       "z": 256,
       "yuz": "tavan",
       "durum": "yeni",
@@ -3580,14 +3670,14 @@
       "gerekce": "Spot ekseni ve perde cebinden içeride",
       "devre": "AY5",
       "son": [
-        343,
-        575,
+        344.25,
+        575.625,
         256
       ],
-      "uzunlukCm": 341,
+      "uzunlukCm": 339.625,
       "besleme": [
-        343,
-        745.5,
+        344.25,
+        745.4375,
         256
       ],
       "grup": "HLED",
@@ -3596,22 +3686,26 @@
       "bag": {
         "tur": "kenar",
         "kenar1": {
-          "x": null,
-          "y": null,
+          "x": "D2.a1",
+          "y": "D5.a0",
           "z": null
         },
         "kayma": {
-          "x": 343,
-          "y": 916,
+          "x": 36,
+          "y": -32,
           "z": 256
+        },
+        "kenar2": {
+          "x": null,
+          "y": null
         }
       },
       "sonFark": [
         0,
-        -341,
+        -339.625,
         0
       ],
-      "metre": 3.41
+      "metre": 3.39625
     },
     {
       "id": "210",
@@ -3636,7 +3730,7 @@
       "tur": "Işık",
       "ad": "Hol gece",
       "x": 498.5,
-      "y": 620.75,
+      "y": 621.0625,
       "z": 32,
       "yuz": "M_D/a0",
       "durum": "yeni",
@@ -3650,13 +3744,16 @@
         "tur": "kenar",
         "kenar1": {
           "x": null,
-          "y": null,
+          "y": "D1.a1",
           "z": null
         },
         "kayma": {
           "x": 498.5,
-          "y": 620.75,
+          "y": 0,
           "z": 32
+        },
+        "kenar2": {
+          "y": "DKAPI.r0"
         }
       },
       "montaj": "Sıva üstü 12 × 8 × 1,2 cm"
@@ -3684,7 +3781,7 @@
       "tur": "Işık",
       "ad": "Çamaşır dolabı",
       "x": 188,
-      "y": 723,
+      "y": 732.75,
       "z": 202,
       "yuz": "dolap iç",
       "durum": "yeni",
@@ -3699,13 +3796,16 @@
         "tur": "kenar",
         "kenar1": {
           "x": null,
-          "y": null,
+          "y": "D3.a1",
           "z": null
         },
         "kayma": {
           "x": 188,
-          "y": 723,
+          "y": 27.5,
           "z": 202
+        },
+        "kenar2": {
+          "y": null
         }
       },
       "metre": 1.75
@@ -3780,7 +3880,7 @@
       "tur": "Işık",
       "ad": "Boy dolabı",
       "x": 154,
-      "y": 627,
+      "y": 635.5,
       "z": 250,
       "yuz": "dolap iç",
       "durum": "yeni",
@@ -3795,13 +3895,16 @@
         "tur": "kenar",
         "kenar1": {
           "x": null,
-          "y": null,
+          "y": "D3.a0",
           "z": null
         },
         "kayma": {
           "x": 154,
-          "y": 627,
+          "y": -55,
           "z": 250
+        },
+        "kenar2": {
+          "y": null
         }
       },
       "metre": 0.8
@@ -3919,7 +4022,7 @@
       "tur": "Priz",
       "ad": "Sürgü ile dolap arası",
       "x": 292,
-      "y": 1028,
+      "y": 1029.54,
       "z": 32,
       "yuz": "D2/a0",
       "durum": "yeni",
@@ -3932,14 +4035,17 @@
       "bag": {
         "tur": "kenar",
         "kenar1": {
-          "x": null,
-          "y": null,
+          "x": "D2.a0",
+          "y": "Çocuk.park1",
           "z": null
         },
         "kayma": {
-          "x": 292,
-          "y": 1028,
+          "x": -1.5,
+          "y": 4.539999999999964,
           "z": 32
+        },
+        "kenar2": {
+          "x": null
         }
       }
     },
@@ -4055,7 +4161,7 @@
       "tur": "Boru",
       "ad": "Pompa dış geçiş",
       "x": 1.5,
-      "y": 705,
+      "y": 714.75,
       "z": 211,
       "yuz": "D/a1",
       "durum": "yeni",
@@ -4068,13 +4174,16 @@
         "tur": "kenar",
         "kenar1": {
           "x": null,
-          "y": null,
+          "y": "D3.a1",
           "z": null
         },
         "kayma": {
           "x": 1.5,
-          "y": 705,
+          "y": 9.5,
           "z": 211
+        },
+        "kenar2": {
+          "y": null
         }
       }
     },
@@ -4084,7 +4193,7 @@
       "tur": "Hat",
       "ad": "Yedek ısıtıcı",
       "x": 1.5,
-      "y": 731,
+      "y": 740.75,
       "z": 157,
       "yuz": "D/a1",
       "durum": "yeni",
@@ -4098,13 +4207,16 @@
         "tur": "kenar",
         "kenar1": {
           "x": null,
-          "y": null,
+          "y": "D3.a1",
           "z": null
         },
         "kayma": {
           "x": 1.5,
-          "y": 731,
+          "y": 35.5,
           "z": 157
+        },
+        "kenar2": {
+          "y": null
         }
       }
     },
@@ -4284,7 +4396,7 @@
       "tur": "Anahtar",
       "ad": "Çalışma",
       "x": 268,
-      "y": 807,
+      "y": 817.75,
       "z": 110,
       "yuz": "D4/a0",
       "durum": "yeni",
@@ -4297,13 +4409,16 @@
         "tur": "kenar",
         "kenar1": {
           "x": null,
-          "y": null,
+          "y": "D4.a0",
           "z": null
         },
         "kayma": {
           "x": 268,
-          "y": 807,
+          "y": -1.5,
           "z": 110
+        },
+        "kenar2": {
+          "y": null
         }
       }
     },
@@ -5100,7 +5215,7 @@
       "tur": "Işık",
       "ad": "Hol eşik",
       "x": 498.5,
-      "y": 816.75,
+      "y": 817.5,
       "z": 32,
       "yuz": "M_D/a0",
       "durum": "taşındı",
@@ -5119,13 +5234,16 @@
         "tur": "kenar",
         "kenar1": {
           "x": null,
-          "y": null,
+          "y": "DKAPI.r1",
           "z": null
         },
         "kayma": {
           "x": 498.5,
-          "y": 816.75,
+          "y": 0,
           "z": 32
+        },
+        "kenar2": {
+          "y": "Ebeveyn.r0"
         }
       },
       "montaj": "Sıva üstü 12 × 8 × 1,2 cm",
@@ -5289,7 +5407,7 @@
       "tur": "Işık",
       "ad": "Spot 4",
       "x": 480,
-      "y": 745.5,
+      "y": 745.4375,
       "z": 256,
       "yuz": "tavan",
       "durum": "yeni",
@@ -5304,13 +5422,16 @@
         "tur": "kenar",
         "kenar1": {
           "x": null,
-          "y": null,
+          "y": "D1.a1",
           "z": null
         },
         "kayma": {
           "x": 480,
-          "y": 745.5,
+          "y": 0,
           "z": 256
+        },
+        "kenar2": {
+          "y": "D5.a0"
         }
       }
     },
@@ -5320,8 +5441,8 @@
       "tur": "Priz",
       "durum": "yeni",
       "devre": null,
-      "x": 308.5,
-      "y": 592.5,
+      "x": 309.75,
+      "y": 593.125,
       "z": 32,
       "hamZ": 40,
       "ad": "Hol",
@@ -5332,14 +5453,18 @@
       "bag": {
         "tur": "kenar",
         "kenar1": {
-          "x": null,
-          "y": null,
+          "x": "D2.a1",
+          "y": "D1.a1",
           "z": null
         },
         "kayma": {
-          "x": 308.5,
-          "y": 592.5,
+          "x": 1.5,
+          "y": 49.5,
           "z": 32
+        },
+        "kenar2": {
+          "x": null,
+          "y": null
         }
       }
     },
@@ -5350,7 +5475,7 @@
       "durum": "yeni",
       "devre": "CM",
       "x": 1.5,
-      "y": 713.3,
+      "y": 723.05,
       "z": 68,
       "hamZ": 76,
       "ad": "Makine",
@@ -5363,13 +5488,16 @@
         "tur": "kenar",
         "kenar1": {
           "x": null,
-          "y": null,
+          "y": "D3.a1",
           "z": null
         },
         "kayma": {
           "x": 1.5,
-          "y": 713.3,
+          "y": 17.799999999999955,
           "z": 68
+        },
+        "kenar2": {
+          "y": null
         }
       }
     },
@@ -5380,7 +5508,7 @@
       "durum": "yeni",
       "devre": "KR",
       "x": 1.5,
-      "y": 720.4,
+      "y": 730.15,
       "z": 68,
       "hamZ": 76,
       "ad": "Kurutma",
@@ -5393,13 +5521,16 @@
         "tur": "kenar",
         "kenar1": {
           "x": null,
-          "y": null,
+          "y": "D3.a1",
           "z": null
         },
         "kayma": {
           "x": 1.5,
-          "y": 720.4,
+          "y": 24.899999999999977,
           "z": 68
+        },
+        "kenar2": {
+          "y": null
         }
       }
     },
@@ -5410,7 +5541,7 @@
       "durum": "yeni",
       "devre": "UT",
       "x": 1.5,
-      "y": 727.5,
+      "y": 737.25,
       "z": 68,
       "hamZ": 76,
       "ad": "Ütü",
@@ -5423,13 +5554,16 @@
         "tur": "kenar",
         "kenar1": {
           "x": null,
-          "y": null,
+          "y": "D3.a1",
           "z": null
         },
         "kayma": {
           "x": 1.5,
-          "y": 727.5,
+          "y": 32,
           "z": 68
+        },
+        "kenar2": {
+          "y": null
         }
       }
     },
@@ -5439,8 +5573,8 @@
       "tur": "Kumanda",
       "durum": "yeni",
       "devre": null,
-      "x": 410.045,
-      "y": 963,
+      "x": 420.295,
+      "y": 963.5,
       "z": 110,
       "hamZ": 118,
       "ad": "Orta",
@@ -5452,14 +5586,18 @@
       "bag": {
         "tur": "kenar",
         "kenar1": {
-          "x": null,
-          "y": null,
+          "x": "Banyo.r1",
+          "y": "D5.a1",
           "z": null
         },
         "kayma": {
-          "x": 410.045,
-          "y": 963,
+          "x": 9.045000000000016,
+          "y": 1.5,
           "z": 110
+        },
+        "kenar2": {
+          "y": null,
+          "x": null
         }
       }
     },
@@ -5469,7 +5607,7 @@
       "tur": "Kumanda",
       "durum": "yeni",
       "devre": null,
-      "x": 498,
+      "x": 496.5,
       "y": 1039,
       "z": 144.9,
       "hamZ": 152.9,
@@ -5483,14 +5621,17 @@
       "bag": {
         "tur": "kenar",
         "kenar1": {
-          "x": null,
+          "x": "D6.a0",
           "y": null,
           "z": null
         },
         "kayma": {
-          "x": 498,
+          "x": -2,
           "y": 1039,
           "z": 144.9
+        },
+        "kenar2": {
+          "x": null
         }
       }
     },
@@ -5500,7 +5641,7 @@
       "tur": "Priz",
       "durum": "yeni",
       "devre": null,
-      "x": 498,
+      "x": 496.5,
       "y": 1039,
       "z": 152,
       "hamZ": 160,
@@ -5514,14 +5655,17 @@
       "bag": {
         "tur": "kenar",
         "kenar1": {
-          "x": null,
+          "x": "D6.a0",
           "y": null,
           "z": null
         },
         "kayma": {
-          "x": 498,
+          "x": -2,
           "y": 1039,
           "z": 152
+        },
+        "kenar2": {
+          "x": null
         }
       }
     },
@@ -5532,7 +5676,7 @@
       "durum": "yeni",
       "devre": null,
       "x": 130,
-      "y": 823.5,
+      "y": 835.5,
       "z": 32,
       "hamZ": 40,
       "ad": "Güney",
@@ -5544,13 +5688,16 @@
         "tur": "kenar",
         "kenar1": {
           "x": null,
-          "y": null,
+          "y": "D4.a1",
           "z": null
         },
         "kayma": {
           "x": 130,
-          "y": 823.5,
+          "y": 1.5,
           "z": 32
+        },
+        "kenar2": {
+          "y": null
         }
       }
     },
@@ -5680,8 +5827,8 @@
       "tur": "Kumanda",
       "durum": "yeni",
       "devre": null,
-      "x": 392,
-      "y": 528,
+      "x": 389,
+      "y": 527.375,
       "z": 110,
       "hamZ": 118,
       "ad": "SPB",
@@ -5693,14 +5840,18 @@
       "bag": {
         "tur": "kenar",
         "kenar1": {
-          "x": null,
-          "y": null,
+          "x": "Salon – hol.r0",
+          "y": "D1.a0",
           "z": null
         },
         "kayma": {
-          "x": 392,
-          "y": 528,
+          "x": -14,
+          "y": -1.5,
           "z": 110
+        },
+        "kenar2": {
+          "y": null,
+          "x": null
         }
       }
     },
@@ -5710,8 +5861,8 @@
       "tur": "Kumanda",
       "durum": "yeni",
       "devre": null,
-      "x": 392,
-      "y": 528,
+      "x": 389,
+      "y": 527.375,
       "z": 110,
       "hamZ": 118,
       "ad": "LED",
@@ -5723,14 +5874,18 @@
       "bag": {
         "tur": "kenar",
         "kenar1": {
-          "x": null,
-          "y": null,
+          "x": "Salon – hol.r0",
+          "y": "D1.a0",
           "z": null
         },
         "kayma": {
-          "x": 392,
-          "y": 528,
+          "x": -14,
+          "y": -1.5,
           "z": 110
+        },
+        "kenar2": {
+          "y": null,
+          "x": null
         }
       }
     },
@@ -5740,7 +5895,7 @@
       "tur": "Kumanda",
       "durum": "yeni",
       "devre": null,
-      "x": 508,
+      "x": 506,
       "y": 528,
       "z": 110,
       "hamZ": 118,
@@ -5753,14 +5908,17 @@
       "bag": {
         "tur": "kenar",
         "kenar1": {
-          "x": null,
+          "x": "Salon – hol.r1",
           "y": null,
           "z": null
         },
         "kayma": {
-          "x": 508,
+          "x": 14,
           "y": 528,
           "z": 110
+        },
+        "kenar2": {
+          "x": null
         }
       }
     },
@@ -5770,7 +5928,7 @@
       "tur": "Kumanda",
       "durum": "yeni",
       "devre": null,
-      "x": 508,
+      "x": 506,
       "y": 528,
       "z": 110,
       "hamZ": 118,
@@ -5783,14 +5941,17 @@
       "bag": {
         "tur": "kenar",
         "kenar1": {
-          "x": null,
+          "x": "Salon – hol.r1",
           "y": null,
           "z": null
         },
         "kayma": {
-          "x": 508,
+          "x": 14,
           "y": 528,
           "z": 110
+        },
+        "kenar2": {
+          "x": null
         }
       }
     },
@@ -5800,8 +5961,8 @@
       "tur": "Kumanda",
       "durum": "taşındı",
       "devre": null,
-      "x": 392,
-      "y": 528,
+      "x": 389,
+      "y": 527.375,
       "z": 110,
       "hamZ": 118,
       "ad": "Mutfak orta ışığı",
@@ -5812,14 +5973,18 @@
       "bag": {
         "tur": "kenar",
         "kenar1": {
-          "x": null,
-          "y": null,
+          "x": "Salon – hol.r0",
+          "y": "D1.a0",
           "z": null
         },
         "kayma": {
-          "x": 392,
-          "y": 528,
+          "x": -14,
+          "y": -1.5,
           "z": 110
+        },
+        "kenar2": {
+          "y": null,
+          "x": null
         }
       },
       "eskiYer": {
@@ -5865,7 +6030,7 @@
       "tur": "Anahtar",
       "ad": "Gece lambası",
       "x": 269.5,
-      "y": 823.5,
+      "y": 835.5,
       "z": 110,
       "yuz": "D4/a1",
       "durum": "yeni",
@@ -5879,13 +6044,16 @@
         "tur": "kenar",
         "kenar1": {
           "x": null,
-          "y": null,
+          "y": "D4.a1",
           "z": null
         },
         "kayma": {
           "x": 269.5,
-          "y": 823.5,
+          "y": 1.5,
           "z": 110
+        },
+        "kenar2": {
+          "y": null
         }
       },
       "frame": "Çocuk giriş",
@@ -5903,37 +6071,44 @@
       "bag": {
         "tur": "kenar",
         "kenar1": {
-          "x": null,
-          "y": null,
+          "x": "D2.a0",
+          "y": "Çocuk.r0",
           "z": null
         },
         "kayma": {
-          "x": 293.5,
-          "y": 846,
+          "x": 0,
+          "y": 0,
           "z": 224
+        },
+        "kenar2": {
+          "x": null,
+          "y": null
         }
       },
       "x": 293.5,
-      "y": 846,
+      "y": 843,
       "z": 224,
       "hamZ": 232
     },
     {
       "x": 257,
-      "y": 807,
+      "y": 817.75,
       "oda": "Çamaşır",
       "yuz": "D4/a0",
       "bag": {
         "tur": "kenar",
         "kenar1": {
           "x": null,
-          "y": null,
+          "y": "D4.a0",
           "z": null
         },
         "kayma": {
           "x": 257,
-          "y": 807,
+          "y": -1.5,
           "z": 110
+        },
+        "kenar2": {
+          "y": null
         }
       },
       "id": "330",
@@ -5955,20 +6130,23 @@
     },
     {
       "x": 246,
-      "y": 807,
+      "y": 817.75,
       "oda": "Çamaşır",
       "yuz": "D4/a0",
       "bag": {
         "tur": "kenar",
         "kenar1": {
           "x": null,
-          "y": null,
+          "y": "D4.a0",
           "z": null
         },
         "kayma": {
           "x": 246,
-          "y": 807,
+          "y": -1.5,
           "z": 110
+        },
+        "kenar2": {
+          "y": null
         }
       },
       "id": "331",
@@ -5987,20 +6165,23 @@
     },
     {
       "x": 235,
-      "y": 807,
+      "y": 817.75,
       "oda": "Çamaşır",
       "yuz": "D4/a0",
       "bag": {
         "tur": "kenar",
         "kenar1": {
           "x": null,
-          "y": null,
+          "y": "D4.a0",
           "z": null
         },
         "kayma": {
           "x": 235,
-          "y": 807,
+          "y": -1.5,
           "z": 110
+        },
+        "kenar2": {
+          "y": null
         }
       },
       "id": "332",
@@ -7099,17 +7280,17 @@
     },
     {
       "grup": "HLED",
-      "metre": 9.28,
-      "watt": 74.24,
+      "metre": 9.2275,
+      "watt": 73.82,
       "surucuW": 100,
       "servis": [
         402,
-        561,
+        561.625,
         256
       ],
       "surucu": [
         402,
-        561,
+        561.625,
         262
       ]
     }

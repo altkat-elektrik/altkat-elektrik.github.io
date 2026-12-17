@@ -60,7 +60,8 @@ function ceilingEdge(n,axis){
 }
 function axisText(e){
  if(!e.opposite)return e.t+' · '+fmt(e.d)
- return e.t+' · '+(e.d===e.opposite.d?'iki yandan '+fmt(e.d):fmt(e.d)+' / '+fmt(e.opposite.d))
+ const exact=v=>v.toLocaleString('tr-TR')+' cm'
+ return e.t+' · '+(e.d===e.opposite.d?'iki yandan '+exact(e.d):exact(e.d)+' / '+exact(e.opposite.d))
 }
 function measure(n){
  if(ceiling(n)||floorPoint(n)){
@@ -80,15 +81,16 @@ function measure(n){
  }
  for(let c of P.cols)if(n[cross]>=c[cross+0]-3&&n[cross]<=c[cross+1]+3)for(let j of [0,1])add(c[axis+j],colName(n,c)+' · '+side(j)+' kenar')
  if(w)for(let j of [0,1])add(w['r'+j],edgeName(n,w)+' · '+side(j)+' uç')
- if(['53','54','55','56','116','118','67','320','321','318','319','322'].includes(n.id)){edges=[];add(n.x>450?494:406,'Salon kapısı boşluğunun '+side(+(n.x>450))+' kenarı')}
+ if(['53','54','55','56','116','118','67','320','321','318','319','322'].includes(n.id)){edges=[];add(n.x>450?P.walls.find(w=>w.id==='D1').ops[0].r1:P.walls.find(w=>w.id==='D1').ops[0].r0,'Salon kapısı boşluğunun '+side(+(n.x>450))+' kenarı')}
  if(n.id==='62'){edges=[];add(212.2,'Mutfak doğu penceresi boşluğunun '+side(0)+' kenarı')}
- if(['307','308','309','85','227'].includes(n.id)){edges=[];add(695.5,'Çamaşır ve mutfak ara duvarı köşesi')}
- if(['82','237','330','331','332'].includes(n.id)){edges=[];add(293.5,'Çamaşır kapısı boşluğunun ara duvar tarafındaki kenarı')}
+ if(['307','308','309','85','227'].includes(n.id)){edges=[];add(P.walls.find(w=>w.id==='D3').a1,'Çamaşır ve mutfak ara duvarı köşesi')}
+ if(['82','237','330','331','332'].includes(n.id)){edges=[];add(P.walls.find(w=>w.id==="D2").a0,"Çamaşır ile hol ara duvarı köşesi")}
+ if(n.id==='213'){edges=[];add(P.walls.find(w=>w.id==='D2').a0,'Çamaşır ile hol ara duvarı')}
  const opening=w?.ops.find(o=>o.id==='DKAPI')
  let limits=n.id==='211'?[P.walls.find(b=>b.id==='D1').a1,opening.r0]:n.id==='278'?[opening.r1,P.walls.find(b=>b.id==='D6').ops.find(o=>o.id==='Ebeveyn').r0]:[Math.max(...edges.map(e=>e.v).filter(v=>v<n[axis])),Math.min(...edges.map(e=>e.v).filter(v=>v>n[axis]))]
  let [lo,hi]=limits
  if(Math.abs(2*n[axis]-lo-hi)<=.5){
-  const d=n[axis]-lo,t='Duvarın tam ortasında',text=t+' · iki yandan '+fmt(n.id==='278'?29:d)
+  const d=n[axis]-lo,t='Duvarın tam ortasında',text=t+' · iki yandan '+fmt(d)
   return {axis,p:n,edge:{...n,[axis]:lo},limits,t,d,text,info:text+(n.id==='278'?' · Kablo duvardan çıkar, kolon kırılmaz':'')}
  }
  let {p,t,v,d}=edges.sort((a,b)=>a.d-b.d)[0]
@@ -309,7 +311,7 @@ function heating(){heatHits=[];
  for(let [x,y] of a){let [X,Y,z]=project(x,y,2);if(z>=1||Math.abs(X)>W*5||Math.abs(Y)>H*5){ctx.stroke();ctx.beginPath();continue}ctx.lineTo(X,Y)}ctx.stroke()}
  }
  ctx.globalAlpha=1;ctx.font='12px Arial'
- for(let [x,y,z,t] of [[190,804,54,'Dağıtım dolabı'],[16,710,148,'Kombi'],...zones.map((n,i)=>[n.x,n.y,n.z,String(i+1)])]){
+ for(let [x,y,z,t] of [[190,ns[330].y-3,54,'Dağıtım dolabı'],[16,ns[85].y-1,148,'Kombi'],...zones.map((n,i)=>[n.x,n.y,n.z,String(i+1)])]){
  let [a,b,d]=project(x,y,z);if(d>=1)continue
  if(Q.orbit&&t.length>1){let X=a,Y=b;a+=t==='Kombi'?32:-66;b+=t==='Kombi'?31:-56;ctx.strokeStyle='#bedcff';ctx.beginPath();ctx.moveTo(X,Y);ctx.lineTo(a,b);ctx.stroke()}
  if(t.length===1&&Q.orbit){let anchor=point(zones[1]);a=anchor[0]+(+t-2)*44;b=anchor[1]+16;heatHits.push({a,b,t})}
@@ -742,8 +744,9 @@ function overlay(){
  if(started||hover)labels.forEach(f=>f());if(!near)annotate(hover||pinned);for(let v of Object.values(notes))if(!ns[v.id]&&v.oda===room&&String(v.id).startsWith('i')){let [x,y,z]=project(v.x,v.y,v.hamZ-S.pay);if(z<1){ctx.fillStyle="#ffc473";ctx.beginPath();ctx.arc(x,y,7,0,7);ctx.fill()}}
 }
 // Ortak hol ve kapı eşikleri. Dallar odadan salona doğru sıralı.
+const centerB=id=>{const w=P.walls.find(w=>w.id===id);return (w.a0+w.a1)/2}
 const hall=[405,766],south=[405,890],entry=[450,585],salon=[450,460]
-const paths={Hol:[],Ebeveyn:[[565,890],[506,890],south,hall],Çocuk:[[249,890],[300,890],south,hall],Banyo:[[356,989],[356,955],[356,890],south,hall],Çamaşır:[[266,766],[300,766],hall],Salon:[salon,[450,536],entry,hall],Mutfak:[[153,512],[343,505],salon,[450,536],entry,hall],Balkon:[[564,78],[565,144],[565,218],salon,[450,536],entry,hall]}
+const paths={Hol:[],Ebeveyn:[[565,890],[centerB('D6'),890],south,hall],Çocuk:[[249,890],[centerB('D2'),890],south,hall],Banyo:[[356,989],[356,centerB('D5')],[356,890],south,hall],Çamaşır:[[266,766],[centerB('D2'),766],hall],Salon:[salon,[450,centerB('D1')],entry,hall],Mutfak:[[153,512],[343,505],salon,[450,centerB('D1')],entry,hall],Balkon:[[564,78],[565,144],[565,218],salon,[450,centerB('D1')],entry,hall]}
 function route(from,to){
  if(from===to)return []
  let a=paths[from].slice(),b=paths[to].slice(),pivot
@@ -873,7 +876,7 @@ function act(code,long=false){
  if(a==='locate')return closeUp(n)
  if(a==='paint'){shade=+v;devices.paint(shade)}
  if(a==='key')return press(v,long,true)
- if(a==='room'){hideKeys();go(v,only&&v==='Banyo'?[389,1080,160,Math.atan2(389-416,963-1080),-.25]:rooms[v],1700);home=rooms[v];return}
+ if(a==='room'){hideKeys();go(v,only&&v==='Banyo'?[389,1080,160,Math.atan2(389-ns[310].x,ns[310].y-1080),-.25]:rooms[v],1700);home=rooms[v];return}
  if(a==='mode'){if(near){near=false;aim(home)}if(mob)desk.className='fold';return mode(+v)}
  if(a==='show')return closeUp(n)
  if(a==='day'||a==='evening'){day=a==='day';only=false;u.day.value=+day}

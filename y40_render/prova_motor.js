@@ -109,10 +109,10 @@ async function init(){
  if(i>=count)break;
  if(power[i].w<=0.)continue;vec3 a=src[i].xyz,v=endp[i]-a;float type=src[i].w;
  if((mode==1&&a.y<260.)||(mode==2&&(a.y>260.||type>1.5)))continue;
- if(type>1.5&&abs(a.x+516.)<.01){
+ if(type>1.5&&abs(a.x+${plan.walls.find(w=>w.id==="D6").a1+2.5})<.01){
  vec2 q=vec2(p.z+1076.,p.y-164.);
  vec2 edge=q.y>0.?normalize(q)*36.:vec2(sign(q.x)*36.,max(q.y,-54.));
- a=vec3(-518.35,164.+edge.y,-1076.+edge.x);
+ a=vec3(-${plan.walls.find(w=>w.id==="D6").a1+4.85},164.+edge.y,-1076.+edge.x);
  }else if(type>1.5)a+=v*clamp(dot(p-a,v)/max(.01,dot(v,v)),0.,1.);
  bool tv=abs(a.z+526.)<.1&&abs(a.x+660.)<.1;
  if(tv){
@@ -196,7 +196,7 @@ async function init(){
  }
  function capture(k=1){
  // Yakın çapraz bakışta görüşü kapatan B12 dolabını kesitte aç.
- const dx=498+cam.position.x,dy=1039+cam.position.z
+ const dx=S.noktalar.find(n=>n.id==="311").x+cam.position.x,dy=1039+cam.position.z
  Q.bathReturn.visible=!(dx>0&&dy>0&&Math.hypot(dx,dy)<85&&dy*28>dx*3&&cam.getWorldDirection(new T.Vector3()).x<-.32)
 
  const restore=lights.map(o=>[o.intensity,o.color.clone(),o.groundColor?.clone()])
