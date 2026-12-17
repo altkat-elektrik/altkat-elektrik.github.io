@@ -1,0 +1,7157 @@
+{
+  "birim": "cm",
+  "noktalar": [
+    {
+      "id": "01",
+      "oda": "Hol",
+      "tur": "Pano",
+      "ad": "Dağıtım panosu",
+      "x": 500,
+      "y": 743,
+      "z": 239.5,
+      "yuz": "M_D/a0",
+      "durum": "var",
+      "eskiYer": null,
+      "gerekce": "Mevcut referans. Ana dağıtım için erişilebilir ek pano gerekir",
+      "devre": "DB",
+      "hamZ": 247.5,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 500,
+          "y": 743,
+          "z": 239.5
+        }
+      }
+    },
+    {
+      "id": "02",
+      "oda": "Salon",
+      "tur": "Işık",
+      "ad": "Tavan",
+      "x": 658,
+      "y": 345,
+      "z": 269,
+      "yuz": "tavan",
+      "durum": "var",
+      "eskiYer": null,
+      "gerekce": "Sahnedeki Tavan konumu korunur",
+      "devre": "AY8",
+      "grup": "L0",
+      "hamZ": 277,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 658,
+          "y": 345,
+          "z": 269
+        }
+      }
+    },
+    {
+      "id": "03",
+      "oda": "Mutfak",
+      "tur": "Işık",
+      "ad": "Tavan",
+      "x": 223,
+      "y": 352,
+      "z": 269,
+      "yuz": "tavan",
+      "durum": "var",
+      "eskiYer": null,
+      "gerekce": "Sahnedeki Tavan konumu korunur",
+      "devre": "AY4",
+      "grup": "L1",
+      "hamZ": 277,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 223,
+          "y": 352,
+          "z": 269
+        }
+      }
+    },
+    {
+      "id": "04",
+      "oda": "Hol",
+      "tur": "Işık",
+      "ad": "Tavan",
+      "x": 405,
+      "y": 746,
+      "z": 269,
+      "yuz": "tavan",
+      "durum": "kalktı",
+      "eskiYer": null,
+      "gerekce": "Gezi 1",
+      "devre": "AY6",
+      "grup": "L2",
+      "hamZ": 277,
+      "secenek": "AB"
+    },
+    {
+      "id": "05",
+      "oda": "Çamaşır",
+      "tur": "Işık",
+      "ad": "Tavan 1",
+      "x": 79,
+      "y": 752,
+      "z": 269,
+      "yuz": "tavan",
+      "durum": "var",
+      "eskiYer": null,
+      "gerekce": "Sahnedeki Tavan 1 konumu korunur",
+      "devre": "AY4",
+      "grup": "L3",
+      "hamZ": 277,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 79,
+          "y": 752,
+          "z": 269
+        }
+      }
+    },
+    {
+      "id": "06",
+      "oda": "Çamaşır",
+      "tur": "Işık",
+      "ad": "Tavan 2",
+      "x": 207,
+      "y": 752,
+      "z": 269,
+      "yuz": "tavan",
+      "durum": "var",
+      "eskiYer": null,
+      "gerekce": "Sahnedeki Tavan 2 konumu korunur",
+      "devre": "AY6",
+      "grup": "IS",
+      "hamZ": 277,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 207,
+          "y": 752,
+          "z": 269
+        }
+      }
+    },
+    {
+      "id": "07",
+      "oda": "Banyo",
+      "tur": "Işık",
+      "ad": "Tavan",
+      "x": 400,
+      "y": 1095,
+      "z": 269,
+      "yuz": "tavan",
+      "durum": "var",
+      "eskiYer": null,
+      "gerekce": "Sahnedeki Tavan konumu korunur",
+      "devre": "AY8",
+      "grup": "L4",
+      "hamZ": 277,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 400,
+          "y": 1095,
+          "z": 269
+        }
+      }
+    },
+    {
+      "id": "08",
+      "oda": "Çocuk",
+      "tur": "Işık",
+      "ad": "Tavan",
+      "x": 146,
+      "y": 1029,
+      "z": 269,
+      "yuz": "tavan",
+      "durum": "var",
+      "eskiYer": null,
+      "gerekce": "Sahnedeki Tavan konumu korunur",
+      "devre": "AY7",
+      "grup": "L5",
+      "hamZ": 277,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 146,
+          "y": 1029,
+          "z": 269
+        }
+      }
+    },
+    {
+      "id": "09",
+      "oda": "Ebeveyn",
+      "tur": "Işık",
+      "ad": "Tavan",
+      "x": 684,
+      "y": 1034,
+      "z": 269,
+      "yuz": "tavan",
+      "durum": "var",
+      "eskiYer": null,
+      "gerekce": "Sahnedeki Tavan konumu korunur",
+      "devre": "AY8",
+      "grup": "L6",
+      "hamZ": 277,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 684,
+          "y": 1034,
+          "z": 269
+        }
+      }
+    },
+    {
+      "id": "10",
+      "oda": "Balkon",
+      "tur": "Işık",
+      "ad": "Tavan 1",
+      "x": 505,
+      "y": 41,
+      "z": 269,
+      "yuz": "tavan",
+      "durum": "var",
+      "eskiYer": null,
+      "gerekce": "Sahnedeki Tavan 1 konumu korunur",
+      "devre": "AY7",
+      "grup": "L7",
+      "hamZ": 277,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 505,
+          "y": 41,
+          "z": 269
+        }
+      }
+    },
+    {
+      "id": "11",
+      "oda": "Balkon",
+      "tur": "Işık",
+      "ad": "Tavan 2",
+      "x": 744,
+      "y": 41,
+      "z": 269,
+      "yuz": "tavan",
+      "durum": "var",
+      "eskiYer": null,
+      "gerekce": "Sahnedeki Tavan 2 konumu korunur",
+      "devre": "AY8",
+      "grup": "L8",
+      "hamZ": 277,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 744,
+          "y": 41,
+          "z": 269
+        }
+      }
+    },
+    {
+      "id": "12",
+      "oda": "Mutfak",
+      "tur": "Işık",
+      "ad": "Spot 3",
+      "x": 20,
+      "y": 72,
+      "z": 256,
+      "yuz": "tavan",
+      "durum": "var",
+      "eskiYer": null,
+      "gerekce": "Sahnedeki Gömme spot konumu korunur",
+      "devre": "AY3",
+      "sira": 3,
+      "grup": "SPA",
+      "hamZ": 264,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 20,
+          "y": 72,
+          "z": 256
+        }
+      }
+    },
+    {
+      "id": "13",
+      "oda": "Mutfak",
+      "tur": "Işık",
+      "ad": "Spot 2",
+      "x": 20,
+      "y": 243,
+      "z": 256,
+      "yuz": "tavan",
+      "durum": "var",
+      "eskiYer": null,
+      "gerekce": "Sahnedeki Gömme spot konumu korunur",
+      "devre": "AY4",
+      "sira": 2,
+      "grup": "SPB",
+      "hamZ": 264,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 20,
+          "y": 243,
+          "z": 256
+        }
+      }
+    },
+    {
+      "id": "14",
+      "oda": "Mutfak",
+      "tur": "Işık",
+      "ad": "Spot 4",
+      "x": 61,
+      "y": 24,
+      "z": 256,
+      "yuz": "tavan",
+      "durum": "var",
+      "eskiYer": null,
+      "gerekce": "Sahnedeki Gömme spot konumu korunur",
+      "devre": "AY4",
+      "sira": 4,
+      "grup": "SPB",
+      "hamZ": 264,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 61,
+          "y": 24,
+          "z": 256
+        }
+      }
+    },
+    {
+      "id": "15",
+      "oda": "Mutfak",
+      "tur": "Işık",
+      "ad": "Spot 5",
+      "x": 183,
+      "y": 24,
+      "z": 256,
+      "yuz": "tavan",
+      "durum": "var",
+      "eskiYer": null,
+      "gerekce": "Sahnedeki Gömme spot konumu korunur",
+      "devre": "AY3",
+      "sira": 5,
+      "grup": "SPA",
+      "hamZ": 264,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 183,
+          "y": 24,
+          "z": 256
+        }
+      }
+    },
+    {
+      "id": "16",
+      "oda": "Mutfak",
+      "tur": "Işık",
+      "ad": "Spot 6",
+      "x": 305,
+      "y": 24,
+      "z": 256,
+      "yuz": "tavan",
+      "durum": "var",
+      "eskiYer": null,
+      "gerekce": "Sahnedeki Gömme spot konumu korunur",
+      "devre": "AY4",
+      "sira": 6,
+      "grup": "SPB",
+      "hamZ": 264,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 305,
+          "y": 24,
+          "z": 256
+        }
+      }
+    },
+    {
+      "id": "17",
+      "oda": "Mutfak",
+      "tur": "Işık",
+      "ad": "Spot 7",
+      "x": 346,
+      "y": 116.5,
+      "z": 256,
+      "yuz": "tavan",
+      "durum": "var",
+      "eskiYer": null,
+      "gerekce": "Sahnedeki Gömme spot konumu korunur",
+      "devre": "AY3",
+      "sira": 7,
+      "grup": "SPA",
+      "hamZ": 264,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 346,
+          "y": 116.5,
+          "z": 256
+        }
+      }
+    },
+    {
+      "id": "18",
+      "oda": "Salon",
+      "tur": "Işık",
+      "ad": "Spot 1",
+      "x": 415.5,
+      "y": 177,
+      "z": 256,
+      "yuz": "tavan",
+      "durum": "var",
+      "eskiYer": null,
+      "gerekce": "Sahnedeki Gömme spot konumu korunur",
+      "devre": "AY1",
+      "sira": 1,
+      "grup": "SPB",
+      "hamZ": 264,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 415.5,
+          "y": 177,
+          "z": 256
+        }
+      }
+    },
+    {
+      "id": "19",
+      "oda": "Salon",
+      "tur": "Işık",
+      "ad": "Spot 2",
+      "x": 514,
+      "y": 177,
+      "z": 256,
+      "yuz": "tavan",
+      "durum": "var",
+      "eskiYer": null,
+      "gerekce": "Sahnedeki Gömme spot konumu korunur",
+      "devre": "AY2",
+      "sira": 2,
+      "grup": "SPA",
+      "hamZ": 264,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 514,
+          "y": 177,
+          "z": 256
+        }
+      }
+    },
+    {
+      "id": "20",
+      "oda": "Salon",
+      "tur": "Işık",
+      "ad": "Spot 3",
+      "x": 613,
+      "y": 177,
+      "z": 256,
+      "yuz": "tavan",
+      "durum": "var",
+      "eskiYer": null,
+      "gerekce": "Sahnedeki Gömme spot konumu korunur",
+      "devre": "AY1",
+      "sira": 3,
+      "grup": "SPB",
+      "hamZ": 264,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 613,
+          "y": 177,
+          "z": 256
+        }
+      }
+    },
+    {
+      "id": "21",
+      "oda": "Salon",
+      "tur": "Işık",
+      "ad": "Spot 4",
+      "x": 712,
+      "y": 177,
+      "z": 256,
+      "yuz": "tavan",
+      "durum": "var",
+      "eskiYer": null,
+      "gerekce": "Sahnedeki Gömme spot konumu korunur",
+      "devre": "AY2",
+      "sira": 4,
+      "grup": "SPA",
+      "hamZ": 264,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 712,
+          "y": 177,
+          "z": 256
+        }
+      }
+    },
+    {
+      "id": "22",
+      "oda": "Salon",
+      "tur": "Işık",
+      "ad": "Spot 5",
+      "x": 810.5,
+      "y": 177,
+      "z": 256,
+      "yuz": "tavan",
+      "durum": "var",
+      "eskiYer": null,
+      "gerekce": "Sahnedeki Gömme spot konumu korunur",
+      "devre": "AY1",
+      "sira": 5,
+      "grup": "SPB",
+      "hamZ": 264,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 810.5,
+          "y": 177,
+          "z": 256
+        }
+      }
+    },
+    {
+      "id": "23",
+      "oda": "Salon",
+      "tur": "Işık",
+      "ad": "Spot 6",
+      "x": 836,
+      "y": 242.167,
+      "z": 256,
+      "yuz": "tavan",
+      "durum": "var",
+      "eskiYer": null,
+      "gerekce": "Sahnedeki Gömme spot konumu korunur",
+      "devre": "AY2",
+      "sira": 6,
+      "grup": "SPA",
+      "hamZ": 264,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 836,
+          "y": 242.167,
+          "z": 256
+        }
+      }
+    },
+    {
+      "id": "24",
+      "oda": "Salon",
+      "tur": "Işık",
+      "ad": "Spot 7",
+      "x": 836,
+      "y": 340.5,
+      "z": 256,
+      "yuz": "tavan",
+      "durum": "var",
+      "eskiYer": null,
+      "gerekce": "Sahnedeki Gömme spot konumu korunur",
+      "devre": "AY1",
+      "sira": 7,
+      "grup": "SPB",
+      "hamZ": 264,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 836,
+          "y": 340.5,
+          "z": 256
+        }
+      }
+    },
+    {
+      "id": "25",
+      "oda": "Salon",
+      "tur": "Işık",
+      "ad": "Spot 8",
+      "x": 836,
+      "y": 438.833,
+      "z": 256,
+      "yuz": "tavan",
+      "durum": "var",
+      "eskiYer": null,
+      "gerekce": "Sahnedeki Gömme spot konumu korunur",
+      "devre": "AY2",
+      "sira": 8,
+      "grup": "SPA",
+      "hamZ": 264,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 836,
+          "y": 438.833,
+          "z": 256
+        }
+      }
+    },
+    {
+      "id": "26",
+      "oda": "Salon",
+      "tur": "Işık",
+      "ad": "Spot 13",
+      "x": 349,
+      "y": 508,
+      "z": 256,
+      "yuz": "tavan",
+      "durum": "var",
+      "eskiYer": null,
+      "gerekce": "Sahnedeki Gömme spot konumu korunur",
+      "devre": "AY1",
+      "sira": 13,
+      "grup": "SPB",
+      "hamZ": 264,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 349,
+          "y": 508,
+          "z": 256
+        }
+      }
+    },
+    {
+      "id": "27",
+      "oda": "Salon",
+      "tur": "Işık",
+      "ad": "Spot 12",
+      "x": 462.5,
+      "y": 508,
+      "z": 256,
+      "yuz": "tavan",
+      "durum": "var",
+      "eskiYer": null,
+      "gerekce": "Sahnedeki Gömme spot konumu korunur",
+      "devre": "AY2",
+      "sira": 12,
+      "grup": "SPA",
+      "hamZ": 264,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 462.5,
+          "y": 508,
+          "z": 256
+        }
+      }
+    },
+    {
+      "id": "28",
+      "oda": "Salon",
+      "tur": "Işık",
+      "ad": "Spot 11",
+      "x": 576,
+      "y": 508,
+      "z": 256,
+      "yuz": "tavan",
+      "durum": "var",
+      "eskiYer": null,
+      "gerekce": "Sahnedeki Gömme spot konumu korunur",
+      "devre": "AY1",
+      "sira": 11,
+      "grup": "SPB",
+      "hamZ": 264,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 576,
+          "y": 508,
+          "z": 256
+        }
+      }
+    },
+    {
+      "id": "29",
+      "oda": "Salon",
+      "tur": "Işık",
+      "ad": "Spot 10",
+      "x": 689.5,
+      "y": 508,
+      "z": 256,
+      "yuz": "tavan",
+      "durum": "var",
+      "eskiYer": null,
+      "gerekce": "Sahnedeki Gömme spot konumu korunur",
+      "devre": "AY2",
+      "sira": 10,
+      "grup": "SPA",
+      "hamZ": 264,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 689.5,
+          "y": 508,
+          "z": 256
+        }
+      }
+    },
+    {
+      "id": "30",
+      "oda": "Salon",
+      "tur": "Işık",
+      "ad": "Spot 9",
+      "x": 803,
+      "y": 508,
+      "z": 256,
+      "yuz": "tavan",
+      "durum": "var",
+      "eskiYer": null,
+      "gerekce": "Sahnedeki Gömme spot konumu korunur",
+      "devre": "AY1",
+      "sira": 9,
+      "grup": "SPB",
+      "hamZ": 264,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 803,
+          "y": 508,
+          "z": 256
+        }
+      }
+    },
+    {
+      "id": "31",
+      "oda": "Hol",
+      "tur": "Işık",
+      "ad": "Spot 1",
+      "x": 357,
+      "y": 565,
+      "z": 256,
+      "yuz": "tavan",
+      "durum": "var",
+      "eskiYer": null,
+      "gerekce": "Sahnedeki Gömme spot konumu korunur",
+      "devre": "AY5",
+      "sira": 1,
+      "grup": "H1",
+      "hamZ": 264,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 357,
+          "y": 565,
+          "z": 256
+        }
+      }
+    },
+    {
+      "id": "32",
+      "oda": "Hol",
+      "tur": "Işık",
+      "ad": "Spot 2",
+      "x": 452.5,
+      "y": 565,
+      "z": 256,
+      "yuz": "tavan",
+      "durum": "var",
+      "eskiYer": null,
+      "gerekce": "Sahnedeki Gömme spot konumu korunur",
+      "devre": "AY6",
+      "sira": 2,
+      "grup": "H2",
+      "hamZ": 264,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 452.5,
+          "y": 565,
+          "z": 256
+        }
+      }
+    },
+    {
+      "id": "33",
+      "oda": "Hol",
+      "tur": "Işık",
+      "ad": "Spot 7",
+      "x": 357,
+      "y": 926,
+      "z": 256,
+      "yuz": "tavan",
+      "durum": "var",
+      "eskiYer": null,
+      "gerekce": "Sahnedeki Gömme spot konumu korunur",
+      "devre": "AY5",
+      "sira": 7,
+      "grup": "H1",
+      "hamZ": 264,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 357,
+          "y": 926,
+          "z": 256
+        }
+      }
+    },
+    {
+      "id": "34",
+      "oda": "Hol",
+      "tur": "Işık",
+      "ad": "Spot 6",
+      "x": 452.5,
+      "y": 926,
+      "z": 256,
+      "yuz": "tavan",
+      "durum": "var",
+      "eskiYer": null,
+      "gerekce": "Sahnedeki Gömme spot konumu korunur",
+      "devre": "AY6",
+      "sira": 6,
+      "grup": "H2",
+      "hamZ": 264,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 452.5,
+          "y": 926,
+          "z": 256
+        }
+      }
+    },
+    {
+      "id": "35",
+      "oda": "Hol",
+      "tur": "Işık",
+      "ad": "Spot 10",
+      "x": 329,
+      "y": 638.5,
+      "z": 256,
+      "yuz": "tavan",
+      "durum": "var",
+      "eskiYer": null,
+      "gerekce": "Sahnedeki Gömme spot konumu korunur",
+      "devre": "AY6",
+      "sira": 10,
+      "grup": "H2",
+      "hamZ": 264,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 329,
+          "y": 638.5,
+          "z": 256
+        }
+      }
+    },
+    {
+      "id": "36",
+      "oda": "Hol",
+      "tur": "Işık",
+      "ad": "Spot 9",
+      "x": 329,
+      "y": 745.5,
+      "z": 256,
+      "yuz": "tavan",
+      "durum": "var",
+      "eskiYer": null,
+      "gerekce": "Sahnedeki Gömme spot konumu korunur",
+      "devre": "AY5",
+      "sira": 9,
+      "grup": "H1",
+      "hamZ": 264,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 329,
+          "y": 745.5,
+          "z": 256
+        }
+      }
+    },
+    {
+      "id": "37",
+      "oda": "Hol",
+      "tur": "Işık",
+      "ad": "Spot 8",
+      "x": 329,
+      "y": 852.5,
+      "z": 256,
+      "yuz": "tavan",
+      "durum": "var",
+      "eskiYer": null,
+      "gerekce": "Sahnedeki Gömme spot konumu korunur",
+      "devre": "AY6",
+      "sira": 8,
+      "grup": "H2",
+      "hamZ": 264,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 329,
+          "y": 852.5,
+          "z": 256
+        }
+      }
+    },
+    {
+      "id": "38",
+      "oda": "Hol",
+      "tur": "Işık",
+      "ad": "Spot 3",
+      "x": 480,
+      "y": 638.5,
+      "z": 256,
+      "yuz": "tavan",
+      "durum": "var",
+      "eskiYer": null,
+      "gerekce": "Sahnedeki Gömme spot konumu korunur",
+      "devre": "AY5",
+      "sira": 3,
+      "grup": "H1",
+      "hamZ": 264,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 480,
+          "y": 638.5,
+          "z": 256
+        }
+      }
+    },
+    {
+      "id": "39",
+      "oda": "Hol",
+      "tur": "Işık",
+      "ad": "Spot 5",
+      "x": 480,
+      "y": 852.5,
+      "z": 256,
+      "yuz": "tavan",
+      "durum": "var",
+      "eskiYer": null,
+      "gerekce": "Sahnedeki Gömme spot konumu korunur",
+      "devre": "AY5",
+      "sira": 5,
+      "grup": "H1",
+      "hamZ": 264,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 480,
+          "y": 852.5,
+          "z": 256
+        }
+      }
+    },
+    {
+      "id": "50",
+      "oda": "Salon",
+      "tur": "Anahtar",
+      "ad": "Salon ana",
+      "x": 386,
+      "y": 528,
+      "z": 110,
+      "yuz": "D1/a0",
+      "durum": "kalktı",
+      "eskiYer": {
+        "x": 398,
+        "y": 528,
+        "z": 110,
+        "yuz": "D1/a0"
+      },
+      "gerekce": "Gezi 1",
+      "devre": "AY8",
+      "hamZ": 118,
+      "secenek": "AB"
+    },
+    {
+      "id": "51",
+      "oda": "Mutfak",
+      "tur": "Anahtar",
+      "ad": "Mutfak ana",
+      "x": 365,
+      "y": 528,
+      "z": 110,
+      "yuz": "D1/a0",
+      "durum": "kalktı",
+      "eskiYer": {
+        "x": 389,
+        "y": 528,
+        "z": 110,
+        "yuz": "D1/a0"
+      },
+      "gerekce": "Gezi 1",
+      "devre": "AY4",
+      "hamZ": 118,
+      "secenek": "AB"
+    },
+    {
+      "id": "52",
+      "oda": "Salon",
+      "tur": "Anahtar",
+      "ad": "Salon tek",
+      "x": 386,
+      "y": 528,
+      "z": 110,
+      "yuz": "D1/a0",
+      "durum": "kalktı",
+      "eskiYer": {
+        "x": 398,
+        "y": 528,
+        "z": 110,
+        "yuz": "D1/a0"
+      },
+      "gerekce": "Gezi 1",
+      "devre": "AY1",
+      "hamZ": 118,
+      "secenek": "AB"
+    },
+    {
+      "id": "53",
+      "oda": "Salon",
+      "tur": "Priz",
+      "ad": "TV ünitesi",
+      "x": 609.5,
+      "y": 528,
+      "z": 42.5,
+      "yuz": "M_G/a0",
+      "durum": "taşındı",
+      "eskiYer": null,
+      "gerekce": "Gezi 1",
+      "devre": "TV",
+      "hamZ": 50.5,
+      "secenek": "AB",
+      "frame": "TV",
+      "unit": 2,
+      "tus": 1,
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 609.5,
+          "y": 528,
+          "z": 42.5
+        }
+      }
+    },
+    {
+      "id": "54",
+      "oda": "Salon",
+      "tur": "Priz",
+      "ad": "TV ünitesi",
+      "x": 616.6,
+      "y": 528,
+      "z": 42.5,
+      "yuz": "M_G/a0",
+      "durum": "taşındı",
+      "eskiYer": null,
+      "gerekce": "Gezi 1",
+      "devre": "TV",
+      "hamZ": 50.5,
+      "secenek": "AB",
+      "frame": "TV",
+      "unit": 1,
+      "tus": 1,
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 616.6,
+          "y": 528,
+          "z": 42.5
+        }
+      }
+    },
+    {
+      "id": "55",
+      "oda": "Salon",
+      "tur": "Priz",
+      "ad": "TV ünitesi",
+      "x": 623.7,
+      "y": 528,
+      "z": 42.5,
+      "yuz": "M_G/a0",
+      "durum": "taşındı",
+      "eskiYer": null,
+      "gerekce": "Gezi 1",
+      "devre": "TV",
+      "hamZ": 50.5,
+      "secenek": "AB",
+      "frame": "TV",
+      "unit": 0,
+      "tus": 1,
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 623.7,
+          "y": 528,
+          "z": 42.5
+        }
+      }
+    },
+    {
+      "id": "56",
+      "oda": "Salon",
+      "tur": "Data",
+      "ad": "TV medya borusu",
+      "x": 660,
+      "y": 527,
+      "z": 119,
+      "yuz": "M_G/a0",
+      "durum": "var",
+      "eskiYer": null,
+      "gerekce": "Sahnedeki TV medya borusu konumu korunur",
+      "devre": "DATA",
+      "hamZ": 127,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 660,
+          "y": 527,
+          "z": 119
+        }
+      }
+    },
+    {
+      "id": "57",
+      "oda": "Salon",
+      "tur": "Hat",
+      "ad": "Salon klima",
+      "x": 480,
+      "y": 154,
+      "z": 225,
+      "yuz": "G2/a1",
+      "durum": "var",
+      "eskiYer": null,
+      "gerekce": "Doğrudan bağlantı",
+      "devre": "AC0",
+      "hamZ": 233,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 480,
+          "y": 154,
+          "z": 225
+        }
+      },
+      "gizli": true
+    },
+    {
+      "id": "58",
+      "oda": "Mutfak",
+      "tur": "Hat",
+      "ad": "Ada tek çıkış",
+      "x": 242.5,
+      "y": 390.5,
+      "z": 0,
+      "yuz": "ada58",
+      "durum": "var",
+      "eskiYer": {
+        "x": 242.5,
+        "y": 390.5,
+        "z": 0,
+        "yuz": "D1/a0"
+      },
+      "gerekce": "Ada geri geldi, güzergâh onaysız",
+      "devre": null,
+      "hamZ": 8,
+      "gizli": true,
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 242.5,
+          "y": 390.5,
+          "z": 0
+        }
+      }
+    },
+    {
+      "id": "59",
+      "oda": "Mutfak",
+      "tur": "Priz",
+      "ad": "Kahve 1",
+      "x": 1.5,
+      "y": 175,
+      "z": 73,
+      "yuz": "D/a1",
+      "durum": "taşındı",
+      "eskiYer": {
+        "x": 10,
+        "y": 133,
+        "z": 103,
+        "yuz": "D/a1"
+      },
+      "gerekce": "Gezi 1",
+      "devre": "KET",
+      "hamZ": 81,
+      "secenek": "AB",
+      "frame": "Kahve",
+      "unit": 0,
+      "tus": 1,
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 1.5,
+          "y": 175,
+          "z": 73
+        }
+      }
+    },
+    {
+      "id": "60",
+      "oda": "Mutfak",
+      "tur": "Priz",
+      "ad": "Kahve 2",
+      "x": 1.5,
+      "y": 182.1,
+      "z": 73,
+      "yuz": "D/a1",
+      "durum": "taşındı",
+      "eskiYer": {
+        "x": 10,
+        "y": 163,
+        "z": 103,
+        "yuz": "D/a1"
+      },
+      "gerekce": "Gezi 1",
+      "devre": "KHV",
+      "hamZ": 81,
+      "secenek": "AB",
+      "frame": "Kahve",
+      "unit": 1,
+      "tus": 1,
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 1.5,
+          "y": 182.1,
+          "z": 73
+        }
+      }
+    },
+    {
+      "id": "61",
+      "oda": "Mutfak",
+      "tur": "Priz",
+      "ad": "Kahve 3",
+      "x": 1.5,
+      "y": 189.2,
+      "z": 73,
+      "yuz": "D/a1",
+      "durum": "taşındı",
+      "eskiYer": {
+        "x": 10,
+        "y": 193,
+        "z": 103,
+        "yuz": "D/a1"
+      },
+      "gerekce": "Gezi 1",
+      "devre": "KHV",
+      "hamZ": 81,
+      "secenek": "AB",
+      "frame": "Kahve",
+      "unit": 2,
+      "tus": 1,
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 1.5,
+          "y": 189.2,
+          "z": 73
+        }
+      }
+    },
+    {
+      "id": "62",
+      "oda": "Mutfak",
+      "tur": "Kumanda",
+      "ad": "Kahve rafları",
+      "x": 31,
+      "y": 199.2,
+      "z": 142,
+      "yuz": "raf altı",
+      "durum": "taşındı",
+      "eskiYer": {
+        "x": 27,
+        "y": 161,
+        "z": 143,
+        "yuz": "D/a1"
+      },
+      "gerekce": "Kahve makinesi dışında ön kenarda dokunma",
+      "devre": "AY3",
+      "hamZ": 150,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 31,
+          "y": 199.2,
+          "z": 142
+        }
+      }
+    },
+    {
+      "id": "63",
+      "oda": "Mutfak",
+      "tur": "Işık",
+      "ad": "Kahve gömme ışık",
+      "x": 27,
+      "y": 161.2,
+      "z": 143,
+      "yuz": "D/a1",
+      "durum": "var",
+      "eskiYer": null,
+      "gerekce": "Sahnedeki Kahve gömme ışık konumu korunur",
+      "devre": "AY3",
+      "grup": "KLED",
+      "hamZ": 151,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 27,
+          "y": 161.2,
+          "z": 143
+        }
+      },
+      "metre": 1.011
+    },
+    {
+      "id": "64",
+      "oda": "Mutfak",
+      "tur": "Işık",
+      "ad": "Kahve gömme ışık",
+      "x": 27,
+      "y": 161.2,
+      "z": 180,
+      "yuz": "D/a1",
+      "durum": "var",
+      "eskiYer": null,
+      "gerekce": "Sahnedeki Kahve gömme ışık konumu korunur",
+      "devre": "AY3",
+      "grup": "KLED",
+      "hamZ": 188,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 27,
+          "y": 161.2,
+          "z": 180
+        }
+      },
+      "metre": 1.011
+    },
+    {
+      "id": "67",
+      "oda": "Salon",
+      "tur": "Kumanda",
+      "ad": "TV LED",
+      "x": 508,
+      "y": 528,
+      "z": 110,
+      "yuz": "M_G/a0",
+      "durum": "taşındı",
+      "eskiYer": {
+        "x": 398,
+        "y": 528,
+        "z": 110,
+        "yuz": "D1/a0"
+      },
+      "gerekce": "Gezi 1",
+      "devre": "AY1",
+      "hamZ": 118,
+      "secenek": "AB",
+      "frame": "Hol kapısı · koltuk tarafı",
+      "unit": 0,
+      "tus": 1,
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 508,
+          "y": 528,
+          "z": 110
+        }
+      }
+    },
+    {
+      "id": "69",
+      "oda": "Mutfak",
+      "tur": "Priz",
+      "ad": "Ada doğu",
+      "x": 210.5,
+      "y": 390.5,
+      "z": 70,
+      "yuz": "ada69",
+      "durum": "var",
+      "eskiYer": {
+        "x": 210.5,
+        "y": 390.5,
+        "z": 70,
+        "yuz": "D1/a0"
+      },
+      "gerekce": "Besleme zeminden, adanın ortasından",
+      "devre": null,
+      "hamZ": 78,
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 210.5,
+          "y": 390.5,
+          "z": 70
+        }
+      }
+    },
+    {
+      "id": "70",
+      "oda": "Mutfak",
+      "tur": "Priz",
+      "ad": "Ada batı",
+      "x": 276.51,
+      "y": 390.5,
+      "z": 70,
+      "yuz": "ada70",
+      "durum": "var",
+      "eskiYer": {
+        "x": 276.51,
+        "y": 390.5,
+        "z": 70,
+        "yuz": "D1/a0"
+      },
+      "gerekce": "Besleme zeminden, adanın ortasından",
+      "devre": null,
+      "hamZ": 78,
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 276.51,
+          "y": 390.5,
+          "z": 70
+        }
+      }
+    },
+    {
+      "id": "71",
+      "oda": "Mutfak",
+      "tur": "Priz",
+      "ad": "Tezgâh",
+      "x": 2,
+      "y": 407.2,
+      "z": 110,
+      "yuz": "D/a1",
+      "durum": "var",
+      "eskiYer": null,
+      "gerekce": "Sahnedeki Tezgâh konumu korunur",
+      "devre": "TEZ",
+      "hamZ": 118,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 2,
+          "y": 407.2,
+          "z": 110
+        }
+      }
+    },
+    {
+      "id": "72",
+      "oda": "Mutfak",
+      "tur": "Priz",
+      "ad": "Tezgâh",
+      "x": 2,
+      "y": 462.8,
+      "z": 110,
+      "yuz": "D/a1",
+      "durum": "var",
+      "eskiYer": null,
+      "gerekce": "Sahnedeki Tezgâh konumu korunur",
+      "devre": "TEZ",
+      "hamZ": 118,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 2,
+          "y": 462.8,
+          "z": 110
+        }
+      }
+    },
+    {
+      "id": "122",
+      "oda": "Mutfak",
+      "tur": "Priz",
+      "ad": "Kuzey tezgâh",
+      "x": 82,
+      "y": 680.5,
+      "z": 110,
+      "yuz": "D3/a0",
+      "durum": "var",
+      "eskiYer": null,
+      "gerekce": "Sahnedeki Kuzey tezgâh konumu korunur",
+      "devre": "TEZ2",
+      "hamZ": 118,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 82,
+          "y": 680.5,
+          "z": 110
+        }
+      }
+    },
+    {
+      "id": "73",
+      "oda": "Mutfak",
+      "tur": "Priz",
+      "ad": "Fırın",
+      "x": 0,
+      "y": 465.3,
+      "z": 35,
+      "yuz": "D/a1",
+      "durum": "taşındı",
+      "eskiYer": {
+        "x": 45,
+        "y": 557.4,
+        "z": 39,
+        "yuz": "557.4 yanlık/+y"
+      },
+      "gerekce": "Çekmece arkasında sökülebilir servis kapağı",
+      "devre": "FR",
+      "hamZ": 43,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 0,
+          "y": 465.3,
+          "z": 35
+        }
+      }
+    },
+    {
+      "id": "74",
+      "oda": "Mutfak",
+      "tur": "Priz",
+      "ad": "Ocak",
+      "x": 0,
+      "y": 476.3,
+      "z": 35,
+      "yuz": "D/a1",
+      "durum": "taşındı",
+      "eskiYer": {
+        "x": 45,
+        "y": 557.4,
+        "z": 57,
+        "yuz": "557.4 yanlık/+y"
+      },
+      "gerekce": "Çekmece arkasında sökülebilir servis kapağı",
+      "devre": "OC",
+      "hamZ": 43,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 0,
+          "y": 476.3,
+          "z": 35
+        }
+      }
+    },
+    {
+      "id": "75",
+      "oda": "Mutfak",
+      "tur": "Priz",
+      "ad": "Bulaşık",
+      "x": 0,
+      "y": 454.3,
+      "z": 35,
+      "yuz": "D/a1",
+      "durum": "taşındı",
+      "eskiYer": {
+        "x": 52,
+        "y": 384.6,
+        "z": 48,
+        "yuz": "384.6 yanlık/-y"
+      },
+      "gerekce": "Çekmece arkasında sökülebilir servis kapağı",
+      "devre": "BM",
+      "hamZ": 43,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 0,
+          "y": 454.3,
+          "z": 35
+        }
+      }
+    },
+    {
+      "id": "76",
+      "oda": "Mutfak",
+      "tur": "Priz",
+      "ad": "Davlumbaz",
+      "x": 0,
+      "y": 481.8,
+      "z": 205,
+      "yuz": "D/a1",
+      "durum": "var",
+      "eskiYer": null,
+      "gerekce": "Sahnedeki Davlumbaz konumu korunur",
+      "devre": "DAV",
+      "hamZ": 213,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 0,
+          "y": 481.8,
+          "z": 205
+        }
+      }
+    },
+    {
+      "id": "77",
+      "oda": "Mutfak",
+      "tur": "Priz",
+      "ad": "Buzdolabı",
+      "x": 183,
+      "y": 680.5,
+      "z": 160,
+      "yuz": "D3/a0",
+      "durum": "taşındı",
+      "eskiYer": {
+        "x": 141,
+        "y": 680.5,
+        "z": 160,
+        "yuz": "D3/a0"
+      },
+      "gerekce": "Sahnede uygulanmış karar. Boy dolabından erişim, X195–196,5 geçişi",
+      "devre": "BUZ",
+      "hamZ": 168,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 183,
+          "y": 680.5,
+          "z": 160
+        }
+      }
+    },
+    {
+      "id": "78",
+      "oda": "Mutfak",
+      "tur": "Işık",
+      "ad": "Üst dolap altı",
+      "x": 30,
+      "y": 460.2,
+      "z": 145,
+      "yuz": "D/a1",
+      "durum": "var",
+      "eskiYer": null,
+      "gerekce": "Sahnedeki Üst dolap altı konumu korunur",
+      "devre": "AY4",
+      "grup": "ALT",
+      "hamZ": 153,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 30,
+          "y": 460.2,
+          "z": 145
+        }
+      },
+      "metre": 0.7
+    },
+    {
+      "id": "79",
+      "oda": "Mutfak",
+      "tur": "Işık",
+      "ad": "Üst dolap altı",
+      "x": 104,
+      "y": 652,
+      "z": 145,
+      "yuz": "D3/a0",
+      "durum": "var",
+      "eskiYer": null,
+      "gerekce": "Sahnedeki Üst dolap altı konumu korunur",
+      "devre": "AY4",
+      "grup": "ALT",
+      "hamZ": 153,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 104,
+          "y": 652,
+          "z": 145
+        }
+      },
+      "metre": 0.7
+    },
+    {
+      "id": "80",
+      "oda": "Hol",
+      "tur": "Anahtar",
+      "ad": "Hol ana",
+      "x": 500,
+      "y": 676,
+      "z": 110,
+      "yuz": "M_D/a0",
+      "durum": "kalktı",
+      "eskiYer": {
+        "x": 500,
+        "y": 690.5,
+        "z": 110,
+        "yuz": "M_D/a0"
+      },
+      "gerekce": "Gezi 1",
+      "devre": "AY6",
+      "hamZ": 118,
+      "secenek": "AB"
+    },
+    {
+      "id": "81",
+      "oda": "Hol",
+      "tur": "Anahtar",
+      "ad": "Hol tek",
+      "x": 500,
+      "y": 676,
+      "z": 110,
+      "yuz": "M_D/a0",
+      "durum": "kalktı",
+      "eskiYer": {
+        "x": 500,
+        "y": 690.5,
+        "z": 110,
+        "yuz": "M_D/a0"
+      },
+      "gerekce": "Gezi 1",
+      "devre": "AY5",
+      "hamZ": 118,
+      "secenek": "AB"
+    },
+    {
+      "id": "82",
+      "oda": "Çamaşır",
+      "tur": "Anahtar",
+      "ad": "Çamaşır makine",
+      "x": 268,
+      "y": 807,
+      "z": 110,
+      "yuz": "D4/a0",
+      "durum": "taşındı",
+      "eskiYer": {
+        "x": 282,
+        "y": 807,
+        "z": 110,
+        "yuz": "D4/a0"
+      },
+      "gerekce": "Parkın karşısı, duvar dönüşünden 25,5 cm",
+      "devre": "AY4",
+      "hamZ": 118,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 268,
+          "y": 807,
+          "z": 110
+        }
+      }
+    },
+    {
+      "id": "83",
+      "oda": "Çamaşır",
+      "tur": "Priz",
+      "ad": "Çamaşır makinesi",
+      "x": 79,
+      "y": 807,
+      "z": 60,
+      "yuz": "D4/a0",
+      "durum": "kalktı",
+      "eskiYer": null,
+      "gerekce": "Gezi 1",
+      "devre": "CM",
+      "hamZ": 68,
+      "secenek": "AB"
+    },
+    {
+      "id": "84",
+      "oda": "Çamaşır",
+      "tur": "Priz",
+      "ad": "Kurutma",
+      "x": 79,
+      "y": 807,
+      "z": 145,
+      "yuz": "D4/a0",
+      "durum": "kalktı",
+      "eskiYer": null,
+      "gerekce": "Gezi 1",
+      "devre": "KR",
+      "hamZ": 153,
+      "secenek": "AB"
+    },
+    {
+      "id": "85",
+      "oda": "Çamaşır",
+      "tur": "Hat",
+      "ad": "Kombi sabit bağlantı",
+      "x": 1.5,
+      "y": 711,
+      "z": 149,
+      "yuz": "D/a1",
+      "durum": "var",
+      "eskiYer": null,
+      "gerekce": "Üç faz, fişsiz ve yerel ayırıcılı",
+      "devre": "KOM",
+      "secenek": "A",
+      "hamZ": 157,
+      "gizli": true,
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 1.5,
+          "y": 711,
+          "z": 149
+        }
+      },
+      "gucW": 9000
+    },
+    {
+      "id": "86",
+      "oda": "Çamaşır",
+      "tur": "Priz",
+      "ad": "Robot",
+      "x": 241,
+      "y": 698,
+      "z": 56,
+      "yuz": "D3/a1",
+      "durum": "var",
+      "eskiYer": null,
+      "gerekce": "Sahnedeki Robot konumu korunur",
+      "devre": "ROB",
+      "hamZ": 64,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 241,
+          "y": 698,
+          "z": 56
+        }
+      }
+    },
+    {
+      "id": "87",
+      "oda": "Çamaşır",
+      "tur": "Priz",
+      "ad": "Dyson",
+      "x": 105.5,
+      "y": 697,
+      "z": 121,
+      "yuz": "D3/a1",
+      "durum": "var",
+      "eskiYer": null,
+      "gerekce": "Sahnedeki Dyson konumu korunur",
+      "devre": "DYS",
+      "hamZ": 129,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 105.5,
+          "y": 697,
+          "z": 121
+        }
+      }
+    },
+    {
+      "id": "88",
+      "oda": "Hol",
+      "tur": "Anahtar",
+      "ad": "Banyo ana",
+      "x": 420,
+      "y": 946.5,
+      "z": 110,
+      "yuz": "D5/a0",
+      "durum": "kalktı",
+      "eskiYer": {
+        "x": 414,
+        "y": 963,
+        "z": 110,
+        "yuz": "D5/a1"
+      },
+      "gerekce": "Gezi 1",
+      "devre": "AY8",
+      "hamZ": 118,
+      "secenek": "AB"
+    },
+    {
+      "id": "89",
+      "oda": "Hol",
+      "tur": "Anahtar",
+      "ad": "Ayna",
+      "x": 420,
+      "y": 946.5,
+      "z": 110,
+      "yuz": "D5/a0",
+      "durum": "kalktı",
+      "eskiYer": {
+        "x": 475.7,
+        "y": 1066,
+        "z": 118,
+        "yuz": "D6/a0"
+      },
+      "gerekce": "Gezi 1",
+      "devre": "AY7",
+      "hamZ": 118,
+      "secenek": "AB"
+    },
+    {
+      "id": "90",
+      "oda": "Banyo",
+      "tur": "Işık",
+      "ad": "Ayna IP65 SELV 24 V",
+      "x": 476,
+      "y": 1061,
+      "z": 187,
+      "yuz": "D6/a0",
+      "durum": "var",
+      "eskiYer": null,
+      "gerekce": "Duş tarama alanı, yalnız uygun belgeli sabit ürün",
+      "devre": "AY7",
+      "grup": "AY",
+      "hamZ": 195,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 476,
+          "y": 1061,
+          "z": 187
+        }
+      }
+    },
+    {
+      "id": "91",
+      "oda": "Banyo",
+      "tur": "Işık",
+      "ad": "Ayna IP65 SELV 24 V",
+      "x": 476,
+      "y": 1099,
+      "z": 187,
+      "yuz": "D6/a0",
+      "durum": "var",
+      "eskiYer": null,
+      "gerekce": "Duş tarama alanı, yalnız uygun belgeli sabit ürün",
+      "devre": "AY7",
+      "grup": "AY",
+      "hamZ": 195,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 476,
+          "y": 1099,
+          "z": 187
+        }
+      }
+    },
+    {
+      "id": "92",
+      "oda": "Banyo",
+      "tur": "Priz",
+      "ad": "Kapı yanı (kapaklı)",
+      "x": 417.145,
+      "y": 963,
+      "z": 110,
+      "yuz": "D5/a1",
+      "durum": "taşındı",
+      "eskiYer": {
+        "x": 482,
+        "y": 1052,
+        "z": 125,
+        "yuz": "D6/a0"
+      },
+      "gerekce": "Banyo kapısı boşluğundan çerçeve kenarına 5 cm",
+      "devre": "BA",
+      "hamZ": 118,
+      "secenek": "AB",
+      "frame": "Banyo giriş",
+      "unit": 1,
+      "tus": 1,
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 417.145,
+          "y": 963,
+          "z": 110
+        }
+      }
+    },
+    {
+      "id": "93",
+      "oda": "Hol",
+      "tur": "Hat",
+      "ad": "Ayna sürücüsü",
+      "x": 448,
+      "y": 946.5,
+      "z": 224,
+      "yuz": "D5/a0",
+      "durum": "kalktı",
+      "eskiYer": {
+        "x": 498,
+        "y": 1052,
+        "z": 125,
+        "yuz": "D6/a0"
+      },
+      "gerekce": "Hol servis kutusu, aynaya yalnız 24 V SELV",
+      "devre": "AY7",
+      "hamZ": 232,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "y": "D5.a0",
+          "x": "D5.r0"
+        },
+        "kayma": {
+          "x": 141,
+          "y": -1.5,
+          "z": 224
+        }
+      }
+    },
+    {
+      "id": "94",
+      "oda": "Çocuk",
+      "tur": "Anahtar",
+      "ad": "Çocuk ana",
+      "x": 269.5,
+      "y": 823.5,
+      "z": 110,
+      "yuz": "D4/a1",
+      "durum": "taşındı",
+      "eskiYer": {
+        "x": 292,
+        "y": 837,
+        "z": 110,
+        "yuz": "D2/a0"
+      },
+      "gerekce": "Dar D2 dönüşünden çıkar, sürgünün karşı ucu",
+      "devre": "AY7",
+      "hamZ": 118,
+      "secenek": "AB",
+      "yedek": false,
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 269.5,
+          "y": 823.5,
+          "z": 110
+        }
+      },
+      "frame": "Çocuk giriş",
+      "tus": 1
+    },
+    {
+      "id": "95",
+      "oda": "Çocuk",
+      "tur": "Hat",
+      "ad": "Klima sabit besleme",
+      "x": 194,
+      "y": 824,
+      "z": 226,
+      "yuz": "D4/a1",
+      "durum": "var",
+      "eskiYer": null,
+      "gerekce": "Doğrudan bağlantı",
+      "devre": "AC5",
+      "hamZ": 234,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 194,
+          "y": 824,
+          "z": 226
+        }
+      },
+      "gizli": true
+    },
+    {
+      "id": "96",
+      "oda": "Ebeveyn",
+      "tur": "Anahtar",
+      "ad": "Ebeveyn ana",
+      "x": 575,
+      "y": 835,
+      "z": 110,
+      "yuz": "M_K/a1",
+      "durum": "kalktı",
+      "eskiYer": {
+        "x": 542,
+        "y": 835,
+        "z": 110,
+        "yuz": "M_K/a1 yüzey"
+      },
+      "gerekce": "100 ve 104 ile kumanda",
+      "devre": "AY8",
+      "hamZ": 118,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "y": "M_K.a1",
+          "x": "KM1.x1"
+        },
+        "kayma": {
+          "x": 12,
+          "y": 1.5,
+          "z": 110
+        }
+      }
+    },
+    {
+      "id": "97",
+      "oda": "Ebeveyn",
+      "tur": "Işık",
+      "ad": "Aplik",
+      "x": 595,
+      "y": 838,
+      "z": 153,
+      "yuz": "M_K/a1",
+      "durum": "var",
+      "eskiYer": null,
+      "gerekce": "Sahnedeki Aplik konumu korunur",
+      "devre": "AY7",
+      "grup": "AP1",
+      "hamZ": 161,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 595,
+          "y": 838,
+          "z": 153
+        }
+      }
+    },
+    {
+      "id": "98",
+      "oda": "Ebeveyn",
+      "tur": "Priz",
+      "ad": "Komodin",
+      "x": 584,
+      "y": 833.5,
+      "z": 86,
+      "yuz": "M_K/a1",
+      "durum": "kalktı",
+      "eskiYer": null,
+      "gerekce": "Gezi 1",
+      "devre": "EB",
+      "hamZ": 94,
+      "secenek": "AB"
+    },
+    {
+      "id": "99",
+      "oda": "Ebeveyn",
+      "tur": "Kumanda",
+      "ad": "Okuma",
+      "x": 599.6,
+      "y": 835,
+      "z": 86,
+      "yuz": "M_K/a1",
+      "durum": "taşındı",
+      "eskiYer": {
+        "x": 595,
+        "y": 838,
+        "z": 153,
+        "yuz": "M_K/a1"
+      },
+      "gerekce": "Gezi 1",
+      "devre": "AY7",
+      "hamZ": 94,
+      "secenek": "AB",
+      "frame": "Sol yatak",
+      "unit": 1,
+      "tus": 2,
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 599.6,
+          "y": 835,
+          "z": 86
+        }
+      }
+    },
+    {
+      "id": "100",
+      "oda": "Ebeveyn",
+      "tur": "Kumanda",
+      "ad": "Orta",
+      "x": 599.6,
+      "y": 835,
+      "z": 86,
+      "yuz": "M_K/a1",
+      "durum": "taşındı",
+      "eskiYer": {
+        "x": 518,
+        "y": 839.5,
+        "z": 110,
+        "yuz": "D6/a1"
+      },
+      "gerekce": "Gezi 1",
+      "devre": "AY8",
+      "hamZ": 94,
+      "secenek": "AB",
+      "frame": "Sol yatak",
+      "unit": 1,
+      "tus": 1,
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 599.6,
+          "y": 835,
+          "z": 86
+        }
+      }
+    },
+    {
+      "id": "101",
+      "oda": "Ebeveyn",
+      "tur": "Işık",
+      "ad": "Aplik",
+      "x": 811,
+      "y": 838,
+      "z": 153,
+      "yuz": "M_K/a1",
+      "durum": "var",
+      "eskiYer": null,
+      "gerekce": "Sahnedeki Aplik konumu korunur",
+      "devre": "AY8",
+      "grup": "AP2",
+      "hamZ": 161,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 811,
+          "y": 838,
+          "z": 153
+        }
+      }
+    },
+    {
+      "id": "102",
+      "oda": "Ebeveyn",
+      "tur": "Priz",
+      "ad": "Komodin",
+      "x": 821,
+      "y": 833.5,
+      "z": 86,
+      "yuz": "M_K/a1",
+      "durum": "kalktı",
+      "eskiYer": {
+        "x": 800,
+        "y": 833.5,
+        "z": 86,
+        "yuz": "M_K/a1"
+      },
+      "gerekce": "Gezi 1",
+      "devre": "EB",
+      "hamZ": 94,
+      "secenek": "AB"
+    },
+    {
+      "id": "103",
+      "oda": "Ebeveyn",
+      "tur": "Kumanda",
+      "ad": "Okuma",
+      "x": 806.9,
+      "y": 835,
+      "z": 86,
+      "yuz": "M_K/a1",
+      "durum": "taşındı",
+      "eskiYer": {
+        "x": 811,
+        "y": 838,
+        "z": 153,
+        "yuz": "M_K/a1"
+      },
+      "gerekce": "Gezi 1",
+      "devre": "AY8",
+      "hamZ": 94,
+      "secenek": "AB",
+      "frame": "Sağ yatak",
+      "unit": 0,
+      "tus": 2,
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 806.9,
+          "y": 835,
+          "z": 86
+        }
+      }
+    },
+    {
+      "id": "104",
+      "oda": "Ebeveyn",
+      "tur": "Kumanda",
+      "ad": "Orta",
+      "x": 806.9,
+      "y": 835,
+      "z": 86,
+      "yuz": "M_K/a1",
+      "durum": "taşındı",
+      "eskiYer": {
+        "x": 518,
+        "y": 839.5,
+        "z": 110,
+        "yuz": "D6/a1"
+      },
+      "gerekce": "Gezi 1",
+      "devre": "AY8",
+      "hamZ": 94,
+      "secenek": "AB",
+      "frame": "Sağ yatak",
+      "unit": 0,
+      "tus": 1,
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 806.9,
+          "y": 835,
+          "z": 86
+        }
+      }
+    },
+    {
+      "id": "105",
+      "oda": "Ebeveyn",
+      "tur": "Priz",
+      "ad": "Şifonyer",
+      "x": 515,
+      "y": 1032.9,
+      "z": 110,
+      "yuz": "D6/a1",
+      "durum": "taşındı",
+      "eskiYer": null,
+      "gerekce": "Gezi 1",
+      "devre": "EB",
+      "hamZ": 118,
+      "secenek": "AB",
+      "frame": "Şifonyer",
+      "unit": 1,
+      "tus": 1,
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 515,
+          "y": 1032.9,
+          "z": 110
+        }
+      }
+    },
+    {
+      "id": "106",
+      "oda": "Ebeveyn",
+      "tur": "Kumanda",
+      "ad": "Şifonyer",
+      "x": 515,
+      "y": 1040,
+      "z": 110,
+      "yuz": "D6/a1",
+      "durum": "taşındı",
+      "eskiYer": {
+        "x": 516,
+        "y": 1076,
+        "z": 148,
+        "yuz": "D6/a1"
+      },
+      "gerekce": "Gezi 1",
+      "devre": "AY8",
+      "hamZ": 118,
+      "secenek": "AB",
+      "frame": "Şifonyer",
+      "unit": 0,
+      "tus": 1,
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 515,
+          "y": 1040,
+          "z": 110
+        }
+      }
+    },
+    {
+      "id": "107",
+      "oda": "Ebeveyn",
+      "tur": "Işık",
+      "ad": "Kemer LED",
+      "x": 516,
+      "y": 1076,
+      "z": 159,
+      "yuz": "D6/a1",
+      "durum": "var",
+      "eskiYer": null,
+      "gerekce": "Sahnedeki Kemer LED konumu korunur",
+      "devre": "AY8",
+      "grup": "SF",
+      "hamZ": 167,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 516,
+          "y": 1076,
+          "z": 159
+        }
+      }
+    },
+    {
+      "id": "108",
+      "oda": "Ebeveyn",
+      "tur": "Hat",
+      "ad": "Klima",
+      "x": 716,
+      "y": 834,
+      "z": 225,
+      "yuz": "M_K/a1",
+      "durum": "var",
+      "eskiYer": null,
+      "gerekce": "Doğrudan bağlantı",
+      "devre": "AC6",
+      "hamZ": 233,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 716,
+          "y": 834,
+          "z": 225
+        }
+      },
+      "gizli": true
+    },
+    {
+      "id": "110",
+      "oda": "Balkon",
+      "tur": "Priz",
+      "ad": "Batı (kapaklı)",
+      "x": 736,
+      "y": 134,
+      "z": 110,
+      "yuz": "G2/a0",
+      "durum": "taşındı",
+      "eskiYer": {
+        "x": 736.15,
+        "y": 134,
+        "z": 42,
+        "yuz": "G2/a0"
+      },
+      "gerekce": "Kapaklı IP44",
+      "devre": "BL",
+      "hamZ": 118,
+      "secenek": "AB",
+      "unit": 0,
+      "tus": 1,
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 736,
+          "y": 134,
+          "z": 110
+        }
+      }
+    },
+    {
+      "id": "111",
+      "oda": "Balkon",
+      "tur": "Kumanda",
+      "ad": "Doğu",
+      "x": 497,
+      "y": 134,
+      "z": 110,
+      "yuz": "G2/a0",
+      "durum": "taşındı",
+      "eskiYer": {
+        "x": 500,
+        "y": 134,
+        "z": 110,
+        "yuz": "G2/a0"
+      },
+      "gerekce": "Gezi 1",
+      "devre": null,
+      "hamZ": 118,
+      "secenek": "AB",
+      "devreler": [
+        "AY7",
+        "AY8"
+      ],
+      "frame": "Balkon",
+      "unit": 0,
+      "tus": 2,
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 497,
+          "y": 134,
+          "z": 110
+        }
+      }
+    },
+    {
+      "id": "112",
+      "oda": "Mutfak",
+      "tur": "Işık",
+      "ad": "Spot 1",
+      "x": 20,
+      "y": 333,
+      "z": 256,
+      "yuz": "tavan",
+      "durum": "var",
+      "eskiYer": null,
+      "gerekce": "Sahnedeki Gömme spot konumu korunur",
+      "devre": "AY3",
+      "sira": 1,
+      "grup": "SPA",
+      "hamZ": 264,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 20,
+          "y": 333,
+          "z": 256
+        }
+      }
+    },
+    {
+      "id": "113",
+      "oda": "Mutfak",
+      "tur": "Anahtar",
+      "ad": "Mutfak tek",
+      "x": 365,
+      "y": 528,
+      "z": 110,
+      "yuz": "D1/a0",
+      "durum": "kalktı",
+      "eskiYer": {
+        "x": 389,
+        "y": 528,
+        "z": 110,
+        "yuz": "D1/a0"
+      },
+      "gerekce": "Gezi 1",
+      "devre": "AY3",
+      "hamZ": 118,
+      "secenek": "AB"
+    },
+    {
+      "id": "116",
+      "oda": "Salon",
+      "tur": "Işık",
+      "ad": "TV arka ışığı",
+      "x": 660,
+      "y": 526,
+      "z": 150,
+      "yuz": "M_G/a0",
+      "durum": "var",
+      "eskiYer": null,
+      "gerekce": "Sahnedeki TV arka ışığı konumu korunur",
+      "devre": "AY1",
+      "grup": "TVL",
+      "hamZ": 158,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 660,
+          "y": 526,
+          "z": 150
+        }
+      },
+      "metre": 1.1
+    },
+    {
+      "id": "118",
+      "oda": "Salon",
+      "tur": "Priz",
+      "ad": "TV arkası",
+      "x": 615,
+      "y": 528,
+      "z": 119,
+      "yuz": "M_G/a0",
+      "durum": "var",
+      "eskiYer": null,
+      "gerekce": "Sahnedeki TV arkası konumu korunur",
+      "devre": "TV",
+      "hamZ": 127,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 615,
+          "y": 528,
+          "z": 119
+        }
+      }
+    },
+    {
+      "id": "119",
+      "oda": "Çocuk",
+      "tur": "Priz",
+      "ad": "Çocuk D4",
+      "x": 116,
+      "y": 823.5,
+      "z": 86,
+      "yuz": "D4/a1",
+      "durum": "kalktı",
+      "eskiYer": null,
+      "gerekce": "Gezi 1",
+      "devre": "CO",
+      "hamZ": 94,
+      "koruma": "perdeli",
+      "secenek": "AB"
+    },
+    {
+      "id": "120",
+      "oda": "Çocuk",
+      "tur": "Priz",
+      "ad": "Çocuk D4",
+      "x": 134,
+      "y": 823.5,
+      "z": 86,
+      "yuz": "D4/a1",
+      "durum": "kalktı",
+      "eskiYer": null,
+      "gerekce": "Gezi 1",
+      "devre": "CO",
+      "hamZ": 94,
+      "koruma": "perdeli",
+      "secenek": "AB"
+    },
+    {
+      "id": "121",
+      "oda": "Çamaşır",
+      "tur": "Priz",
+      "ad": "Ütü ve çalışma",
+      "x": 170,
+      "y": 807,
+      "z": 110,
+      "yuz": "D4/a0",
+      "durum": "kalktı",
+      "eskiYer": null,
+      "gerekce": "Gezi 1",
+      "devre": "UT",
+      "hamZ": 118,
+      "secenek": "AB"
+    },
+    {
+      "id": "200",
+      "oda": "Salon",
+      "tur": "Işık",
+      "ad": "Tavan içi LED",
+      "x": 395,
+      "y": 188,
+      "z": 256,
+      "yuz": "tavan",
+      "durum": "yeni",
+      "eskiYer": null,
+      "gerekce": "Spot ekseni ve perde cebinden içeride",
+      "devre": "AY2",
+      "son": [
+        825,
+        188,
+        256
+      ],
+      "uzunlukCm": 430,
+      "besleme": [
+        610,
+        188,
+        256
+      ],
+      "grup": "LED",
+      "hamZ": 264,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 395,
+          "y": 188,
+          "z": 256
+        }
+      },
+      "sonFark": [
+        430,
+        0,
+        0
+      ],
+      "metre": 4.3
+    },
+    {
+      "id": "201",
+      "oda": "Salon",
+      "tur": "Işık",
+      "ad": "Tavan içi LED",
+      "x": 825,
+      "y": 188,
+      "z": 256,
+      "yuz": "tavan",
+      "durum": "yeni",
+      "eskiYer": null,
+      "gerekce": "Spot ekseni ve perde cebinden içeride",
+      "devre": "AY2",
+      "son": [
+        825,
+        496,
+        256
+      ],
+      "uzunlukCm": 308,
+      "besleme": [
+        825,
+        342,
+        256
+      ],
+      "grup": "LED",
+      "hamZ": 264,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 825,
+          "y": 188,
+          "z": 256
+        }
+      },
+      "sonFark": [
+        0,
+        308,
+        0
+      ],
+      "metre": 3.08
+    },
+    {
+      "id": "202",
+      "oda": "Salon",
+      "tur": "Işık",
+      "ad": "Tavan içi LED",
+      "x": 825,
+      "y": 496,
+      "z": 256,
+      "yuz": "tavan",
+      "durum": "yeni",
+      "eskiYer": null,
+      "gerekce": "Spot ekseni ve perde cebinden içeride",
+      "devre": "AY2",
+      "son": [
+        315,
+        496,
+        256
+      ],
+      "uzunlukCm": 510,
+      "besleme": [
+        570,
+        496,
+        256
+      ],
+      "grup": "LED",
+      "hamZ": 264,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 825,
+          "y": 496,
+          "z": 256
+        }
+      },
+      "sonFark": [
+        -510,
+        0,
+        0
+      ],
+      "metre": 5.1
+    },
+    {
+      "id": "203",
+      "oda": "Mutfak",
+      "tur": "Işık",
+      "ad": "Tavan içi LED",
+      "x": 36,
+      "y": 365,
+      "z": 256,
+      "yuz": "tavan",
+      "durum": "yeni",
+      "eskiYer": null,
+      "gerekce": "Spot ekseni ve perde cebinden içeride",
+      "devre": "AY3",
+      "son": [
+        36,
+        35,
+        256
+      ],
+      "uzunlukCm": 330,
+      "besleme": [
+        36,
+        200,
+        256
+      ],
+      "grup": "LED",
+      "hamZ": 264,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 36,
+          "y": 365,
+          "z": 256
+        }
+      },
+      "sonFark": [
+        0,
+        -330,
+        0
+      ],
+      "metre": 3.3
+    },
+    {
+      "id": "204",
+      "oda": "Mutfak",
+      "tur": "Işık",
+      "ad": "Tavan içi LED",
+      "x": 36,
+      "y": 35,
+      "z": 256,
+      "yuz": "tavan",
+      "durum": "yeni",
+      "eskiYer": null,
+      "gerekce": "Spot ekseni ve perde cebinden içeride",
+      "devre": "AY3",
+      "son": [
+        334,
+        35,
+        256
+      ],
+      "uzunlukCm": 298,
+      "besleme": [
+        185,
+        35,
+        256
+      ],
+      "grup": "LED",
+      "hamZ": 264,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 36,
+          "y": 35,
+          "z": 256
+        }
+      },
+      "sonFark": [
+        298,
+        0,
+        0
+      ],
+      "metre": 2.98
+    },
+    {
+      "id": "205",
+      "oda": "Mutfak",
+      "tur": "Işık",
+      "ad": "Tavan içi LED",
+      "x": 334,
+      "y": 35,
+      "z": 256,
+      "yuz": "tavan",
+      "durum": "yeni",
+      "eskiYer": null,
+      "gerekce": "Spot ekseni ve perde cebinden içeride",
+      "devre": "AY3",
+      "son": [
+        334,
+        178,
+        256
+      ],
+      "uzunlukCm": 143,
+      "besleme": [
+        334,
+        106.5,
+        256
+      ],
+      "grup": "LED",
+      "hamZ": 264,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 334,
+          "y": 35,
+          "z": 256
+        }
+      },
+      "sonFark": [
+        0,
+        143,
+        0
+      ],
+      "metre": 1.43
+    },
+    {
+      "id": "206",
+      "oda": "Hol",
+      "tur": "Işık",
+      "ad": "Tavan içi LED",
+      "x": 343,
+      "y": 575,
+      "z": 256,
+      "yuz": "tavan",
+      "durum": "yeni",
+      "eskiYer": null,
+      "gerekce": "Spot ekseni ve perde cebinden içeride",
+      "devre": "AY5",
+      "son": [
+        466,
+        575,
+        256
+      ],
+      "uzunlukCm": 123,
+      "besleme": [
+        404.5,
+        575,
+        256
+      ],
+      "grup": "HLED",
+      "hamZ": 264,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 343,
+          "y": 575,
+          "z": 256
+        }
+      },
+      "sonFark": [
+        123,
+        0,
+        0
+      ],
+      "metre": 1.23
+    },
+    {
+      "id": "207",
+      "oda": "Hol",
+      "tur": "Işık",
+      "ad": "Tavan içi LED",
+      "x": 466,
+      "y": 575,
+      "z": 256,
+      "yuz": "tavan",
+      "durum": "yeni",
+      "eskiYer": null,
+      "gerekce": "Spot ekseni ve perde cebinden içeride",
+      "devre": "AY5",
+      "son": [
+        466,
+        916,
+        256
+      ],
+      "uzunlukCm": 341,
+      "besleme": [
+        466,
+        745.5,
+        256
+      ],
+      "grup": "HLED",
+      "hamZ": 264,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 466,
+          "y": 575,
+          "z": 256
+        }
+      },
+      "sonFark": [
+        0,
+        341,
+        0
+      ],
+      "metre": 3.41
+    },
+    {
+      "id": "208",
+      "oda": "Hol",
+      "tur": "Işık",
+      "ad": "Tavan içi LED",
+      "x": 466,
+      "y": 916,
+      "z": 256,
+      "yuz": "tavan",
+      "durum": "yeni",
+      "eskiYer": null,
+      "gerekce": "Spot ekseni ve perde cebinden içeride",
+      "devre": "AY5",
+      "son": [
+        343,
+        916,
+        256
+      ],
+      "uzunlukCm": 123,
+      "besleme": [
+        404.5,
+        916,
+        256
+      ],
+      "grup": "HLED",
+      "hamZ": 264,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 466,
+          "y": 916,
+          "z": 256
+        }
+      },
+      "sonFark": [
+        -123,
+        0,
+        0
+      ],
+      "metre": 1.23
+    },
+    {
+      "id": "209",
+      "oda": "Hol",
+      "tur": "Işık",
+      "ad": "Tavan içi LED",
+      "x": 343,
+      "y": 916,
+      "z": 256,
+      "yuz": "tavan",
+      "durum": "yeni",
+      "eskiYer": null,
+      "gerekce": "Spot ekseni ve perde cebinden içeride",
+      "devre": "AY5",
+      "son": [
+        343,
+        575,
+        256
+      ],
+      "uzunlukCm": 341,
+      "besleme": [
+        343,
+        745.5,
+        256
+      ],
+      "grup": "HLED",
+      "hamZ": 264,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 343,
+          "y": 916,
+          "z": 256
+        }
+      },
+      "sonFark": [
+        0,
+        -341,
+        0
+      ],
+      "metre": 3.41
+    },
+    {
+      "id": "210",
+      "oda": "Çocuk",
+      "tur": "Işık",
+      "ad": "Çocuk gece",
+      "x": 52,
+      "y": 823.5,
+      "z": 32,
+      "yuz": "D4/a1",
+      "durum": "kalktı",
+      "eskiYer": null,
+      "gerekce": "Gezi 1",
+      "devre": "AY6",
+      "grup": "CG",
+      "hamZ": 40,
+      "secenek": "AB"
+    },
+    {
+      "id": "211",
+      "oda": "Hol",
+      "tur": "Işık",
+      "ad": "Hol gece",
+      "x": 498.5,
+      "y": 620.75,
+      "z": 32,
+      "yuz": "M_D/a0",
+      "durum": "yeni",
+      "eskiYer": null,
+      "gerekce": "Daire kapısı yanı · duvarın tam ortasında",
+      "devre": "AY7",
+      "grup": "HG",
+      "hamZ": 40,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 498.5,
+          "y": 620.75,
+          "z": 32
+        }
+      },
+      "montaj": "Sıva üstü 12 × 8 × 1,2 cm"
+    },
+    {
+      "id": "212",
+      "oda": "Ebeveyn",
+      "tur": "Işık",
+      "ad": "Yatak altı",
+      "x": 706,
+      "y": 1057,
+      "z": 12,
+      "yuz": "baza ayak",
+      "durum": "kalktı",
+      "eskiYer": null,
+      "gerekce": "Gezi 1",
+      "devre": "AY7",
+      "grup": "EG",
+      "hamZ": 20,
+      "secenek": "AB"
+    },
+    {
+      "id": "213",
+      "oda": "Çamaşır",
+      "tur": "Işık",
+      "ad": "Çamaşır dolabı",
+      "x": 188,
+      "y": 723,
+      "z": 202,
+      "yuz": "dolap iç",
+      "durum": "yeni",
+      "eskiYer": null,
+      "gerekce": "Bağımsız düşük ışık veya dolap içi",
+      "devre": "AY4",
+      "grup": "CD",
+      "hamZ": 210,
+      "secenek": "AB",
+      "tetik": "kapak",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 188,
+          "y": 723,
+          "z": 202
+        }
+      },
+      "metre": 1.75
+    },
+    {
+      "id": "214",
+      "oda": "Çocuk",
+      "tur": "Işık",
+      "ad": "Çocuk dolabı",
+      "x": 240,
+      "y": 1150,
+      "z": 255,
+      "yuz": "dolap iç",
+      "durum": "yeni",
+      "eskiYer": null,
+      "gerekce": "Bağımsız düşük ışık veya dolap içi",
+      "devre": "AY6",
+      "grup": "GD",
+      "hamZ": 263,
+      "secenek": "AB",
+      "tetik": "kapak",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 240,
+          "y": 1150,
+          "z": 255
+        }
+      },
+      "metre": 2.0092
+    },
+    {
+      "id": "215",
+      "oda": "Ebeveyn",
+      "tur": "Işık",
+      "ad": "Gardırop",
+      "x": 680,
+      "y": 1160,
+      "z": 255,
+      "yuz": "dolap iç",
+      "durum": "yeni",
+      "eskiYer": null,
+      "gerekce": "Bağımsız düşük ışık veya dolap içi",
+      "devre": "AY8",
+      "grup": "ED",
+      "hamZ": 263,
+      "secenek": "AB",
+      "tetik": "kapak",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 680,
+          "y": 1160,
+          "z": 255
+        }
+      },
+      "metre": 2.91
+    },
+    {
+      "id": "216",
+      "oda": "Mutfak",
+      "tur": "Işık",
+      "ad": "Boy dolabı",
+      "x": 154,
+      "y": 627,
+      "z": 250,
+      "yuz": "dolap iç",
+      "durum": "yeni",
+      "eskiYer": null,
+      "gerekce": "Bağımsız düşük ışık veya dolap içi",
+      "devre": "AY4",
+      "grup": "BD",
+      "hamZ": 258,
+      "secenek": "AB",
+      "tetik": "kapak",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 154,
+          "y": 627,
+          "z": 250
+        }
+      },
+      "metre": 0.8
+    },
+    {
+      "id": "217",
+      "oda": "Çocuk",
+      "tur": "Priz",
+      "ad": "D4 masa alternatifi",
+      "x": 65,
+      "y": 823.5,
+      "z": 86,
+      "yuz": "D4/a1",
+      "durum": "kalktı",
+      "eskiYer": null,
+      "gerekce": "Gezi 1",
+      "devre": "CO",
+      "hamZ": 94,
+      "koruma": "perdeli",
+      "secenek": "AB"
+    },
+    {
+      "id": "218",
+      "oda": "Çocuk",
+      "tur": "Priz",
+      "ad": "Başucu",
+      "x": 1.5,
+      "y": 865.2,
+      "z": 32,
+      "yuz": "D/a1",
+      "durum": "yeni",
+      "eskiYer": null,
+      "gerekce": "Çocuk korumalı, mobilya değişimine yedek",
+      "devre": "CO",
+      "hamZ": 40,
+      "koruma": "perdeli",
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 1.5,
+          "y": 865.2,
+          "z": 32
+        }
+      }
+    },
+    {
+      "id": "219",
+      "oda": "Çocuk",
+      "tur": "Priz",
+      "ad": "P6 sonrası",
+      "x": 1.5,
+      "y": 1088,
+      "z": 82.96,
+      "yuz": "D/a1",
+      "durum": "kalktı",
+      "eskiYer": null,
+      "gerekce": "Çocuk korumalı, mobilya değişimine yedek",
+      "devre": "CO",
+      "hamZ": 90.96,
+      "koruma": "perdeli",
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": "D.a1",
+          "y": "D.r0",
+          "z": "P6.sill"
+        },
+        "kayma": {
+          "x": 1.5,
+          "y": 1107,
+          "z": -6.04
+        }
+      }
+    },
+    {
+      "id": "220",
+      "oda": "Çocuk",
+      "tur": "Priz",
+      "ad": "P7 masa",
+      "x": 56,
+      "y": 1233.5,
+      "z": 83,
+      "yuz": "K/a0",
+      "durum": "yeni",
+      "eskiYer": null,
+      "gerekce": "Çocuk korumalı, mobilya değişimine yedek",
+      "devre": "CO",
+      "hamZ": 91,
+      "koruma": "perdeli",
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 56,
+          "y": 1233.5,
+          "z": 83
+        }
+      }
+    },
+    {
+      "id": "221",
+      "oda": "Çocuk",
+      "tur": "Priz",
+      "ad": "Sürgü ile dolap arası",
+      "x": 292,
+      "y": 1028,
+      "z": 32,
+      "yuz": "D2/a0",
+      "durum": "yeni",
+      "eskiYer": null,
+      "gerekce": "Çocuk korumalı, mobilya değişimine yedek",
+      "devre": "CO",
+      "hamZ": 40,
+      "koruma": "perdeli",
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 292,
+          "y": 1028,
+          "z": 32
+        }
+      }
+    },
+    {
+      "id": "222",
+      "oda": "Çamaşır",
+      "tur": "Priz",
+      "ad": "Kombi yanı servis",
+      "x": 63,
+      "y": 697,
+      "z": 115,
+      "yuz": "D3/a1",
+      "durum": "kalktı",
+      "eskiYer": null,
+      "gerekce": "Gezi 1",
+      "devre": "YS",
+      "hamZ": 123,
+      "secenek": "AB"
+    },
+    {
+      "id": "223",
+      "oda": "Çamaşır",
+      "tur": "Priz",
+      "ad": "İkinci robot",
+      "x": 200,
+      "y": 698,
+      "z": 56,
+      "yuz": "D3/a1",
+      "durum": "kalktı",
+      "eskiYer": null,
+      "gerekce": "86 kalır",
+      "devre": "ROB",
+      "hamZ": 64,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "y": "D3.a1",
+          "x": "D3.r0"
+        },
+        "kayma": {
+          "x": 200,
+          "y": 2.5,
+          "z": 56
+        }
+      }
+    },
+    {
+      "id": "224",
+      "oda": "Çamaşır",
+      "tur": "Hat",
+      "ad": "Termosifon rezerv",
+      "x": 210,
+      "y": 807,
+      "z": 195,
+      "yuz": "D4/a0",
+      "durum": "kalktı",
+      "eskiYer": null,
+      "gerekce": "D2 açık konu",
+      "devre": "TS",
+      "hamZ": 203,
+      "secenek": "opsiyon",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "y": "D4.a0",
+          "x": "D4.r0"
+        },
+        "kayma": {
+          "x": 203,
+          "y": -1.5,
+          "z": 195
+        }
+      }
+    },
+    {
+      "id": "225",
+      "oda": "Mutfak",
+      "tur": "Boru",
+      "ad": "İndüksiyon rezerv",
+      "x": 0,
+      "y": 487.3,
+      "z": 35,
+      "yuz": "D/a1",
+      "durum": "taşındı",
+      "eskiYer": {
+        "x": 45,
+        "y": 557.4,
+        "z": 22,
+        "yuz": "yanlık"
+      },
+      "gerekce": "Çekmece arkasında sökülebilir servis kapağı",
+      "devre": "IND",
+      "hamZ": 43,
+      "secenek": "rezerv",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 0,
+          "y": 487.3,
+          "z": 35
+        }
+      }
+    },
+    {
+      "id": "226",
+      "oda": "Çamaşır",
+      "tur": "Boru",
+      "ad": "Pompa dış geçiş",
+      "x": 1.5,
+      "y": 705,
+      "z": 211,
+      "yuz": "D/a1",
+      "durum": "yeni",
+      "eskiYer": null,
+      "gerekce": "Dış konum belirlenince uzat, pencere kenarı kontrol",
+      "devre": "HP",
+      "hamZ": 219,
+      "secenek": "B",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 1.5,
+          "y": 705,
+          "z": 211
+        }
+      }
+    },
+    {
+      "id": "227",
+      "oda": "Çamaşır",
+      "tur": "Hat",
+      "ad": "Yedek ısıtıcı",
+      "x": 1.5,
+      "y": 731,
+      "z": 157,
+      "yuz": "D/a1",
+      "durum": "yeni",
+      "eskiYer": null,
+      "gerekce": "Yalnız B",
+      "devre": "YE",
+      "hamZ": 165,
+      "secenek": "B",
+      "gizli": true,
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 1.5,
+          "y": 731,
+          "z": 157
+        }
+      }
+    },
+    {
+      "id": "228",
+      "oda": "Salon",
+      "tur": "Priz",
+      "ad": "Temizlik",
+      "x": 785,
+      "y": 528,
+      "z": 32,
+      "yuz": "M_G/a0",
+      "durum": "yeni",
+      "eskiYer": null,
+      "gerekce": "Uzatmasız süpürge",
+      "devre": "GEN",
+      "hamZ": 40,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 785,
+          "y": 528,
+          "z": 32
+        }
+      }
+    },
+    {
+      "id": "229",
+      "oda": "Salon",
+      "tur": "Priz",
+      "ad": "Temizlik",
+      "x": 800,
+      "y": 154.5,
+      "z": 32,
+      "yuz": "G2/a1",
+      "durum": "yeni",
+      "eskiYer": null,
+      "gerekce": "Uzatmasız süpürge",
+      "devre": "GEN",
+      "hamZ": 40,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 800,
+          "y": 154.5,
+          "z": 32
+        }
+      }
+    },
+    {
+      "id": "230",
+      "oda": "Hol",
+      "tur": "Priz",
+      "ad": "Temizlik",
+      "x": 500,
+      "y": 585,
+      "z": 32,
+      "yuz": "M_D/a0",
+      "durum": "kalktı",
+      "eskiYer": null,
+      "gerekce": "Gezi 1",
+      "devre": "GEN",
+      "hamZ": 40,
+      "secenek": "AB"
+    },
+    {
+      "id": "231",
+      "oda": "Salon",
+      "tur": "Anahtar",
+      "ad": "Salon çift",
+      "x": 386,
+      "y": 528,
+      "z": 110,
+      "yuz": "D1/a0",
+      "durum": "kalktı",
+      "eskiYer": null,
+      "gerekce": "Gezi 1",
+      "devre": "AY2",
+      "hamZ": 118,
+      "secenek": "AB"
+    },
+    {
+      "id": "232",
+      "oda": "Salon",
+      "tur": "Anahtar",
+      "ad": "Salon çizgi",
+      "x": 386,
+      "y": 528,
+      "z": 110,
+      "yuz": "D1/a0",
+      "durum": "kalktı",
+      "eskiYer": null,
+      "gerekce": "Gezi 1",
+      "devre": "AY2",
+      "hamZ": 118,
+      "secenek": "AB"
+    },
+    {
+      "id": "233",
+      "oda": "Mutfak",
+      "tur": "Anahtar",
+      "ad": "Mutfak çift",
+      "x": 365,
+      "y": 528,
+      "z": 110,
+      "yuz": "D1/a0",
+      "durum": "kalktı",
+      "eskiYer": null,
+      "gerekce": "Gezi 1",
+      "devre": "AY4",
+      "hamZ": 118,
+      "secenek": "AB"
+    },
+    {
+      "id": "234",
+      "oda": "Mutfak",
+      "tur": "Anahtar",
+      "ad": "Mutfak çizgi",
+      "x": 365,
+      "y": 528,
+      "z": 110,
+      "yuz": "D1/a0",
+      "durum": "kalktı",
+      "eskiYer": null,
+      "gerekce": "Gezi 1",
+      "devre": "AY3",
+      "hamZ": 118,
+      "secenek": "AB"
+    },
+    {
+      "id": "235",
+      "oda": "Hol",
+      "tur": "Anahtar",
+      "ad": "Hol çift",
+      "x": 500,
+      "y": 676,
+      "z": 110,
+      "yuz": "M_D/a0",
+      "durum": "kalktı",
+      "eskiYer": null,
+      "gerekce": "Gezi 1",
+      "devre": "AY6",
+      "hamZ": 118,
+      "secenek": "AB"
+    },
+    {
+      "id": "236",
+      "oda": "Hol",
+      "tur": "Anahtar",
+      "ad": "Hol çizgi",
+      "x": 500,
+      "y": 676,
+      "z": 110,
+      "yuz": "M_D/a0",
+      "durum": "kalktı",
+      "eskiYer": null,
+      "gerekce": "Gezi 1",
+      "devre": "AY5",
+      "hamZ": 118,
+      "secenek": "AB"
+    },
+    {
+      "id": "237",
+      "oda": "Çamaşır",
+      "tur": "Anahtar",
+      "ad": "Çalışma",
+      "x": 268,
+      "y": 807,
+      "z": 110,
+      "yuz": "D4/a0",
+      "durum": "yeni",
+      "eskiYer": null,
+      "gerekce": "Aynı çerçevede bağımsız tuş",
+      "devre": "AY6",
+      "hamZ": 118,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 268,
+          "y": 807,
+          "z": 110
+        }
+      }
+    },
+    {
+      "id": "238",
+      "oda": "Çamaşır",
+      "tur": "Anahtar",
+      "ad": "Çamaşır dolabı",
+      "x": 268,
+      "y": 807,
+      "z": 110,
+      "yuz": "D4/a0",
+      "durum": "kalktı",
+      "eskiYer": {
+        "x": 268,
+        "y": 807,
+        "z": 110,
+        "yuz": "D4/a0"
+      },
+      "gerekce": "Kapak açılınca kendi ışığı yanıyor.",
+      "devre": null,
+      "hamZ": 118,
+      "secenek": "AB"
+    },
+    {
+      "id": "239",
+      "oda": "Çocuk",
+      "tur": "Anahtar",
+      "ad": "Çocuk gece",
+      "x": 247,
+      "y": 823.5,
+      "z": 110,
+      "yuz": "D4/a1",
+      "durum": "kalktı",
+      "eskiYer": null,
+      "gerekce": "Gezi 1",
+      "devre": "AY6",
+      "hamZ": 118,
+      "secenek": "AB"
+    },
+    {
+      "id": "240",
+      "oda": "Çocuk",
+      "tur": "Anahtar",
+      "ad": "Çocuk dolabı",
+      "x": 247,
+      "y": 823.5,
+      "z": 110,
+      "yuz": "D4/a1",
+      "durum": "kalktı",
+      "eskiYer": {
+        "x": 247,
+        "y": 823.5,
+        "z": 110,
+        "yuz": "D4/a1"
+      },
+      "gerekce": "Kapak açılınca kendi ışığı yanıyor.",
+      "devre": null,
+      "hamZ": 118,
+      "secenek": "AB"
+    },
+    {
+      "id": "241",
+      "oda": "Ebeveyn",
+      "tur": "Anahtar",
+      "ad": "Gardırop",
+      "x": 575,
+      "y": 835,
+      "z": 110,
+      "yuz": "M_K/a1",
+      "durum": "kalktı",
+      "eskiYer": {
+        "x": 542,
+        "y": 835,
+        "z": 110,
+        "yuz": "M_K/a1 yüzey"
+      },
+      "gerekce": "Kapak açılınca kendi ışığı yanıyor.",
+      "devre": null,
+      "hamZ": 118,
+      "secenek": "AB"
+    },
+    {
+      "id": "242",
+      "oda": "Ebeveyn",
+      "tur": "Anahtar",
+      "ad": "Yatak altı",
+      "x": 606,
+      "y": 835,
+      "z": 78,
+      "yuz": "M_K/a1",
+      "durum": "kalktı",
+      "eskiYer": {
+        "x": 606,
+        "y": 835,
+        "z": 78,
+        "yuz": "M_K/a1"
+      },
+      "gerekce": "Yatak altı için oda tuşuna uzun basılır.",
+      "devre": null,
+      "hamZ": 86,
+      "secenek": "AB"
+    },
+    {
+      "id": "243",
+      "oda": "Ebeveyn",
+      "tur": "Anahtar",
+      "ad": "Hol gece",
+      "x": 606,
+      "y": 835,
+      "z": 78,
+      "yuz": "M_K/a1",
+      "durum": "kalktı",
+      "eskiYer": {
+        "x": 606,
+        "y": 835,
+        "z": 78,
+        "yuz": "M_K/a1"
+      },
+      "gerekce": "Aynı uzun basış hol yolunu da açar.",
+      "devre": null,
+      "hamZ": 86,
+      "secenek": "AB"
+    },
+    {
+      "id": "244",
+      "oda": "Ebeveyn",
+      "tur": "Anahtar",
+      "ad": "Yatak altı",
+      "x": 799,
+      "y": 835,
+      "z": 78,
+      "yuz": "M_K/a1",
+      "durum": "kalktı",
+      "eskiYer": {
+        "x": 799,
+        "y": 835,
+        "z": 78,
+        "yuz": "M_K/a1"
+      },
+      "gerekce": "Yatak altı için oda tuşuna uzun basılır.",
+      "devre": null,
+      "hamZ": 86,
+      "secenek": "AB"
+    },
+    {
+      "id": "245",
+      "oda": "Ebeveyn",
+      "tur": "Anahtar",
+      "ad": "Hol gece",
+      "x": 799,
+      "y": 835,
+      "z": 78,
+      "yuz": "M_K/a1",
+      "durum": "kalktı",
+      "eskiYer": {
+        "x": 799,
+        "y": 835,
+        "z": 78,
+        "yuz": "M_K/a1"
+      },
+      "gerekce": "Aynı uzun basış hol yolunu da açar.",
+      "devre": null,
+      "hamZ": 86,
+      "secenek": "AB"
+    },
+    {
+      "id": "246",
+      "oda": "Hol",
+      "tur": "Anahtar",
+      "ad": "Hol gece",
+      "x": 498.5,
+      "y": 802,
+      "z": 110,
+      "yuz": "M_D/a0",
+      "durum": "kalktı",
+      "eskiYer": {
+        "x": 498,
+        "y": 824,
+        "z": 110,
+        "yuz": "kolon yüzey, yapışkan"
+      },
+      "gerekce": "Gezi 1",
+      "devre": "AY7",
+      "hamZ": 118,
+      "secenek": "AB"
+    },
+    {
+      "id": "247",
+      "oda": "Balkon",
+      "tur": "Anahtar",
+      "ad": "Salon ana",
+      "x": 739,
+      "y": 134,
+      "z": 110,
+      "yuz": "G2/a0",
+      "durum": "kalktı",
+      "eskiYer": null,
+      "gerekce": "Gezi 1",
+      "devre": "AY8",
+      "hamZ": 118,
+      "secenek": "AB"
+    },
+    {
+      "id": "248",
+      "oda": "Hol",
+      "tur": "Anahtar",
+      "ad": "Hol ana",
+      "x": 500,
+      "y": 567,
+      "z": 110,
+      "yuz": "M_D/a0",
+      "durum": "kalktı",
+      "eskiYer": null,
+      "gerekce": "Gezi 1",
+      "devre": "AY6",
+      "hamZ": 118,
+      "secenek": "AB"
+    },
+    {
+      "id": "249",
+      "oda": "Hol",
+      "tur": "Anahtar",
+      "ad": "Hol tek",
+      "x": 500,
+      "y": 567,
+      "z": 110,
+      "yuz": "M_D/a0",
+      "durum": "kalktı",
+      "eskiYer": {
+        "x": 500,
+        "y": 567,
+        "z": 110,
+        "yuz": "M_D/a0"
+      },
+      "gerekce": "Hol spotları girişte seçilir, geçişte ana ışık yeter.",
+      "devre": null,
+      "hamZ": 118,
+      "secenek": "AB"
+    },
+    {
+      "id": "250",
+      "oda": "Hol",
+      "tur": "Anahtar",
+      "ad": "Hol çift",
+      "x": 500,
+      "y": 567,
+      "z": 110,
+      "yuz": "M_D/a0",
+      "durum": "kalktı",
+      "eskiYer": {
+        "x": 500,
+        "y": 567,
+        "z": 110,
+        "yuz": "M_D/a0"
+      },
+      "gerekce": "Hol spotları girişte seçilir, geçişte ana ışık yeter.",
+      "devre": null,
+      "hamZ": 118,
+      "secenek": "AB"
+    },
+    {
+      "id": "251",
+      "oda": "Hol",
+      "tur": "Anahtar",
+      "ad": "Hol çizgi",
+      "x": 500,
+      "y": 567,
+      "z": 110,
+      "yuz": "M_D/a0",
+      "durum": "kalktı",
+      "eskiYer": null,
+      "gerekce": "Gezi 1",
+      "devre": "AY5",
+      "hamZ": 118,
+      "secenek": "AB"
+    },
+    {
+      "id": "252",
+      "oda": "Hol",
+      "tur": "Kumanda",
+      "ad": "Hol ana",
+      "x": 498.5,
+      "y": 802,
+      "z": 110,
+      "yuz": "M_D/a0",
+      "durum": "kalktı",
+      "eskiYer": {
+        "x": 498,
+        "y": 824,
+        "z": 110,
+        "yuz": "kolon yüzey, yapışkan"
+      },
+      "gerekce": "Gezi 1",
+      "devre": "AY6",
+      "hamZ": 118,
+      "secenek": "AB"
+    },
+    {
+      "id": "253",
+      "oda": "Hol",
+      "tur": "Kumanda",
+      "ad": "Hol tek",
+      "x": 498.5,
+      "y": 802,
+      "z": 110,
+      "yuz": "M_D/a0",
+      "durum": "kalktı",
+      "eskiYer": {
+        "x": 498,
+        "y": 824,
+        "z": 110,
+        "yuz": "kolon yüzey, yapışkan"
+      },
+      "gerekce": "Hol spotları girişte seçilir, geçişte ana ışık yeter.",
+      "devre": null,
+      "hamZ": 118,
+      "secenek": "AB"
+    },
+    {
+      "id": "254",
+      "oda": "Hol",
+      "tur": "Kumanda",
+      "ad": "Hol çift",
+      "x": 498.5,
+      "y": 802,
+      "z": 110,
+      "yuz": "M_D/a0",
+      "durum": "kalktı",
+      "eskiYer": {
+        "x": 498,
+        "y": 824,
+        "z": 110,
+        "yuz": "kolon yüzey, yapışkan"
+      },
+      "gerekce": "Hol spotları girişte seçilir, geçişte ana ışık yeter.",
+      "devre": null,
+      "hamZ": 118,
+      "secenek": "AB"
+    },
+    {
+      "id": "255",
+      "oda": "Hol",
+      "tur": "Kumanda",
+      "ad": "Hol çizgi",
+      "x": 498.5,
+      "y": 802,
+      "z": 110,
+      "yuz": "M_D/a0",
+      "durum": "kalktı",
+      "eskiYer": {
+        "x": 498,
+        "y": 824,
+        "z": 110,
+        "yuz": "kolon yüzey, yapışkan"
+      },
+      "gerekce": "Yatak yönünde ana ışık yeter, ikinci çizgi kontrolü salon eşiğinde.",
+      "devre": null,
+      "hamZ": 118,
+      "secenek": "AB"
+    },
+    {
+      "id": "256",
+      "oda": "Hol",
+      "tur": "Anahtar",
+      "ad": "Salon ana",
+      "x": 500,
+      "y": 636,
+      "z": 110,
+      "yuz": "M_D/a0",
+      "durum": "kalktı",
+      "eskiYer": null,
+      "gerekce": "Gezi 1",
+      "devre": "AY8",
+      "hamZ": 118,
+      "secenek": "AB"
+    },
+    {
+      "id": "257",
+      "oda": "Hol",
+      "tur": "Anahtar",
+      "ad": "Mutfak ana",
+      "x": 500,
+      "y": 636,
+      "z": 110,
+      "yuz": "M_D/a0",
+      "durum": "kalktı",
+      "eskiYer": null,
+      "gerekce": "Gezi 1",
+      "devre": "AY4",
+      "hamZ": 118,
+      "secenek": "AB"
+    },
+    {
+      "id": "258",
+      "oda": "Hol",
+      "tur": "Anahtar",
+      "ad": "Hol gece",
+      "x": 500,
+      "y": 636,
+      "z": 110,
+      "yuz": "M_D/a0",
+      "durum": "kalktı",
+      "eskiYer": {
+        "x": 500,
+        "y": 636,
+        "z": 110,
+        "yuz": "M_D/a0"
+      },
+      "gerekce": "Hol gece ışığı yataktan ve banyo eşiğinden yönetilir.",
+      "devre": null,
+      "hamZ": 118,
+      "secenek": "AB"
+    },
+    {
+      "id": "259",
+      "oda": "Mutfak",
+      "tur": "Anahtar",
+      "ad": "Tezgâh iki kol",
+      "x": 2,
+      "y": 433.2,
+      "z": 110,
+      "yuz": "D/a1",
+      "durum": "yeni",
+      "eskiYer": null,
+      "gerekce": "İkinci erişim veya yerel kontrol",
+      "devre": "AY4",
+      "hamZ": 118,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 2,
+          "y": 433.2,
+          "z": 110
+        }
+      }
+    },
+    {
+      "id": "260",
+      "oda": "Mutfak",
+      "tur": "Anahtar",
+      "ad": "Mutfak ana",
+      "x": 2,
+      "y": 433,
+      "z": 110,
+      "yuz": "D/a1",
+      "durum": "kalktı",
+      "eskiYer": {
+        "x": 2,
+        "y": 433,
+        "z": 110,
+        "yuz": "D/a1"
+      },
+      "gerekce": "Genel mutfak girişte ve holde, tezgahta yalnız çalışma ışığı.",
+      "devre": null,
+      "hamZ": 118,
+      "secenek": "AB"
+    },
+    {
+      "id": "261",
+      "oda": "Mutfak",
+      "tur": "Anahtar",
+      "ad": "Tezgâh iki kol",
+      "x": 115,
+      "y": 630,
+      "z": 119,
+      "yuz": "boy yan/-x",
+      "durum": "kalktı",
+      "eskiYer": null,
+      "gerekce": "Gezi 1",
+      "devre": "AY4",
+      "hamZ": 127,
+      "secenek": "AB"
+    },
+    {
+      "id": "262",
+      "oda": "Mutfak",
+      "tur": "Anahtar",
+      "ad": "Boy dolabı",
+      "x": 115,
+      "y": 630,
+      "z": 119,
+      "yuz": "boy yan/-x",
+      "durum": "kalktı",
+      "eskiYer": {
+        "x": 115,
+        "y": 630,
+        "z": 119,
+        "yuz": "boy yan/-x"
+      },
+      "gerekce": "Kapak açılınca kendi ışığı yanıyor.",
+      "devre": null,
+      "hamZ": 127,
+      "secenek": "AB"
+    },
+    {
+      "id": "263",
+      "oda": "Salon",
+      "tur": "Anahtar",
+      "ad": "Balkon",
+      "x": 739,
+      "y": 154.5,
+      "z": 110,
+      "yuz": "G2/a1",
+      "durum": "kalktı",
+      "eskiYer": null,
+      "gerekce": "Gezi 1",
+      "devre": null,
+      "hamZ": 118,
+      "secenek": "AB",
+      "devreler": [
+        "AY7",
+        "AY8"
+      ]
+    },
+    {
+      "id": "264",
+      "oda": "Salon",
+      "tur": "Anahtar",
+      "ad": "Salon ana",
+      "x": 739,
+      "y": 154.5,
+      "z": 110,
+      "yuz": "G2/a1",
+      "durum": "kalktı",
+      "eskiYer": null,
+      "gerekce": "Gezi 1",
+      "devre": "AY8",
+      "hamZ": 118,
+      "secenek": "AB"
+    },
+    {
+      "id": "265",
+      "oda": "Salon",
+      "tur": "Anahtar",
+      "ad": "Salon çizgi",
+      "x": 739,
+      "y": 154.5,
+      "z": 110,
+      "yuz": "G2/a1",
+      "durum": "kalktı",
+      "eskiYer": {
+        "x": 739,
+        "y": 154.5,
+        "z": 110,
+        "yuz": "G2/a1"
+      },
+      "gerekce": "Balkon geçişinde iki ana ışık yeter.",
+      "devre": null,
+      "hamZ": 118,
+      "secenek": "AB"
+    },
+    {
+      "id": "266",
+      "oda": "Çocuk",
+      "tur": "Kumanda",
+      "ad": "Çocuk ana",
+      "x": 65,
+      "y": 824,
+      "z": 110,
+      "yuz": "D4/a1",
+      "durum": "kalktı",
+      "eskiYer": null,
+      "gerekce": "Gezi 1",
+      "devre": "AY7",
+      "hamZ": 118,
+      "secenek": "AB"
+    },
+    {
+      "id": "267",
+      "oda": "Çocuk",
+      "tur": "Kumanda",
+      "ad": "Çocuk gece",
+      "x": 65,
+      "y": 824,
+      "z": 110,
+      "yuz": "D4/a1",
+      "durum": "kalktı",
+      "eskiYer": null,
+      "gerekce": "Gezi 1",
+      "devre": "AY6",
+      "hamZ": 118,
+      "secenek": "AB"
+    },
+    {
+      "id": "268",
+      "oda": "Ebeveyn",
+      "tur": "Kumanda",
+      "ad": "Ebeveyn ana",
+      "x": 554,
+      "y": 1033,
+      "z": 76,
+      "yuz": "şifonyer ön",
+      "durum": "kalktı",
+      "eskiYer": {
+        "x": 554,
+        "y": 1033,
+        "z": 76,
+        "yuz": "şifonyer ön"
+      },
+      "gerekce": "Oda ışığı iki başuçta ve girişte mevcut.",
+      "devre": null,
+      "hamZ": 84,
+      "secenek": "AB"
+    },
+    {
+      "id": "269",
+      "oda": "Ebeveyn",
+      "tur": "Kumanda",
+      "ad": "Gardırop",
+      "x": 554,
+      "y": 1033,
+      "z": 76,
+      "yuz": "şifonyer ön",
+      "durum": "kalktı",
+      "eskiYer": {
+        "x": 554,
+        "y": 1033,
+        "z": 76,
+        "yuz": "şifonyer ön"
+      },
+      "gerekce": "Kapak açılınca kendi ışığı yanıyor.",
+      "devre": null,
+      "hamZ": 84,
+      "secenek": "AB"
+    },
+    {
+      "id": "270",
+      "oda": "Salon",
+      "tur": "Kumanda",
+      "ad": "Salon ana",
+      "x": 700,
+      "y": 490,
+      "z": 36,
+      "yuz": "TV ön",
+      "durum": "kalktı",
+      "eskiYer": {
+        "x": 700,
+        "y": 490,
+        "z": 36,
+        "yuz": "TV ön"
+      },
+      "gerekce": "TV yanında yalnız arka ışık bırakıldı, salon seçimi girişte.",
+      "devre": null,
+      "hamZ": 44,
+      "secenek": "AB"
+    },
+    {
+      "id": "271",
+      "oda": "Salon",
+      "tur": "Kumanda",
+      "ad": "Salon tek",
+      "x": 700,
+      "y": 490,
+      "z": 36,
+      "yuz": "TV ön",
+      "durum": "kalktı",
+      "eskiYer": {
+        "x": 700,
+        "y": 490,
+        "z": 36,
+        "yuz": "TV ön"
+      },
+      "gerekce": "TV yanında yalnız arka ışık bırakıldı, salon seçimi girişte.",
+      "devre": null,
+      "hamZ": 44,
+      "secenek": "AB"
+    },
+    {
+      "id": "272",
+      "oda": "Salon",
+      "tur": "Kumanda",
+      "ad": "Salon çift",
+      "x": 700,
+      "y": 490,
+      "z": 36,
+      "yuz": "TV ön",
+      "durum": "kalktı",
+      "eskiYer": {
+        "x": 700,
+        "y": 490,
+        "z": 36,
+        "yuz": "TV ön"
+      },
+      "gerekce": "TV yanında yalnız arka ışık bırakıldı, salon seçimi girişte.",
+      "devre": null,
+      "hamZ": 44,
+      "secenek": "AB"
+    },
+    {
+      "id": "273",
+      "oda": "Salon",
+      "tur": "Kumanda",
+      "ad": "Salon çizgi",
+      "x": 700,
+      "y": 490,
+      "z": 36,
+      "yuz": "TV ön",
+      "durum": "kalktı",
+      "eskiYer": {
+        "x": 700,
+        "y": 490,
+        "z": 36,
+        "yuz": "TV ön"
+      },
+      "gerekce": "TV yanında yalnız arka ışık bırakıldı, salon seçimi girişte.",
+      "devre": null,
+      "hamZ": 44,
+      "secenek": "AB"
+    },
+    {
+      "id": "274",
+      "oda": "Hol",
+      "tur": "Kumanda",
+      "ad": "Çamaşır makine",
+      "x": 308.5,
+      "y": 827,
+      "z": 110,
+      "yuz": "D2/a1",
+      "durum": "kalktı",
+      "eskiYer": null,
+      "gerekce": "Gezi 1",
+      "devre": "AY4",
+      "hamZ": 118,
+      "secenek": "AB"
+    },
+    {
+      "id": "275",
+      "oda": "Hol",
+      "tur": "Kumanda",
+      "ad": "Çalışma",
+      "x": 308.5,
+      "y": 827,
+      "z": 110,
+      "yuz": "D2/a1",
+      "durum": "kalktı",
+      "eskiYer": null,
+      "gerekce": "Gezi 1",
+      "devre": "AY6",
+      "hamZ": 118,
+      "secenek": "AB"
+    },
+    {
+      "id": "276",
+      "oda": "Çocuk",
+      "tur": "Kumanda",
+      "ad": "Hol gece",
+      "x": 65,
+      "y": 824,
+      "z": 110,
+      "yuz": "D4/a1",
+      "durum": "kalktı",
+      "eskiYer": {
+        "x": 65,
+        "y": 824,
+        "z": 110,
+        "yuz": "D4/a1"
+      },
+      "gerekce": "Çocuk gece tuşuna uzun basınca hol de aydınlanır.",
+      "devre": null,
+      "hamZ": 118,
+      "secenek": "AB"
+    },
+    {
+      "id": "277",
+      "oda": "Ebeveyn",
+      "tur": "Kumanda",
+      "ad": "Hol gece",
+      "x": 575,
+      "y": 835,
+      "z": 110,
+      "yuz": "M_K/a1",
+      "durum": "kalktı",
+      "eskiYer": {
+        "x": 542,
+        "y": 835,
+        "z": 110,
+        "yuz": "M_K/a1 yüzey"
+      },
+      "gerekce": "Gezi 1",
+      "devre": "AY7",
+      "hamZ": 118,
+      "secenek": "AB"
+    },
+    {
+      "id": "278",
+      "oda": "Hol",
+      "tur": "Işık",
+      "ad": "Hol eşik",
+      "x": 498.5,
+      "y": 816.75,
+      "z": 32,
+      "yuz": "M_D/a0",
+      "durum": "taşındı",
+      "eskiYer": {
+        "x": 498,
+        "y": 824,
+        "z": 32,
+        "yuz": "kolon yüzey"
+      },
+      "gerekce": "Daire kapısı yanı · duvarın tam ortasında",
+      "devre": "AY7",
+      "grup": "HG",
+      "hamZ": 40,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 498.5,
+          "y": 816.75,
+          "z": 32
+        }
+      },
+      "montaj": "Sıva üstü 12 × 8 × 1,2 cm",
+      "kabloY": 812
+    },
+    {
+      "id": "279",
+      "oda": "Hol",
+      "tur": "Anahtar",
+      "ad": "Hepsini kapat",
+      "x": 500,
+      "y": 657,
+      "z": 110,
+      "hamZ": 118,
+      "yuz": "M_D/a0",
+      "durum": "kalktı",
+      "gerekce": "Gezi 1",
+      "devre": null,
+      "eskiYer": null,
+      "secenek": "AB"
+    },
+    {
+      "id": "280",
+      "oda": "Salon",
+      "tur": "Priz",
+      "ad": "Yan kanepe yedeği",
+      "x": 858.5,
+      "y": 480,
+      "z": 32,
+      "yuz": "B1/a0",
+      "durum": "kalktı",
+      "eskiYer": null,
+      "gerekce": "Gezi 1",
+      "devre": "GEN",
+      "hamZ": 40,
+      "secenek": "AB"
+    },
+    {
+      "id": "301",
+      "oda": "Hol",
+      "tur": "Kumanda",
+      "durum": "yeni",
+      "devre": null,
+      "x": 498.5,
+      "y": 672.4,
+      "z": 110,
+      "hamZ": 118,
+      "ad": "Spot A",
+      "yuz": "M_D/a0",
+      "gerekce": "Gezi 1",
+      "frame": "Giriş",
+      "unit": 0,
+      "tus": 1,
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 498.5,
+          "y": 672.4,
+          "z": 110
+        }
+      }
+    },
+    {
+      "id": "302",
+      "oda": "Hol",
+      "tur": "Kumanda",
+      "durum": "yeni",
+      "devre": null,
+      "x": 498.5,
+      "y": 672.4,
+      "z": 110,
+      "hamZ": 118,
+      "ad": "Spot B",
+      "yuz": "M_D/a0",
+      "gerekce": "Gezi 1",
+      "frame": "Giriş",
+      "unit": 0,
+      "tus": 2,
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 498.5,
+          "y": 672.4,
+          "z": 110
+        }
+      }
+    },
+    {
+      "id": "303",
+      "oda": "Hol",
+      "tur": "Kumanda",
+      "durum": "yeni",
+      "devre": null,
+      "x": 498.5,
+      "y": 679.5,
+      "z": 110,
+      "hamZ": 118,
+      "ad": "Tavan LED",
+      "yuz": "M_D/a0",
+      "gerekce": "Gezi 1",
+      "frame": "Giriş",
+      "unit": 1,
+      "tus": 3,
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 498.5,
+          "y": 679.5,
+          "z": 110
+        }
+      }
+    },
+    {
+      "id": "304",
+      "oda": "Hol",
+      "tur": "Kumanda",
+      "durum": "yeni",
+      "devre": null,
+      "x": 498.5,
+      "y": 679.5,
+      "z": 110,
+      "hamZ": 118,
+      "ad": "Gece",
+      "yuz": "M_D/a0",
+      "gerekce": "Gezi 1",
+      "frame": "Giriş",
+      "unit": 1,
+      "tus": 4,
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 498.5,
+          "y": 679.5,
+          "z": 110
+        }
+      }
+    },
+    {
+      "id": "305",
+      "oda": "Hol",
+      "tur": "Işık",
+      "ad": "Spot 4",
+      "x": 480,
+      "y": 745.5,
+      "z": 256,
+      "yuz": "tavan",
+      "durum": "yeni",
+      "eskiYer": null,
+      "gerekce": "Sahnedeki Gömme spot konumu korunur",
+      "devre": "AY6",
+      "sira": 4,
+      "grup": "H2",
+      "hamZ": 264,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 480,
+          "y": 745.5,
+          "z": 256
+        }
+      }
+    },
+    {
+      "id": "306",
+      "oda": "Hol",
+      "tur": "Priz",
+      "durum": "yeni",
+      "devre": null,
+      "x": 308.5,
+      "y": 592.5,
+      "z": 32,
+      "hamZ": 40,
+      "ad": "Hol",
+      "yuz": "D2/a1",
+      "gerekce": "Gezi 1",
+      "unit": 0,
+      "tus": 1,
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 308.5,
+          "y": 592.5,
+          "z": 32
+        }
+      }
+    },
+    {
+      "id": "307",
+      "oda": "Çamaşır",
+      "tur": "Priz",
+      "durum": "yeni",
+      "devre": "CM",
+      "x": 1.5,
+      "y": 713.3,
+      "z": 68,
+      "hamZ": 76,
+      "ad": "Makine",
+      "yuz": "D/a1",
+      "gerekce": "Gezi 1",
+      "frame": "Servis",
+      "unit": 0,
+      "tus": 1,
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 1.5,
+          "y": 713.3,
+          "z": 68
+        }
+      }
+    },
+    {
+      "id": "308",
+      "oda": "Çamaşır",
+      "tur": "Priz",
+      "durum": "yeni",
+      "devre": "KR",
+      "x": 1.5,
+      "y": 720.4,
+      "z": 68,
+      "hamZ": 76,
+      "ad": "Kurutma",
+      "yuz": "D/a1",
+      "gerekce": "Gezi 1",
+      "frame": "Servis",
+      "unit": 1,
+      "tus": 1,
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 1.5,
+          "y": 720.4,
+          "z": 68
+        }
+      }
+    },
+    {
+      "id": "309",
+      "oda": "Çamaşır",
+      "tur": "Priz",
+      "durum": "yeni",
+      "devre": "UT",
+      "x": 1.5,
+      "y": 727.5,
+      "z": 68,
+      "hamZ": 76,
+      "ad": "Ütü",
+      "yuz": "D/a1",
+      "gerekce": "Gezi 1",
+      "frame": "Servis",
+      "unit": 2,
+      "tus": 1,
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 1.5,
+          "y": 727.5,
+          "z": 68
+        }
+      }
+    },
+    {
+      "id": "310",
+      "oda": "Banyo",
+      "tur": "Kumanda",
+      "durum": "yeni",
+      "devre": null,
+      "x": 410.045,
+      "y": 963,
+      "z": 110,
+      "hamZ": 118,
+      "ad": "Orta",
+      "yuz": "D5/a1",
+      "gerekce": "Banyo kapısı boşluğundan çerçeve kenarına 5 cm",
+      "frame": "Banyo giriş",
+      "unit": 0,
+      "tus": 1,
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 410.045,
+          "y": 963,
+          "z": 110
+        }
+      }
+    },
+    {
+      "id": "311",
+      "oda": "Banyo",
+      "tur": "Kumanda",
+      "durum": "yeni",
+      "devre": null,
+      "x": 498,
+      "y": 1039,
+      "z": 144.9,
+      "hamZ": 152.9,
+      "ad": "Ayna",
+      "yuz": "D6/a0",
+      "gerekce": "Gezi 1",
+      "frame": "Lavabo",
+      "unit": 1,
+      "tus": 1,
+      "dikey": true,
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 498,
+          "y": 1039,
+          "z": 144.9
+        }
+      }
+    },
+    {
+      "id": "312",
+      "oda": "Banyo",
+      "tur": "Priz",
+      "durum": "yeni",
+      "devre": null,
+      "x": 498,
+      "y": 1039,
+      "z": 152,
+      "hamZ": 160,
+      "ad": "Ayna yanı (kapaklı)",
+      "yuz": "D6/a0",
+      "gerekce": "Gezi 1",
+      "frame": "Lavabo",
+      "unit": 0,
+      "tus": 1,
+      "dikey": true,
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 498,
+          "y": 1039,
+          "z": 152
+        }
+      }
+    },
+    {
+      "id": "313",
+      "oda": "Çocuk",
+      "tur": "Priz",
+      "durum": "yeni",
+      "devre": null,
+      "x": 130,
+      "y": 823.5,
+      "z": 32,
+      "hamZ": 40,
+      "ad": "Güney",
+      "yuz": "D4/a1",
+      "gerekce": "Gezi 1",
+      "unit": 0,
+      "tus": 1,
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 130,
+          "y": 823.5,
+          "z": 32
+        }
+      }
+    },
+    {
+      "id": "314",
+      "oda": "Ebeveyn",
+      "tur": "Priz",
+      "durum": "yeni",
+      "devre": null,
+      "x": 592.5,
+      "y": 835,
+      "z": 86,
+      "hamZ": 94,
+      "ad": "Komodin",
+      "yuz": "M_K/a1",
+      "gerekce": "Gezi 1",
+      "frame": "Sol yatak",
+      "unit": 0,
+      "tus": 1,
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 592.5,
+          "y": 835,
+          "z": 86
+        }
+      }
+    },
+    {
+      "id": "315",
+      "oda": "Ebeveyn",
+      "tur": "Priz",
+      "durum": "yeni",
+      "devre": null,
+      "x": 814,
+      "y": 835,
+      "z": 86,
+      "hamZ": 94,
+      "ad": "Komodin",
+      "yuz": "M_K/a1",
+      "gerekce": "Gezi 1",
+      "frame": "Sağ yatak",
+      "unit": 1,
+      "tus": 1,
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 814,
+          "y": 835,
+          "z": 86
+        }
+      }
+    },
+    {
+      "id": "316",
+      "oda": "Balkon",
+      "tur": "Kumanda",
+      "durum": "yeni",
+      "devre": null,
+      "x": 497,
+      "y": 134,
+      "z": 110,
+      "hamZ": 118,
+      "ad": "Batı",
+      "yuz": "G2/a0",
+      "gerekce": "Gezi 1",
+      "frame": "Balkon",
+      "unit": 0,
+      "tus": 1,
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 497,
+          "y": 134,
+          "z": 110
+        }
+      }
+    },
+    {
+      "id": "317",
+      "oda": "Balkon",
+      "tur": "Priz",
+      "durum": "yeni",
+      "devre": null,
+      "x": 489.9,
+      "y": 134,
+      "z": 110,
+      "hamZ": 118,
+      "ad": "Doğu (kapaklı)",
+      "yuz": "G2/a0",
+      "gerekce": "Gezi 1",
+      "frame": "Balkon",
+      "unit": 1,
+      "tus": 1,
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 489.9,
+          "y": 134,
+          "z": 110
+        }
+      }
+    },
+    {
+      "id": "318",
+      "oda": "Salon",
+      "tur": "Kumanda",
+      "durum": "yeni",
+      "devre": null,
+      "x": 392,
+      "y": 528,
+      "z": 110,
+      "hamZ": 118,
+      "ad": "SPB",
+      "yuz": "D1/a0",
+      "gerekce": "Gezi 1",
+      "frame": "Hol kapısı · mutfak tarafı",
+      "unit": 0,
+      "tus": 1,
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 392,
+          "y": 528,
+          "z": 110
+        }
+      }
+    },
+    {
+      "id": "319",
+      "oda": "Salon",
+      "tur": "Kumanda",
+      "durum": "yeni",
+      "devre": null,
+      "x": 392,
+      "y": 528,
+      "z": 110,
+      "hamZ": 118,
+      "ad": "LED",
+      "yuz": "D1/a0",
+      "gerekce": "Gezi 1",
+      "frame": "Hol kapısı · mutfak tarafı",
+      "unit": 0,
+      "tus": 2,
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 392,
+          "y": 528,
+          "z": 110
+        }
+      }
+    },
+    {
+      "id": "320",
+      "oda": "Salon",
+      "tur": "Kumanda",
+      "durum": "yeni",
+      "devre": null,
+      "x": 508,
+      "y": 528,
+      "z": 110,
+      "hamZ": 118,
+      "ad": "L0",
+      "yuz": "M_G/a0",
+      "gerekce": "Gezi 1",
+      "frame": "Hol kapısı · koltuk tarafı",
+      "unit": 0,
+      "tus": 2,
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 508,
+          "y": 528,
+          "z": 110
+        }
+      }
+    },
+    {
+      "id": "321",
+      "oda": "Salon",
+      "tur": "Kumanda",
+      "durum": "yeni",
+      "devre": null,
+      "x": 508,
+      "y": 528,
+      "z": 110,
+      "hamZ": 118,
+      "ad": "SPA",
+      "yuz": "M_G/a0",
+      "gerekce": "Gezi 1",
+      "frame": "Hol kapısı · koltuk tarafı",
+      "unit": 0,
+      "tus": 3,
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 508,
+          "y": 528,
+          "z": 110
+        }
+      }
+    },
+    {
+      "id": "322",
+      "oda": "Salon",
+      "tur": "Kumanda",
+      "durum": "taşındı",
+      "devre": null,
+      "x": 392,
+      "y": 528,
+      "z": 110,
+      "hamZ": 118,
+      "ad": "Mutfak orta ışığı",
+      "yuz": "D1/a0",
+      "gerekce": "Hol kapısı yanında üçüncü tuş",
+      "unit": 0,
+      "tus": 3,
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 392,
+          "y": 528,
+          "z": 110
+        }
+      },
+      "eskiYer": {
+        "x": 292,
+        "y": 549.04,
+        "z": 110,
+        "yuz": "D2/a0"
+      },
+      "frame": "Hol kapısı · mutfak tarafı"
+    },
+    {
+      "id": "323",
+      "oda": "Mutfak",
+      "tur": "Priz",
+      "durum": "yeni",
+      "devre": null,
+      "x": 311,
+      "y": 1.5,
+      "z": 37,
+      "hamZ": 45,
+      "ad": "Koltuk arkası",
+      "yuz": "G1/a1",
+      "gerekce": "Gezi 1",
+      "unit": 0,
+      "tus": 1,
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 311,
+          "y": 1.5,
+          "z": 37
+        }
+      }
+    },
+    {
+      "id": "324",
+      "oda": "Çocuk",
+      "tur": "Anahtar",
+      "ad": "Gece lambası",
+      "x": 269.5,
+      "y": 823.5,
+      "z": 110,
+      "yuz": "D4/a1",
+      "durum": "yeni",
+      "eskiYer": null,
+      "gerekce": "Ek 1",
+      "devre": "AY7",
+      "hamZ": 118,
+      "secenek": "AB",
+      "yedek": false,
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 269.5,
+          "y": 823.5,
+          "z": 110
+        }
+      },
+      "frame": "Çocuk giriş",
+      "tus": 2
+    },
+    {
+      "id": "325",
+      "tur": "Işık",
+      "ad": "Gece lambası",
+      "grup": "CG",
+      "oda": "Çocuk",
+      "devre": "AY7",
+      "durum": "yeni",
+      "yuz": "D2/a0",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 293.5,
+          "y": 846,
+          "z": 224
+        }
+      },
+      "x": 293.5,
+      "y": 846,
+      "z": 224,
+      "hamZ": 232
+    },
+    {
+      "x": 257,
+      "y": 807,
+      "oda": "Çamaşır",
+      "yuz": "D4/a0",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 257,
+          "y": 807,
+          "z": 110
+        }
+      },
+      "id": "330",
+      "tur": "termostat",
+      "durum": "yeni · yeri öneri",
+      "ad": "1 · Salon + mutfak + balkon + hol + çamaşır",
+      "devre": null,
+      "grup": null,
+      "z": 110,
+      "hamZ": 118,
+      "bolge": [
+        "Salon",
+        "Mutfak",
+        "Balkon",
+        "Hol",
+        "Çamaşır"
+      ],
+      "gerekce": "Resideo ElitePro Series Thermostats Installation Manual 33-00762-01, Selecting Thermostat Location · iç duvar, bitmiş zeminden yaklaşık 1,5 m. 318 tuşu üzerinde."
+    },
+    {
+      "x": 246,
+      "y": 807,
+      "oda": "Çamaşır",
+      "yuz": "D4/a0",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 246,
+          "y": 807,
+          "z": 110
+        }
+      },
+      "id": "331",
+      "tur": "termostat",
+      "durum": "yeni · yeri öneri",
+      "ad": "2 · Ebeveyn + banyo",
+      "devre": null,
+      "grup": null,
+      "z": 110,
+      "hamZ": 118,
+      "bolge": [
+        "Ebeveyn",
+        "Banyo"
+      ],
+      "gerekce": "Resideo ElitePro Series Thermostats Installation Manual 33-00762-01, Selecting Thermostat Location · iç duvar, bitmiş zeminden yaklaşık 1,5 m. Kaldırılan 96 ekseni, girişte etkin tuş yok."
+    },
+    {
+      "x": 235,
+      "y": 807,
+      "oda": "Çamaşır",
+      "yuz": "D4/a0",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 235,
+          "y": 807,
+          "z": 110
+        }
+      },
+      "id": "332",
+      "tur": "termostat",
+      "durum": "yeni · yeri öneri",
+      "ad": "3 · Çocuk",
+      "devre": null,
+      "grup": null,
+      "z": 110,
+      "hamZ": 118,
+      "bolge": [
+        "Çocuk"
+      ],
+      "gerekce": "Resideo ElitePro Series Thermostats Installation Manual 33-00762-01, Selecting Thermostat Location · iç duvar, bitmiş zeminden yaklaşık 1,5 m. 94 tuşu üzerinde."
+    }
+  ],
+  "gruplar": [
+    {
+      "id": "L0",
+      "ad": "Salon orta ışığı",
+      "armaturler": [
+        "02"
+      ],
+      "devre": "AY8",
+      "tetik": "tus"
+    },
+    {
+      "id": "L1",
+      "ad": "Mutfak orta ışığı",
+      "armaturler": [
+        "03"
+      ],
+      "devre": "AY4",
+      "tetik": "tus"
+    },
+    {
+      "id": "L3",
+      "ad": "Makine",
+      "armaturler": [
+        "05"
+      ],
+      "devre": "AY4",
+      "tetik": "tus"
+    },
+    {
+      "id": "IS",
+      "ad": "Çalışma",
+      "armaturler": [
+        "06"
+      ],
+      "devre": "AY6",
+      "tetik": "tus"
+    },
+    {
+      "id": "L4",
+      "ad": "Banyo tavan ışığı",
+      "armaturler": [
+        "07"
+      ],
+      "devre": "AY8",
+      "tetik": "tus"
+    },
+    {
+      "id": "L5",
+      "ad": "Çocuk tavan ışığı",
+      "armaturler": [
+        "08"
+      ],
+      "devre": "AY7",
+      "tetik": "tus"
+    },
+    {
+      "id": "L6",
+      "ad": "Yatak odası tavan ışığı",
+      "armaturler": [
+        "09"
+      ],
+      "devre": "AY8",
+      "tetik": "tus"
+    },
+    {
+      "id": "L7",
+      "ad": "Lamba 1",
+      "armaturler": [
+        "10"
+      ],
+      "devre": null,
+      "devreler": [
+        "AY7",
+        "AY8"
+      ],
+      "tetik": "tus"
+    },
+    {
+      "id": "L8",
+      "armaturler": [
+        "11"
+      ],
+      "tetik": "tus",
+      "ad": "Lamba 2"
+    },
+    {
+      "id": "SPA",
+      "armaturler": [
+        "12",
+        "15",
+        "17",
+        "19",
+        "21",
+        "23",
+        "25",
+        "27",
+        "29",
+        "112"
+      ],
+      "tetik": "tus",
+      "ad": "Spotlar 1"
+    },
+    {
+      "id": "SPB",
+      "armaturler": [
+        "13",
+        "14",
+        "16",
+        "18",
+        "20",
+        "22",
+        "24",
+        "26",
+        "28",
+        "30"
+      ],
+      "tetik": "tus",
+      "ad": "Spotlar 2"
+    },
+    {
+      "id": "H1",
+      "ad": "Spotlar 1",
+      "armaturler": [
+        "31",
+        "33",
+        "36",
+        "38",
+        "39"
+      ],
+      "devre": "AY5",
+      "tetik": "tus"
+    },
+    {
+      "id": "H2",
+      "ad": "Spotlar 2",
+      "armaturler": [
+        "32",
+        "34",
+        "35",
+        "37",
+        "305"
+      ],
+      "devre": "AY6",
+      "tetik": "tus"
+    },
+    {
+      "id": "KLED",
+      "ad": "Kahve ışığı",
+      "armaturler": [
+        "63",
+        "64"
+      ],
+      "devre": "AY3",
+      "tetik": "tus"
+    },
+    {
+      "id": "ALT",
+      "ad": "Tezgâh ışığı",
+      "armaturler": [
+        "78",
+        "79"
+      ],
+      "devre": "AY4",
+      "tetik": "tus"
+    },
+    {
+      "id": "AY",
+      "ad": "Ayna",
+      "armaturler": [
+        "90",
+        "91"
+      ],
+      "devre": "AY7",
+      "tetik": "tus"
+    },
+    {
+      "id": "AP1",
+      "ad": "Sol okuma",
+      "armaturler": [
+        "97"
+      ],
+      "devre": "AY7",
+      "tetik": "tus"
+    },
+    {
+      "id": "AP2",
+      "ad": "Sağ okuma",
+      "armaturler": [
+        "101"
+      ],
+      "devre": "AY8",
+      "tetik": "tus"
+    },
+    {
+      "id": "SF",
+      "ad": "Şifonyer",
+      "armaturler": [
+        "107"
+      ],
+      "devre": "AY8",
+      "tetik": "tus"
+    },
+    {
+      "id": "TVL",
+      "ad": "TV LED",
+      "armaturler": [
+        "116"
+      ],
+      "devre": "AY1",
+      "tetik": "tus"
+    },
+    {
+      "id": "LED",
+      "armaturler": [
+        "200",
+        "201",
+        "202",
+        "203",
+        "204",
+        "205"
+      ],
+      "tetik": "tus",
+      "ad": "Tavan LED"
+    },
+    {
+      "id": "HLED",
+      "ad": "Tavan LED",
+      "armaturler": [
+        "206",
+        "207",
+        "208",
+        "209"
+      ],
+      "devre": "AY5",
+      "tetik": "tus"
+    },
+    {
+      "id": "HG",
+      "ad": "Gece zemin ışığı",
+      "armaturler": [
+        "211",
+        "278"
+      ],
+      "devre": "AY7",
+      "tetik": "tus"
+    },
+    {
+      "id": "CD",
+      "ad": "Çamaşır dolabı",
+      "armaturler": [
+        "213"
+      ],
+      "devre": "AY4",
+      "tetik": "kapak",
+      "kapak": "Çamaşır dolabı"
+    },
+    {
+      "id": "GD",
+      "ad": "Çocuk dolabı",
+      "armaturler": [
+        "214"
+      ],
+      "devre": "AY6",
+      "tetik": "kapak",
+      "kapak": "Çocuk gardırop"
+    },
+    {
+      "id": "ED",
+      "ad": "Gardırop",
+      "armaturler": [
+        "215"
+      ],
+      "devre": "AY8",
+      "tetik": "kapak",
+      "kapak": "Gardırop"
+    },
+    {
+      "id": "BD",
+      "ad": "Boy dolabı",
+      "armaturler": [
+        "216"
+      ],
+      "devre": "AY4",
+      "tetik": "kapak",
+      "kapak": "Boy dolabı"
+    },
+    {
+      "id": "CG",
+      "ad": "Gece lambası",
+      "armaturler": [
+        "325"
+      ],
+      "devre": "AY7",
+      "tetik": "tus"
+    }
+  ],
+  "anahtarlar": [
+    {
+      "id": "62",
+      "cerceve": "Mutfak31,199",
+      "tus": 1,
+      "gruplar": [
+        "KLED"
+      ],
+      "tip": "darbe",
+      "islev": "toggle",
+      "uzun": null
+    },
+    {
+      "id": "67",
+      "cerceve": "Hol kapısı · koltuk tarafı",
+      "tus": 1,
+      "gruplar": [
+        "TVL"
+      ],
+      "tip": "darbe",
+      "islev": "toggle",
+      "uzun": null
+    },
+    {
+      "id": "82",
+      "cerceve": "Çamaşır268,807",
+      "tus": 2,
+      "gruplar": [
+        "L3"
+      ],
+      "tip": "darbe",
+      "islev": "toggle",
+      "uzun": null
+    },
+    {
+      "id": "94",
+      "cerceve": "Çocuk269.5,823.5",
+      "tus": 1,
+      "gruplar": [
+        "L5"
+      ],
+      "tip": "darbe",
+      "islev": "toggle",
+      "uzun": null
+    },
+    {
+      "id": "99",
+      "cerceve": "Sol yatak",
+      "tus": 2,
+      "gruplar": [
+        "AP1"
+      ],
+      "tip": "darbe",
+      "islev": "toggle",
+      "uzun": null
+    },
+    {
+      "id": "100",
+      "cerceve": "Sol yatak",
+      "tus": 1,
+      "gruplar": [
+        "L6"
+      ],
+      "tip": "darbe",
+      "islev": "toggle",
+      "uzun": null
+    },
+    {
+      "id": "103",
+      "cerceve": "Sağ yatak",
+      "tus": 2,
+      "gruplar": [
+        "AP2"
+      ],
+      "tip": "darbe",
+      "islev": "toggle",
+      "uzun": null
+    },
+    {
+      "id": "104",
+      "cerceve": "Sağ yatak",
+      "tus": 1,
+      "gruplar": [
+        "L6"
+      ],
+      "tip": "darbe",
+      "islev": "toggle",
+      "uzun": null
+    },
+    {
+      "id": "106",
+      "cerceve": "Şifonyer",
+      "tus": 1,
+      "gruplar": [
+        "SF"
+      ],
+      "tip": "darbe",
+      "islev": "toggle",
+      "uzun": null
+    },
+    {
+      "id": "111",
+      "cerceve": "Balkon",
+      "tus": 2,
+      "gruplar": [
+        "L7"
+      ],
+      "tip": "darbe",
+      "islev": "toggle",
+      "uzun": null
+    },
+    {
+      "id": "237",
+      "cerceve": "Çamaşır268,807",
+      "tus": 1,
+      "gruplar": [
+        "IS"
+      ],
+      "tip": "darbe",
+      "islev": "toggle",
+      "uzun": null
+    },
+    {
+      "id": "259",
+      "cerceve": "Mutfak2,433",
+      "tus": 1,
+      "gruplar": [
+        "ALT"
+      ],
+      "tip": "darbe",
+      "islev": "toggle",
+      "uzun": null
+    },
+    {
+      "id": "301",
+      "cerceve": "Giriş",
+      "tus": 1,
+      "gruplar": [
+        "H1"
+      ],
+      "tip": "darbe",
+      "islev": "toggle",
+      "uzun": null
+    },
+    {
+      "id": "302",
+      "cerceve": "Giriş",
+      "tus": 2,
+      "gruplar": [
+        "H2"
+      ],
+      "tip": "darbe",
+      "islev": "toggle",
+      "uzun": null
+    },
+    {
+      "id": "303",
+      "cerceve": "Giriş",
+      "tus": 3,
+      "gruplar": [
+        "HLED"
+      ],
+      "tip": "darbe",
+      "islev": "toggle",
+      "uzun": null
+    },
+    {
+      "id": "304",
+      "cerceve": "Giriş",
+      "tus": 4,
+      "gruplar": [
+        "HG"
+      ],
+      "tip": "darbe",
+      "islev": "toggle",
+      "uzun": null
+    },
+    {
+      "id": "310",
+      "cerceve": "Banyo giriş",
+      "tus": 1,
+      "gruplar": [
+        "L4"
+      ],
+      "tip": "darbe",
+      "islev": "toggle",
+      "uzun": null
+    },
+    {
+      "id": "311",
+      "cerceve": "Lavabo",
+      "tus": 1,
+      "gruplar": [
+        "AY"
+      ],
+      "tip": "darbe",
+      "islev": "toggle",
+      "uzun": null
+    },
+    {
+      "id": "316",
+      "cerceve": "Balkon",
+      "tus": 1,
+      "gruplar": [
+        "L8"
+      ],
+      "tip": "darbe",
+      "islev": "toggle",
+      "uzun": null
+    },
+    {
+      "id": "318",
+      "cerceve": "Hol kapısı · mutfak tarafı",
+      "tus": 1,
+      "gruplar": [
+        "SPB"
+      ],
+      "tip": "darbe",
+      "islev": "toggle",
+      "uzun": null
+    },
+    {
+      "id": "319",
+      "cerceve": "Hol kapısı · mutfak tarafı",
+      "tus": 2,
+      "gruplar": [
+        "LED"
+      ],
+      "tip": "darbe",
+      "islev": "toggle",
+      "uzun": null
+    },
+    {
+      "id": "320",
+      "cerceve": "Hol kapısı · koltuk tarafı",
+      "tus": 2,
+      "gruplar": [
+        "L0"
+      ],
+      "tip": "darbe",
+      "islev": "toggle",
+      "uzun": null
+    },
+    {
+      "id": "321",
+      "cerceve": "Hol kapısı · koltuk tarafı",
+      "tus": 3,
+      "gruplar": [
+        "SPA"
+      ],
+      "tip": "darbe",
+      "islev": "toggle",
+      "uzun": null
+    },
+    {
+      "id": "322",
+      "cerceve": "Hol kapısı · mutfak tarafı",
+      "tus": 3,
+      "gruplar": [
+        "L1"
+      ],
+      "tip": "darbe",
+      "islev": "toggle",
+      "uzun": null
+    },
+    {
+      "id": "324",
+      "cerceve": "Çocuk269.5,823.5",
+      "tus": 2,
+      "gruplar": [
+        "CG"
+      ],
+      "tip": "darbe",
+      "islev": "toggle",
+      "uzun": null
+    }
+  ],
+  "devreler": [
+    {
+      "id": "AY1",
+      "besleme": "L1",
+      "sigortaA": 10,
+      "kablo": "3G2.5",
+      "boruMm": 25,
+      "kacakGrup": "AY1",
+      "tip": "A",
+      "mA": 30,
+      "secenek": "AB",
+      "w": 100
+    },
+    {
+      "id": "AY2",
+      "besleme": "L2",
+      "sigortaA": 10,
+      "kablo": "3G2.5",
+      "boruMm": 25,
+      "kacakGrup": "AY2",
+      "tip": "A",
+      "mA": 30,
+      "secenek": "AB",
+      "w": 200
+    },
+    {
+      "id": "AY3",
+      "besleme": "L3",
+      "sigortaA": 10,
+      "kablo": "3G2.5",
+      "boruMm": 25,
+      "kacakGrup": "AY3",
+      "tip": "A",
+      "mA": 30,
+      "secenek": "AB",
+      "w": 150
+    },
+    {
+      "id": "AY4",
+      "besleme": "L1",
+      "sigortaA": 10,
+      "kablo": "3G2.5",
+      "boruMm": 25,
+      "kacakGrup": "AY4",
+      "tip": "A",
+      "mA": 30,
+      "secenek": "AB",
+      "w": 130
+    },
+    {
+      "id": "AY5",
+      "besleme": "L2",
+      "sigortaA": 10,
+      "kablo": "3G2.5",
+      "boruMm": 25,
+      "kacakGrup": "AY5",
+      "tip": "A",
+      "mA": 30,
+      "secenek": "AB",
+      "w": 150
+    },
+    {
+      "id": "AY6",
+      "besleme": "L3",
+      "sigortaA": 10,
+      "kablo": "3G2.5",
+      "boruMm": 25,
+      "kacakGrup": "AY6",
+      "tip": "A",
+      "mA": 30,
+      "secenek": "AB",
+      "w": 100
+    },
+    {
+      "id": "AY7",
+      "besleme": "L1",
+      "sigortaA": 10,
+      "kablo": "3G2.5",
+      "boruMm": 25,
+      "kacakGrup": "AY7",
+      "tip": "A",
+      "mA": 30,
+      "secenek": "AB",
+      "w": 80
+    },
+    {
+      "id": "AY8",
+      "besleme": "L2",
+      "sigortaA": 10,
+      "kablo": "3G2.5",
+      "boruMm": 25,
+      "kacakGrup": "AY8",
+      "tip": "A",
+      "mA": 30,
+      "secenek": "AB",
+      "w": 110
+    },
+    {
+      "id": "CM",
+      "besleme": "L1",
+      "sigortaA": 16,
+      "kablo": "3G2.5",
+      "boruMm": 25,
+      "kacakGrup": "CM",
+      "tip": "F*",
+      "mA": 30,
+      "secenek": "AB",
+      "w": 2500
+    },
+    {
+      "id": "AC0",
+      "besleme": "L1",
+      "sigortaA": 16,
+      "kablo": "3G2.5",
+      "boruMm": 25,
+      "kacakGrup": "AC0",
+      "tip": "F*",
+      "mA": 30,
+      "secenek": "AB",
+      "w": 1800
+    },
+    {
+      "id": "BUZ",
+      "besleme": "L1",
+      "sigortaA": 16,
+      "kablo": "3G2.5",
+      "boruMm": 25,
+      "kacakGrup": "BUZ",
+      "tip": "A",
+      "mA": 30,
+      "secenek": "AB",
+      "w": 300
+    },
+    {
+      "id": "TV",
+      "besleme": "L1",
+      "sigortaA": 16,
+      "kablo": "3G2.5",
+      "boruMm": 25,
+      "kacakGrup": "TV",
+      "tip": "A",
+      "mA": 30,
+      "secenek": "AB",
+      "w": 500
+    },
+    {
+      "id": "TEZ",
+      "besleme": "L1",
+      "sigortaA": 16,
+      "kablo": "3G2.5",
+      "boruMm": 25,
+      "kacakGrup": "TEZ",
+      "tip": "A",
+      "mA": 30,
+      "secenek": "AB",
+      "w": 2000
+    },
+    {
+      "id": "EB",
+      "besleme": "L1",
+      "sigortaA": 16,
+      "kablo": "3G2.5",
+      "boruMm": 25,
+      "kacakGrup": "EB",
+      "tip": "A",
+      "mA": 30,
+      "secenek": "AB",
+      "w": 1000
+    },
+    {
+      "id": "GEN",
+      "besleme": "L1",
+      "sigortaA": 16,
+      "kablo": "3G2.5",
+      "boruMm": 25,
+      "kacakGrup": "GEN",
+      "tip": "A",
+      "mA": 30,
+      "secenek": "AB",
+      "w": 1000
+    },
+    {
+      "id": "DAV",
+      "besleme": "L1",
+      "sigortaA": 16,
+      "kablo": "3G2.5",
+      "boruMm": 25,
+      "kacakGrup": "DAV",
+      "tip": "A",
+      "mA": 30,
+      "secenek": "AB",
+      "w": 250
+    },
+    {
+      "id": "OC",
+      "besleme": "L1",
+      "sigortaA": 16,
+      "kablo": "3G2.5",
+      "boruMm": 25,
+      "kacakGrup": "OC",
+      "tip": "A",
+      "mA": 30,
+      "secenek": "AB",
+      "w": 50
+    },
+    {
+      "id": "YS",
+      "besleme": "L1",
+      "sigortaA": 16,
+      "kablo": "3G2.5",
+      "boruMm": 25,
+      "kacakGrup": "YS",
+      "tip": "A",
+      "mA": 30,
+      "secenek": "AB",
+      "w": 1000
+    },
+    {
+      "id": "KR",
+      "besleme": "L2",
+      "sigortaA": 16,
+      "kablo": "3G2.5",
+      "boruMm": 25,
+      "kacakGrup": "KR",
+      "tip": "F*",
+      "mA": 30,
+      "secenek": "AB",
+      "w": 2800
+    },
+    {
+      "id": "KET",
+      "besleme": "L2",
+      "sigortaA": 16,
+      "kablo": "3G2.5",
+      "boruMm": 25,
+      "kacakGrup": "KET",
+      "tip": "A",
+      "mA": 30,
+      "secenek": "AB",
+      "w": 2200
+    },
+    {
+      "id": "AC6",
+      "besleme": "L2",
+      "sigortaA": 16,
+      "kablo": "3G2.5",
+      "boruMm": 25,
+      "kacakGrup": "AC6",
+      "tip": "F*",
+      "mA": 30,
+      "secenek": "AB",
+      "w": 1200
+    },
+    {
+      "id": "KHV",
+      "besleme": "L2",
+      "sigortaA": 16,
+      "kablo": "3G2.5",
+      "boruMm": 25,
+      "kacakGrup": "KHV",
+      "tip": "A",
+      "mA": 30,
+      "secenek": "AB",
+      "w": 1400
+    },
+    {
+      "id": "CO",
+      "besleme": "L2",
+      "sigortaA": 16,
+      "kablo": "3G2.5",
+      "boruMm": 25,
+      "kacakGrup": "CO",
+      "tip": "A",
+      "mA": 30,
+      "secenek": "AB",
+      "w": 1000
+    },
+    {
+      "id": "BA",
+      "besleme": "L2",
+      "sigortaA": 16,
+      "kablo": "3G2.5",
+      "boruMm": 25,
+      "kacakGrup": "BA",
+      "tip": "A",
+      "mA": 30,
+      "secenek": "AB",
+      "w": 2000
+    },
+    {
+      "id": "BL",
+      "besleme": "L2",
+      "sigortaA": 16,
+      "kablo": "3G2.5",
+      "boruMm": 25,
+      "kacakGrup": "BL",
+      "tip": "A",
+      "mA": 30,
+      "secenek": "AB",
+      "w": 1500
+    },
+    {
+      "id": "ROB",
+      "besleme": "L2",
+      "sigortaA": 16,
+      "kablo": "3G2.5",
+      "boruMm": 25,
+      "kacakGrup": "ROB",
+      "tip": "A",
+      "mA": 30,
+      "secenek": "AB",
+      "w": 150
+    },
+    {
+      "id": "TS",
+      "besleme": "L2",
+      "sigortaA": 16,
+      "kablo": "3G2.5",
+      "boruMm": 25,
+      "kacakGrup": "TS",
+      "tip": "A",
+      "mA": 30,
+      "secenek": "opsiyon",
+      "w": 2000
+    },
+    {
+      "id": "FR",
+      "besleme": "L3",
+      "sigortaA": 16,
+      "kablo": "3G2.5",
+      "boruMm": 25,
+      "kacakGrup": "FR",
+      "tip": "A",
+      "mA": 30,
+      "secenek": "AB",
+      "w": 3400
+    },
+    {
+      "id": "AC5",
+      "besleme": "L3",
+      "sigortaA": 16,
+      "kablo": "3G2.5",
+      "boruMm": 25,
+      "kacakGrup": "AC5",
+      "tip": "F*",
+      "mA": 30,
+      "secenek": "AB",
+      "w": 1000
+    },
+    {
+      "id": "BM",
+      "besleme": "L3",
+      "sigortaA": 16,
+      "kablo": "3G2.5",
+      "boruMm": 25,
+      "kacakGrup": "BM",
+      "tip": "A",
+      "mA": 30,
+      "secenek": "AB",
+      "w": 2500
+    },
+    {
+      "id": "TEZ2",
+      "besleme": "L3",
+      "sigortaA": 16,
+      "kablo": "3G2.5",
+      "boruMm": 25,
+      "kacakGrup": "TEZ2",
+      "tip": "A",
+      "mA": 30,
+      "secenek": "AB",
+      "w": 2000
+    },
+    {
+      "id": "DYS",
+      "besleme": "L3",
+      "sigortaA": 16,
+      "kablo": "3G2.5",
+      "boruMm": 25,
+      "kacakGrup": "DYS",
+      "tip": "A",
+      "mA": 30,
+      "secenek": "AB",
+      "w": 200
+    },
+    {
+      "id": "UT",
+      "besleme": "L3",
+      "sigortaA": 16,
+      "kablo": "3G2.5",
+      "boruMm": 25,
+      "kacakGrup": "UT",
+      "tip": "A",
+      "mA": 30,
+      "secenek": "AB",
+      "w": 2200
+    },
+    {
+      "id": "KOM",
+      "besleme": "3N",
+      "sigortaA": 16,
+      "kablo": "5G10",
+      "boruMm": 40,
+      "kacakGrup": "KOM",
+      "tip": "A",
+      "mA": 30,
+      "secenek": "A",
+      "w": 9000,
+      "alternatif": {
+        "w": 12000,
+        "sigortaA": 20
+      }
+    },
+    {
+      "id": "HP",
+      "besleme": "3N",
+      "sigortaA": 16,
+      "kablo": "5G4",
+      "boruMm": 32,
+      "kacakGrup": "HP",
+      "tip": "B*",
+      "mA": 30,
+      "secenek": "B",
+      "w": 4500
+    },
+    {
+      "id": "YE",
+      "besleme": "3N",
+      "sigortaA": 16,
+      "kablo": "5G4",
+      "boruMm": 32,
+      "kacakGrup": "YE",
+      "tip": "A",
+      "mA": 30,
+      "secenek": "B",
+      "w": 6000
+    },
+    {
+      "id": "IND",
+      "besleme": "3N",
+      "sigortaA": 16,
+      "kablo": "5G6",
+      "boruMm": 40,
+      "kacakGrup": "IND",
+      "tip": "A",
+      "mA": 30,
+      "secenek": "rezerv",
+      "w": 7400
+    },
+    {
+      "id": "DB",
+      "besleme": "3N",
+      "sigortaA": 63,
+      "kablo": "5G25",
+      "boruMm": 63,
+      "kacakGrup": null,
+      "tip": null,
+      "mA": null,
+      "secenek": "AB",
+      "w": 0
+    },
+    {
+      "id": "DATA",
+      "besleme": "pasif",
+      "sigortaA": null,
+      "kablo": "boş",
+      "boruMm": 32,
+      "kacakGrup": null,
+      "tip": null,
+      "mA": null,
+      "secenek": "AB",
+      "w": 0
+    }
+  ],
+  "cizgiler": [
+    {
+      "grup": "LED",
+      "metre": 12.48,
+      "watt": 99.84,
+      "surucuW": 150,
+      "servis": [
+        775,
+        510,
+        256
+      ],
+      "surucu": [
+        775,
+        510,
+        262
+      ]
+    },
+    {
+      "grup": "LED",
+      "metre": 7.71,
+      "watt": 61.68,
+      "surucuW": 100,
+      "servis": [
+        345,
+        67,
+        256
+      ],
+      "surucu": [
+        345,
+        67,
+        262
+      ]
+    },
+    {
+      "grup": "HLED",
+      "metre": 9.28,
+      "watt": 74.24,
+      "surucuW": 100,
+      "servis": [
+        402,
+        561,
+        256
+      ],
+      "surucu": [
+        402,
+        561,
+        262
+      ]
+    }
+  ],
+  "spotSirasi": {
+    "S": [
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23",
+      "24",
+      "25",
+      "30",
+      "29",
+      "28",
+      "27",
+      "26"
+    ],
+    "M": [
+      "112",
+      "13",
+      "12",
+      "14",
+      "15",
+      "16",
+      "17"
+    ],
+    "H": [
+      "31",
+      "32",
+      "38",
+      "305",
+      "39",
+      "34",
+      "33",
+      "37",
+      "36",
+      "35"
+    ]
+  },
+  "surum": "3.3.0",
+  "pay": 8
+}

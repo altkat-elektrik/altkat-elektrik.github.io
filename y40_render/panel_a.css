@@ -1,0 +1,11 @@
+body[data-skin=a]{--paper:#fff;--soft:#f5f5f5;--ink:#191919;--sub:#606060;--line:#e7e7e7;--accent:#087fdb;--active:#e5f3ff;--track:#979797;--lit:#0067af;--plan:#e5e5e5;--radius:5px;--row:12px;color-scheme:light}
+body[data-skin=a] .glyph{stroke-width:1.45}
+body[data-skin=a] #desk .switchTabs button.on{background:#f5f5f5!important}
+body[data-skin=a] #desk .plate footer .isimler{padding-top:6px}
+body[data-skin=a] #desk .plate footer .isimler button i{order:2;margin-left:auto}
+body[data-skin=a] #desk .sockets h3{border-top:1px solid #ebebeb;padding-top:12px}
+body[data-skin=a] #desk summary{border-top:1px solid #ebebeb}
+body[data-skin=a] #desk .plate>div{overflow:hidden}
+body[data-skin=a] #bar>button{border:none}
+body[data-skin=a] #desk nav button{border:1px solid #e7e7e7;background:white}
+body[data-skin=a] #desk .plate header button:hover .glyph{color:#0d99ff}

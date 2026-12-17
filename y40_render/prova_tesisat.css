@@ -1,0 +1,116 @@
+#tes{position:fixed;inset:0;z-index:9999;background:#10191d;color:#ecf1f0;font:14px/1.4 -apple-system,BlinkMacSystemFont,Arial,sans-serif;--ink:#9ED6DA;--gold:#F2C36B;--line:#324247;--bg:#121e22}
+#tes canvas{position:absolute;inset:0;touch-action:none}
+#tes button,#tes select{font:inherit;background:none;color:inherit;border:none;border-radius:0;min-height:36px;padding:6px 8px;text-align:left;cursor:pointer}
+#tes button:hover,#tes select:hover{background:#25363c}
+#tes :is(.active,b,em){color:var(--gold);font-style:normal}
+#tes small,#tes summary,#tes .sub{font-size:11px;color:#b0c6ca;letter-spacing:.25px;display:block}
+#tes aside,#tes .card,#tes .paper{position:absolute;background:var(--bg);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#tes aside{left:0;width:300px;top:0;bottom:0;border-right:1px solid var(--line)}
+#tes header{position:sticky;top:0;background:var(--bg);z-index:2;padding:14px;border-bottom:1px solid var(--line)}
+#tes h2{font-size:20px;margin:0 0 5px;font-weight:550}
+#tes header b,#tes .card b{font-size:12px}
+#tes summary{display:list-item;font-weight:600;letter-spacing:1px;text-transform:uppercase;cursor:pointer;padding:14px;color:var(--ink);border-bottom:1px solid var(--line)}
+#tes details>div{padding:0 14px 12px}
+#tes article,#tes .row{display:block;width:100%;text-align:left;border-bottom:1px solid var(--line);padding:10px 0;overflow-wrap:anywhere}
+#tes .row.active{background:#283435;box-shadow:inset 2px 0 var(--gold);padding-left:7px}
+#tes .row small{margin-top:3px;font-variant-numeric:tabular-nums}
+#tes p{margin:9px 0;font-size:13px}
+#tes .top{position:absolute;top:12px;left:316px;right:14px;display:flex;gap:2px;align-items:center}
+#tes .top>*{background:#1c2b30}
+#tes .top button:last-child{margin-left:auto;color:var(--ink)}
+#tes .legend{position:absolute;bottom:12px;left:313px;right:12px;font-size:11px;pointer-events:none}
+#tes .legend span{display:inline-block;margin:2px 12px 0 0;white-space:nowrap}
+#tes .legend i{display:inline-block;width:16px;margin-right:5px;vertical-align:middle}
+#tes .card{width:290px;max-height:calc(100% - 164px);right:14px;bottom:84px;background:#17262bf7;padding:14px;border-top:2px solid var(--gold)}
+#tes .card button,#tes .paper>button{float:right}
+#tes .paper{inset:64px 20px 20px 320px;padding:16px}
+#tes svg{width:100%;display:block}
+#tes .paper table{border-collapse:collapse;width:100%;font-size:12px}
+#tes td,#tes th{border-bottom:1px solid var(--line);text-align:left;padding:5px}
+#tes .gauge{position:relative;background:#304047;height:9px;margin:4px 0 12px}
+#tes .gauge i{display:block;height:100%;background:var(--ink)}
+#tes .gauge u{position:absolute;top:-3px;height:15px;border-left:1px solid white}
+#tes .tabs,#tes .handle2{display:none}
+#tes aside select{width:100%;border-bottom:1px solid var(--line)}
+@media(max-width:720px){
+#tes aside{top:auto;right:0;height:38dvh;width:auto;max-height:38dvh;border-top:1px solid var(--line)}
+#tes header{padding:0 10px 4px}
+#tes header h2,#tes summary{display:none}
+#tes .handle2{display:block;touch-action:none;text-align:center;line-height:16px;color:var(--gold);font-size:12px;padding:4px}
+#tes header>b{display:none}
+#tes .tabs{display:flex;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+#tes .tabs button{font-size:13px}
+#tes .top{left:6px;right:6px;top:5px;font-size:12px}
+#tes .legend{left:8px;right:4px;bottom:calc(var(--sheet,38dvh) + 6px);font-size:10px;line-height:1.15}
+#tes .legend span{margin-right:7px}
+#tes .legend i{width:10px;margin-right:3px}
+#tes .card{inset:auto 0 0;width:auto;height:38dvh;max-height:38dvh}
+#tes .paper{inset:46px 0 var(--sheet,38dvh);padding:8px}
+#tes .paper table{font-size:11px}
+#tes .paper button{font-size:12px}
+}
+@media print{
+@page{size:A4 landscape;margin:10mm}
+body:has(#tes) > :not(#tes),#tes>:not(.paper),#tes .paper button{display:none!important}
+body:has(#tes),#tes,#tes .paper{position:static!important;background:white!important;color:black!important;overflow:visible!important;padding:0!important}
+#tes .paper svg{height:105mm}
+#tes td,#tes th{font-size:9px;padding:1px}
+#tes svg text{fill:black}#tes svg line,#tes svg path{stroke:#333}
+}
+#tes .card{z-index:5;background:#17262b}
+#tes .legend{background:#10191df2;padding:4px 5px}
+#tes .paper{z-index:4}
+#tes .paper svg{min-width:690px}
+#tes .paper table{background:var(--bg);position:sticky;left:0}
+#tes .paper g,#tes tr[data-t]{cursor:pointer}
+#tes aside #wallT{max-width:100%}
+@media(max-width:720px){
+#tes .paper svg{min-width:740px}
+#tes.loadingT header>small,#tes.loadingT #loads h2{display:none}
+#tes.loadingT #loads{font-size:12px;padding:2px 0 5px}
+#tes.loadingT #loads select{width:49%;min-height:28px;padding:2px}
+#tes.loadingT #loads p{font-size:11px;margin:2px 0}
+#tes.loadingT #loads .gauge{display:inline-block;width:70%;margin:0 0 0 8%;height:7px}
+#tes.loadingT #loads .gauge:after{content:"";display:block}
+#tes.loadingT #loads .gauge u{height:12px}
+#tes.loadingT #loads .gauge+b{display:block}
+#tes.loadingT #loads small{font-size:10px}
+}
+@media print{#tes .paper table{background:white}#tes .paper svg{min-width:0}}
+#tes .draft{overflow:auto}
+#tes .paper svg{min-width:0}
+#tes aside select{max-width:100%}
+#tes:has(.paper:not([hidden])) .legend{display:none}
+#tes .card p{font-size:13px;margin:6px 0}
+@media(max-width:720px){#tes .paper svg{min-width:720px}#tes .paper .draft{border-bottom:1px solid var(--line)}#tes .paper .draft:before{content:'Ölçü çizimini yana kaydır';font-size:11px;color:var(--ink)}}
+@media print{#tes .draft:before{display:none}#tes .paper svg{min-width:0}#tes .paper small{color:black}}
+#tes .legend{display:flex;align-items:center;white-space:nowrap;pointer-events:auto;width:max-content;max-width:96%;padding:0 4px}
+#tes .legend button{font-size:15px;text-align:center;width:36px;color:var(--ink);background:#22373e}
+#tes .legend div{position:absolute;white-space:normal;bottom:100%;left:0;background:#142229;padding:12px;line-height:2}
+#tes .cols{display:grid;grid-template-columns:24% 47% 29%;font:12px/1.6 -apple-system,Arial,sans-serif;font-variant-numeric:tabular-nums}
+#tes .cols.title{position:sticky;top:var(--head);background:#203036;padding:5px 0;color:#c7dadc;z-index:1}
+#tes .phase,#tes .row em{font-size:11px;display:inline-block;padding:2px 5px;background:#25353a;border-radius:3px}
+#tes .phase{float:right}
+#tes .row em{margin:4px 5px 0 0}
+#tes .row{padding-block:12px}
+@media(max-width:720px){#tes .legend .desc,#tes header small{display:none}#tes .legend{font-size:10px}#tes .top>*{padding-inline:5px}#tes .legend span{margin-right:5px}#tes .legend i{width:8px}#tes .legend button{width:30px}#tes .legend{min-width:calc(100% - 16px);justify-content:space-between}}
+#tes .row em{border:1px solid #685838;background:#312d25}
+#tes .legend div{max-width:100%;font-size:12px}
+#tes .legend button{min-width:34px}
+
+#tes .circuitName{display:block;position:relative;padding-right:38px;overflow-wrap:anywhere}
+#tes .circuitName .phase{position:absolute;right:0;top:0;float:none}
+
+#tes #t4 details summary{display:list-item}
+#tes .row{scroll-margin-top:var(--head)}
+#tes .water{font-style:normal;display:block;margin-left:10px}
+#tes #t0>summary{color:#9ed6da}
+@media(max-width:720px){
+ #tes .legend{flex-wrap:wrap;width:calc(100% - 16px)}
+ #tes .water{width:100%;margin:0;padding-bottom:3px}
+ #tes .top>*{font-size:11px;padding-inline:4px;min-width:0}
+ #tes header small{display:block;font-size:10px}
+ #tes .tabs button{padding:6px 8px}
+}
+#tes .tabs button{flex:0 0 auto}
+#tes #t5 button:not(.active){padding-block:9px}

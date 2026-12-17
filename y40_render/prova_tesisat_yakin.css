@@ -1,0 +1,48 @@
+@font-face{font-family:Plex;src:url(./IBMPlexMono-Medium.woff2)}
+@font-face{font-family:Y;src:url(./InstrumentSans-Var.woff2);font-weight:400 700}
+#ty{position:fixed;inset:0;z-index:10010;background:#101c24;color:#f3f5f3;font:14px/1.35 Y;user-select:none;--cyan:#8ae0eb;overflow:hidden}
+#ty *{box-sizing:border-box}
+#ty canvas,#ty .film{position:absolute;inset:0;width:100%;height:100%;touch-action:none;transform-origin:0 0}
+#ty canvas{cursor:grab}
+#ty button,#ty summary{background:none;border:none;color:inherit;cursor:pointer;min-height:44px;font:600 14px/1.2 Y;padding:0 10px}
+#ty nav{position:absolute;left:12px;top:14px;background:#101d26f5;display:flex;align-items:center;padding-right:10px;gap:6px}
+#ty nav span,#ty small{font:11px Plex;letter-spacing:.06em;color:#c2d1d7}
+#ty aside{position:absolute;width:300px;right:24px;bottom:24px;background:#0e1b25fa;padding:18px 20px;box-shadow:0 6px 24px #08152026;border-top:2px solid #4fc8dc;max-height:80%;overflow:auto}
+#ty h2{font-size:18px;margin:0;letter-spacing:-.4px}
+#ty .row,#ty footer,#ty label{display:flex;justify-content:space-between;align-items:center;gap:6px}
+#ty output,#ty .row small,#ty summary{color:var(--cyan)}
+#ty .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0;border-block:1px solid #ffffff24;padding:10px 0;align-items:center}
+#ty strong{font:44px/1.1 Plex;color:white}
+#ty b{font:17px Plex;color:white}
+#ty .pair,#ty .ends,#ty footer,#ty details{font-size:12px;color:#bfd0d7}
+#ty input{width:100%;height:44px;display:block;accent-color:#67cfde;cursor:pointer;margin:0;touch-action:none}
+#ty footer button{color:#081a23;background:#8fe2ed;min-width:80px;font-weight:600}
+#ty summary{line-height:44px;padding:0}
+#ty details p{margin:0 0 12px}
+#ty .pulse{position:absolute;border-radius:50%;background:white;box-shadow:0 0 8px 4px cyan,0 0 25px 11px #02ddffb0;pointer-events:none;width:7px;height:7px;top:-3px;left:-3px}
+#ty .tag{position:absolute;font:10px Plex;background:#0b1620bf;color:#b9e2ec;min-width:20px;min-height:17px;padding:2px 3px;border-radius:3px}
+@media(max-width:720px) and (orientation:portrait){
+#ty nav{top:8px;left:8px;gap:2px}#ty nav span{font-size:9px}
+#ty aside{width:100%;right:0;bottom:0;padding:10px 17px calc(10px + env(safe-area-inset-bottom));max-height:62%}
+#ty .pair{margin:6px 0;padding:6px 0}
+#ty .ends{display:none}#ty footer,#ty .pair{font-size:13px}#ty input{height:44px}
+#ty summary{min-height:33px;line-height:33px}
+#ty h2{font-size:17px}}
+#ty .row>*{flex:none}#ty h2{flex:1!important}#ty .ends span{text-align:right}
+#ty button,#ty summary{font-family:inherit;font-weight:600}
+#ty details button{display:block;text-align:left;font-size:12px;padding:5px 0}
+
+#ty output{font:15px Plex}#ty h2{font-weight:600}#ty nav{max-width:calc(100% - 16px)}
+#ty nav span{line-height:1.3}#ty nav button{flex:none}
+#ty .tag{font-weight:400}#ty .tag:after{content:"";position:absolute;inset:-3px}
+#ty .leader{height:1px;position:absolute;pointer-events:none;transform-origin:left;opacity:.65}
+@media(max-width:720px) and (orientation:portrait){#ty aside{background:#15252e}}
+
+#ty .finish{position:absolute;right:16px;top:14px;background:#101d26;color:#9ed6da}
+@media(max-width:720px){#ty .finish{top:auto;bottom:8px;left:12px;right:auto;font-size:12px}#ty footer{font-size:0}#ty footer .play{font-size:14px}}
+@media(max-width:720px) and (orientation:portrait){#ty footer{font-size:11px}#ty footer .finish{position:static;flex:none;background:#21313a;color:#9ed6da;min-width:0}#ty footer .play{flex:none}}
+@media(max-width:720px) and (orientation:portrait){
+#ty.waterView aside{padding-block:8px}
+#ty.waterView input{height:30px}
+#ty.waterView small{font-size:10px}
+}

@@ -1,0 +1,516 @@
+*{box-sizing:border-box}body{overflow:hidden;font:14px -apple-system,BlinkMacSystemFont,Arial,sans-serif;color:#f7f4ea}
+button,select,input,textarea{font:inherit;color:inherit;accent-color:#ffcf84}
+button,select{cursor:pointer;border:0;background:#ffffff0d;border-radius:9px;min-height:44px;padding:0 11px}button:hover,select:hover{background:#ffffff1f}
+button:active{transform:translateY(1px)}button.on,.on{background:#ffdc9f;color:#2f281b}select{font-size:19px;font-weight:600;max-width:148px}option{color:black}
+#desk{position:fixed;left:0;top:0;width:300px;height:100dvh;background:#12201ff7;padding:12px 15px;overflow:auto;scrollbar-width:thin;box-shadow:0 0 25px #0003}
+#desk.fold{width:56px;padding:6px}#desk.fold>*:not(.handle){display:none}
+.row,.line,.handle{display:flex;gap:5px;align-items:center}.row>*{flex:1}.line{justify-content:space-between}.handle{justify-content:flex-end}
+#desk .tabs button{padding:0 5px;font-size:12px;line-height:15px}
+h2{font-size:16px;margin:19px 0 9px}small,.minor{color:#b7c8c3;font-size:12px;line-height:1.5}#desk section{margin-top:10px;border-top:1px solid #ffffff20;padding-top:9px}
+input[type=range]{width:100%;height:32px;margin:0}textarea{background:#0002;border:1px solid #ffffff35;width:100%;border-radius:8px;margin-top:7px;padding:8px}
+.key{display:flex;align-items:center;border-bottom:1px solid #ffffff12;gap:4px;padding:4px 0}.key button:first-child{flex:1;text-align:left;display:flex;align-items:center;justify-content:space-between;padding:6px 8px;gap:5px}.key b{font-size:12px;font-weight:500}.key button:last-child{font-size:12px;padding:0 7px}.key small{display:block}.on small{color:#554530}
+#mapB{position:absolute;top:16px;right:16px;border:1px solid #ffffff36;background:#10201de6;border-radius:12px;padding:7px;width:95px;height:132px}
+#sceneB{position:fixed;inset:0;touch-action:none;width:100%;height:100%}
+#bar,#msg,#detail{position:fixed;background:#10201eef;box-shadow:0 6px 22px #0002;border-radius:12px;padding:5px}
+#bar{top:16px;left:315px}#msg{bottom:18px;left:calc(50% + 140px);transform:translateX(-50%);padding:11px 15px;max-width:50%;pointer-events:none}
+#detail{bottom:68px;right:16px;max-width:330px;padding:14px;max-height:48vh;overflow:auto}
+#detail:empty,#msg:empty{display:none}#detail button{margin:3px 0}#detail h2{margin:0}
+#desk.fold~#bar{left:65px}.handle{touch-action:none}#planBox{position:fixed;top:16px;right:16px}#planBox svg{background:#142422ee;padding:10px;border-radius:12px;width:190px;height:270px}polygon{cursor:pointer}
+@media(max-width:700px){#desk,#desk.fold{width:100%;height:45dvh;top:auto;bottom:0;border-radius:20px 20px 0 0;padding:2px 14px 14px}#desk.fold{height:96px}#desk.fold>.top{display:flex}#desk.full{height:88dvh}.handle{height:40px;justify-content:center}.handle button{height:38px;min-height:38px;background:transparent;width:100%}#bar,#desk.fold~#bar{top:9px;left:9px}#bar button{padding:0 8px;font-size:13px}#mapB{width:64px;height:87px;top:9px;right:9px}#msg{bottom:106px;left:50%;max-width:95%;width:max-content;font-size:12px}#detail{bottom:105px;right:9px;max-width:calc(100% - 18px)}#desk .tabs button{font-size:13px}}
+article{border-bottom:1px solid #ffffff18;padding:6px 0}.from{display:flex;flex-wrap:wrap}.from button,.finishes button{font-size:12px;padding:0 6px}.from button{color:#bfd1c9;background:none}#inventory{color:#1e332c;background:#faf8f2;width:min(540px,96vw);border:0;border-radius:16px;max-height:87dvh;padding:18px}#inventory::backdrop{background:#071514aa}#inventory section button{display:block;width:100%;text-align:left;border-top:1px solid #dadad1}#inventory small{color:#566761}#inventory .line{position:sticky;top:-18px;background:#faf8f2}#inventory section{padding-bottom:10px}#inventory p{color:#516359;margin:6px 0}#inventory button:hover{background:#efe9d9}
+@media(max-width:700px){#bar{display:flex;flex-wrap:wrap;max-width:calc(100% - 88px)}#detail{max-height:32dvh;width:calc(100% - 18px)}}
+button,select{min-width:44px}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #ffdf9c;outline-offset:2px}.summary{white-space:nowrap;overflow:auto;color:#ffe0a8;font-size:13px}.summary button{margin-right:3px}.summary button:nth-child(even){color:#fff}#mapB{cursor:pointer;width:104px;height:144px}#mapB text{display:none}#planBox svg{width:260px;height:390px}#invite{position:fixed;left:50%;top:59%;transform:translateX(-50%);background:#ffdf9c;color:#18201e;white-space:nowrap}#desk small{display:block;color:#d0ded9}.on small,#desk .on small{color:#40351f}body:not(.ready) iframe{opacity:0}iframe{transition:opacity .3s}.handle button{min-height:48px}#desk.fold .handle button{padding:0 4px}
+@media(max-width:700px){#invite{top:44%}#desk.start{height:38dvh}#desk.start article .from,#desk.start .summary,#desk.start .top{display:none}#desk.start article{padding:0}#desk.start .key{margin:1px 0}#desk.start section{margin:0;padding:0}#mapB{width:88px;height:118px}#planBox svg{width:70vw;height:103vw}#bar{max-width:calc(100% - 111px)}.handle{height:48px}#desk.fold{height:103px}}
+.handle{justify-content:space-between;position:sticky;top:0;z-index:1;background:#12201f}
+#desk.fold{width:76px}
+#desk .handle button{padding:0 8px;font-size:13px}
+#desk summary{cursor:pointer;padding:14px 3px;color:#cedfd8;min-height:44px}
+#desk details{border-top:1px solid #ffffff17}
+#desk article details{border:0;font-size:12px}
+#desk article summary{padding:13px 8px}
+article{padding:0}.key{border:0}
+#desk .tabs{margin-bottom:10px}
+#msg button{pointer-events:auto;font-size:12px;color:#ffe0a8}
+#desk.fold~#bar{left:86px}
+@media(max-width:700px){
+#desk.fold{height:66px;width:100%;padding:8px 14px}
+#desk.full{height:80dvh}
+.handle{height:50px}.handle span{color:#ffdfa6;font-size:13px}.handle button{width:auto;background:#ffffff12}
+#desk.fold~#bar{left:9px}
+#msg{bottom:78px;text-align:center;max-width:94%}
+#desk.full~#msg,#desk.full~#detail,#desk.full~#invite{display:none}
+#detail{bottom:75px;max-height:24dvh}
+}
+#msg{width:max-content;max-width:46vw;white-space:normal}
+#bar{display:flex}
+#msg button{margin-left:6px}
+#desk .finishes button:before{content:'';display:inline-block;background:#3d4043;width:12px;height:12px;border:1px solid #999;margin-right:4px}
+#desk .finishes button:nth-child(2):before{background:white}
+@media(max-width:700px) and (orientation:portrait){
+ #desk.full{height:38dvh}
+ #desk.full~#msg:not(:empty){display:block;bottom:39dvh}
+ #msg{max-width:94vw;padding:3px 9px}
+}
+@media(orientation:landscape) and (max-height:500px){
+ #mapB{display:none}
+ #desk,#desk.full,#desk.fold{top:0;left:0;bottom:auto;width:226px;height:100dvh;border-radius:0;padding:5px}
+ #desk.fold{width:73px}
+ #desk.fold .handle :is(select,span),.handle span{display:none}
+ #desk .handle{justify-content:space-between}
+ #desk .handle button{width:auto;padding:0 5px;font-size:11px}
+ #desk select{font-size:14px;width:105px}
+ #bar,#desk~#bar{left:232px;right:4px;top:4px;max-width:none;padding:2px;flex-wrap:nowrap}
+ #desk.fold~#bar{left:78px}
+ #bar button{font-size:11px;padding:0 3px;flex:1}
+ #desk~#detail{max-height:calc(100dvh - 70px);width:31vw;right:5px;bottom:6px;padding:8px}
+ #desk~#msg:not(:empty){display:block;bottom:4px;left:65%;padding:2px 6px;max-width:62vw;font-size:12px}
+ #planBox:not(:empty){top:54px;right:5px}
+}
+#desk details:not([open])>:not(summary){display:none}
+@media(orientation:landscape) and (max-height:500px){
+ #bar button:last-child{min-width:22%}
+ #desk .key button:last-child{max-width:68px}
+}
+@media(max-width:700px) and (orientation:portrait){
+ body:has(#desk.full) :is(iframe,#sceneB){transform:translateY(-21dvh)}
+ #desk.full .line strong{display:none}
+ #desk.full .line{justify-content:flex-end}
+}
+/* C1 */
+body{font-size:13px;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif}
+#desk{--bg:#142023;--rule:#ffffff23;--mute:#a5b6ba;background:var(--bg);padding:0 14px 18px}
+#desk .handle{background:var(--bg);padding:6px 0;border-bottom:1px solid var(--rule)}
+#desk button,#bar button,#remote button{min-height:40px;border-radius:4px;padding:0 7px;font-size:12px;background:transparent}
+#desk button:hover,#bar button:hover,#remote button:hover{background:#899ea426}
+#desk select{font-size:13px;padding:0 5px;flex:1;background:none}
+#desk summary,#desk small,#desk .line,#desk header{font-weight:400;color:var(--mute);font-size:11px}
+#desk summary{font-size:12px}
+#desk .tabs{margin:6px 0 0;border:0;padding:0}
+#desk .tabs button.on,#desk .finishes button.on{background:#9ba9ac25;color:inherit}
+#desk .plate{border-top:1px solid var(--rule);padding:0;margin:0}
+.plate header{display:flex;align-items:center;justify-content:space-between}
+#desk .plate header button{font-size:19px;min-width:40px}
+.plate>div{display:grid;grid-template-columns:repeat(2,1fr);border:1px solid var(--rule);border-radius:6px;overflow:hidden;margin-bottom:9px}
+#desk .plate>div button{border-radius:0;text-align:left;min-height:49px;font-size:13px;padding:6px 10px}
+.plate i{font-style:normal;margin-right:6px}.plate small{margin-left:18px}
+.plate button:only-child{grid-column:1/-1}.plate button:nth-child(even){border-left:1px solid var(--rule)}
+.plate button:nth-child(n+3){border-top:1px solid var(--rule)}
+#desk .plate button.on,#remote button.on{background:#f8ce83;color:#392e1c}
+#desk .plate button.on small{color:#5a4626}
+#bar,#remote{background:#142023f7;border:1px solid #ffffff24;border-radius:7px;padding:2px}
+#bar button+button,#remote button+button{border-left:1px solid #ffffff21}
+#remote{position:fixed;display:flex;z-index:4;white-space:nowrap}#remote:empty{display:none}
+#remote:after{content:"";position:absolute;inset:100% 0 -10px}
+#invite{background:#172428;color:#fff;border:1px solid #ffffff6b;font-size:12px}
+@media(min-width:701px) and (min-height:501px){#desk:not(.fold){width:248px}#bar{left:264px}}
+@media(max-width:700px) and (orientation:portrait){#desk:not(.fold){padding:0 12px 28px}#desk .handle button{width:auto}#bar{max-width:none}#bar button{padding:0 6px}#mapB{width:73px;height:104px}#desk .plate>div{grid-template-columns:repeat(auto-fit,minmax(85px,1fr))}#desk .plate>div button{font-size:12px;padding:4px;border:0}#desk .plate>div button+button{border-left:1px solid var(--rule)}}
+@media(max-height:500px) and (orientation:landscape){#desk{padding:0 7px}#desk .handle button{font-size:11px;padding:0}#desk .handle select{max-width:98px}#planBox svg{height:77vh}}
+#remote:after{pointer-events:none}
+@media(max-width:700px) and (orientation:portrait){
+#desk.full{height:47dvh}
+body:has(#desk.full) :is(iframe,#sceneB){transform:translateY(-23.5dvh)}
+#desk.full~#msg:not(:empty){bottom:48dvh}
+#desk.full .line:has(strong){justify-content:flex-end}
+#desk.full .plate{display:grid;grid-template-columns:90px 1fr;min-height:55px;align-items:center}
+#desk.full .plate:has(button:nth-child(4)){display:block}
+#desk.full .plate>div{margin:3px 0}
+#desk.full .plate header{font-size:11px}
+#desk.full .plate>div button{min-height:43px}
+}
+#desk .plate header button:focus-visible{outline-offset:-2px}
+#planBox text{paint-order:stroke;stroke:#142629;stroke-width:5;fill:white}
+@media(min-width:701px){
+ #desk .plate>div:has(button:nth-child(4)){grid-template-columns:repeat(4,1fr)}
+ #desk .plate>div:has(button:nth-child(4)) button{padding:4px 1px;font-size:12px;display:grid;grid-template-rows:15px 30px 18px;text-align:center;align-items:center;border-top:0}
+ #desk .plate>div:has(button:nth-child(4)) button+button{border-left:1px solid var(--rule)}
+ #desk .plate>div:has(button:nth-child(4)) :is(i,small){margin:0}
+}
+#desk{--bg:rgba(15,23,25,.94);--rule:#ffffff1a;--mute:#7C8D90;box-shadow:none;border-right:1px solid #ffffff14;background:var(--bg);border-radius:0;font-variant-numeric:tabular-nums;color:#e6eceb}
+#desk:not(.fold){width:300px;padding:0 20px 18px}
+#desk .handle{background:#0f1719;border:0;height:60px}
+#desk .handle select{font:600 20px/24px inherit;font-size:20px;font-weight:600;line-height:24px;color:#eef2f1}
+#desk .plate{padding:20px 0;display:block}
+#desk .plate header{font:500 11px/16px Arial;letter-spacing:.08em;text-transform:uppercase}
+#desk .plate header button{color:#9ed6da;font-size:24px;height:40px;margin:-8px 0}
+#desk .plate>div{display:flex;width:max-content;border:1px solid #ffffff40;border-radius:0;margin:10px 0}
+#desk .plate>div button,#desk .plate>div b,#desk .plate>div:has(button:nth-child(4)) button{display:grid;place-items:center;width:44px;height:40px;min-height:40px;padding:0;border:0;border-radius:0;grid-template-rows:auto;font-size:14px}
+#desk .plate>div b{width:56px;opacity:.5}
+#desk .plate>div>*+*{border-left:1px solid #ffffff36!important}
+#desk .plate>div button.on,#remote button.on{background:#f2c36b;color:#1a1408}
+#desk footer{font-size:14px;line-height:20px;font-weight:500;display:flex;gap:8px;justify-content:space-between}
+#desk footer small{font-size:12px;white-space:nowrap}
+#desk nav{display:flex;border-top:1px solid var(--rule);justify-content:space-between}
+#desk nav button{padding:0 2px;font-size:12px;line-height:16px;max-width:32%}
+#desk summary{text-align:left;border-radius:0;background:none}
+#bar,#remote,#detail{background:#0f1719f0;box-shadow:none;border-radius:0}
+#remote button{height:44px;white-space:normal;border-radius:0;line-height:14px}
+#remote button+button{border-left:1px solid #ffffff33}
+#remote{max-width:96vw;overflow:visible}
+#remote:before{content:'';position:absolute;top:var(--y);left:var(--x);height:24px;width:3px;border-left:1px solid #9ed6da;border-bottom:1px solid #9ed6da}
+#hint{position:fixed;bottom:10px;left:314px;font-size:12px;background:#0f1719dc;padding:8px;pointer-events:none}
+@media(min-width:701px){#desk:not(.fold)~#bar{left:315px}}
+@media(max-width:700px),(max-height:500px){
+#desk:not(.fold){width:100%;height:38dvh;top:auto;bottom:0;padding:0 14px 18px}
+#desk:not(.fold) main{display:flex;overflow-x:auto;gap:24px;scroll-snap-type:x proximity}
+#desk main .plate{flex:0 0 248px;padding:8px 0;scroll-snap-align:start}
+#desk main .plate>div>*{min-height:56px!important}
+#desk .handle{height:46px}
+body:has(#desk.full) :is(iframe,#sceneB){transform:translateY(-19dvh)}
+#desk.full~#msg:not(:empty){bottom:39dvh}
+#desk:not(.fold)~#bar{left:6px}
+#hint{display:none}
+}
+#desk.full main .plate{display:block;flex:0 0 min(300px,90vw);padding:10px 0}
+#desk main{scrollbar-width:none}
+#desk main footer{font-weight:500}
+#desk .plate header{text-transform:none}
+#desk.fold .handle select{max-width:145px}
+#desk .plate header{text-transform:uppercase}
+#desk .plate header button{padding:0}
+#desk .handle span{color:var(--mute)}
+@media(max-height:500px){
+#desk.full main .plate{display:grid;grid-template-columns:1fr auto;grid-template-rows:30px 56px;column-gap:8px;flex-basis:345px;padding:3px 0}
+#desk.full main .plate header{grid-column:1/3}
+#desk.full main .plate footer{flex-direction:column;gap:0;line-height:16px;font-size:12px}
+#desk.full main .plate>div{margin:0}
+#desk.full main .plate:has(button:nth-child(4)){flex-basis:416px}
+#desk.full .handle{height:44px}
+#desk.full .handle select{max-width:200px}
+#desk.fold{width:82px}
+}
+@media(max-width:700px) and (orientation:portrait){
+#desk.full main .plate{flex-basis:100%;scroll-snap-stop:always}
+#desk.full main{scroll-snap-type:x mandatory;scrollbar-width:thin}
+#desk.full .handle span{font-size:12px}
+}
+@media(max-height:500px){#desk.full main .plate{flex-basis:calc(50% - 12px)}
+#desk.full main .plate:has(button:nth-child(4)){flex-basis:100%}
+#desk.full main{scroll-snap-type:x mandatory}}
+
+#desk .plate footer .isimler{display:flex;flex-direction:column;align-items:flex-start;flex:1;min-width:0}
+#desk .plate footer .isimler button{display:flex;align-items:center;gap:9px;width:100%;min-height:32px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left}
+#desk .plate footer .isimler button:hover{color:#f2c36b;background:none}
+#desk .plate footer .isimler i{flex:none;width:8px;height:8px;margin:0;border-radius:50%;border:1px solid #ffffff80}
+#desk .plate footer .isimler .yanik{color:#f2c36b;background:none}
+#desk .plate footer .isimler .yanik i{background:#f2c36b;border-color:#f2c36b}
+#desk .plate footer small{line-height:32px}
+#desk.full main .plate .isimler button{min-height:36px;font-size:14px}
+#desk.full main .plate,#desk.full main .plate:has(button:nth-child(4)){grid-template-rows:30px auto}
+
+/* Telefon */
+html,body{overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+textarea,input{-webkit-user-select:text;user-select:text}
+button{touch-action:manipulation}
+#cubuk{position:fixed;z-index:3;left:18px;bottom:calc(84px + env(safe-area-inset-bottom));width:112px;height:112px;border-radius:50%;background:#0f171999;border:1px solid #ffffff4d;touch-action:none}
+#cubuk i{position:absolute;left:34px;top:34px;width:42px;height:42px;border-radius:50%;background:#e6eceb;opacity:.88}
+#cubuk b{position:absolute;inset:0}
+#cubuk b:before,#cubuk b:after{content:'';position:absolute;left:50%;width:9px;height:9px;margin-left:-5px;border:solid #ffffffb0;border-width:1.5px 0 0 1.5px}
+#cubuk b:before{top:13px;transform:rotate(45deg)}#cubuk b:after{bottom:13px;transform:rotate(225deg)}
+#desk.full~#cubuk{bottom:calc(38dvh + 14px)}
+#planBox:not(:empty)~#cubuk{display:none}
+@media(max-width:700px) and (orientation:portrait){
+ #desk.fold{height:calc(66px + env(safe-area-inset-bottom))}
+ #desk~#msg:not(:empty){left:auto;right:10px;transform:none;max-width:calc(100vw - 158px)}
+ #desk .plate header button{min-width:44px;height:44px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ #desk:not(.fold),#desk.full{left:0;top:0;bottom:auto;width:268px;height:100dvh;padding:0 14px 14px calc(14px + env(safe-area-inset-left));overflow:auto;border-right:1px solid #ffffff1f}
+ #desk.full main,#desk:not(.fold) main{display:block;overflow:visible}
+ #desk.full main .plate,#desk.full main .plate:has(button:nth-child(4)){display:block;padding:12px 0}
+ #desk.full main .plate>div{margin:6px 0}
+ #desk.full main .plate footer{flex-direction:row;font-size:14px}
+ #desk.full main .plate>div>*{min-height:44px!important}
+ #desk.full .handle select{font-size:18px;max-width:140px}
+ body:has(#desk.full) :is(iframe,#sceneB){transform:none}
+ #desk.fold~#bar{left:92px;right:auto}
+ #desk.full~#bar{left:274px;right:auto}
+ #bar button,#bar button:last-child{flex:none;min-width:0;padding:0 11px;font-size:12px;min-height:40px}
+ #cubuk{left:96px;bottom:14px}#desk.full~#cubuk{left:284px;bottom:14px}
+ #desk.full~#msg:not(:empty),#desk~#msg:not(:empty){left:auto;right:12px;bottom:10px;transform:none}
+}
+#detail:not(:empty)~#cubuk{display:none}
+@media(max-height:500px) and (orientation:landscape){#invite{margin-left:40px;margin-top:-92px}}
+
+/* Telefon · Fable bulguları */
+@media(max-width:700px) and (orientation:portrait){
+ #desk.full main .plate,#desk.full main .plate:has(button:nth-child(4)){display:block;flex-basis:86%;padding:6px 0}
+ #desk.full main .plate:only-child{flex-basis:100%}
+ #desk.full main .plate>div,#desk.full main .plate footer small{display:none}
+ #desk.full main .plate .isimler{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ #desk.full main .plate .isimler button,#desk .plate footer .isimler button{min-height:48px;padding:0 12px;border:1px solid #ffffff33;font-size:14px;line-height:17px}
+ #desk.full main .plate .isimler .yanik{background:#f2c36b;border-color:#f2c36b;color:#1a1408}
+ #desk.full main .plate .isimler .yanik i{background:#1a1408;border-color:#1a1408}
+ #desk.full main .plate header{min-height:40px}
+ #planBox:not(:empty){top:66px;right:9px}
+ #detail{max-height:38dvh}#detail textarea{height:44px;min-height:44px}
+}
+@media(max-width:700px),(max-height:500px){
+ #bar button,#desk .handle button,#desk nav button,#desk button{min-height:44px}
+ #desk .plate header button{min-width:44px;height:44px}
+ textarea{font-size:16px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ #desk.full main .plate .isimler button{min-height:44px}
+ #bar button,#bar button:last-child{min-height:44px}
+ #desk.fold{width:auto;height:48px;padding:0 6px 0 calc(6px + env(safe-area-inset-left));top:5px;border:1px solid #ffffff24;overflow:hidden}
+ #desk.fold .handle{height:46px;gap:2px}
+ #desk.fold .handle select{display:block;font-size:15px;max-width:112px;min-height:44px}
+ #desk.fold~#bar{left:calc(206px + env(safe-area-inset-left))}
+ #desk.fold~#cubuk{left:calc(20px + env(safe-area-inset-left))}
+}
+@media(max-width:700px) and (orientation:portrait){#desk.full main .plate:only-child{flex-basis:100%!important}}
+@media(max-height:500px) and (orientation:landscape){#bar button,#bar button:last-child{min-width:46px}}
+#more{position:absolute;right:0;top:100%;width:212px;max-height:calc(100dvh - 70px);overflow:auto;background:#0f1719fa;padding:6px 12px}
+#bar #more>*{display:block;width:100%;border:0;border-bottom:1px solid #ffffff20;text-align:left;padding:8px}
+#bar .on,#bar #more .on{background:#F2C36B;color:#121718}
+.bird :is(#hint,#cubuk,#detail,#mapB,#remote,#msg,#invite){display:none!important}
+body.bird :is(iframe,#sceneB){transform:none!important}
+#bar button.on:hover{background:#F2C36B;color:#121718}
+@media(max-width:700px) and (orientation:portrait){
+ #desk.full main .plate .isimler:has(button:nth-child(3)){grid-template-columns:1fr 1fr 1.25fr;gap:4px}
+ #desk.full main .plate .isimler:has(button:nth-child(3)) button{padding:3px 5px;gap:4px;min-height:58px;font-size:13px}
+}
+#desk .plate>div label{display:grid;place-items:center;cursor:pointer;width:44px;height:40px}
+#desk .plate>div label.on{background:#f2c36b;color:#1a1408}
+#more{left:0;right:auto}
+@media(max-width:700px){#more{max-width:calc(100vw - 24px)}}
+@media(orientation:landscape) and (max-height:500px){#more{left:auto;right:0}}
+body:has(#more:not([hidden])) :is(#cubuk,#invite,#hint,#remote){display:none}
+#bar:has(#more:not([hidden])){z-index:40}
+#bar #more{width:254px;overscroll-behavior:contain;touch-action:pan-y;overflow-y:auto}
+#bar #more strong{font-size:11px;letter-spacing:1.3px;color:#9ED6DA;padding-top:17px}
+#bar #more span{color:#cedadb;font-size:13px;border:0;padding-top:16px}
+#bar #more :is([data-act=step],[data-act^="paint:"]){padding-left:25px}
+#bar #more [data-act=exit]{margin-top:12px}
+#invite{margin:0}
+#birdTip{position:fixed;pointer-events:none;top:64px;left:calc(50% + 150px);transform:translateX(-50%);background:#0f1719ec;color:white;font-size:13px;padding:7px;white-space:nowrap}
+@media(max-width:900px){#birdTip{left:50%;font-size:min(2.9vw,12px)}}
+body{font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;font-size:12px;color:#f4f6fa}
+#desk,#bar,#more,#detail,#remote{--bg:#171b22;--mute:#b6c0ce;background:var(--bg);border-radius:0;box-shadow:none;border:1px solid #36404d}
+#desk{padding:0 10px 14px}
+#desk .plate header,#desk summary,#bar #more span,#bar #more strong{font-weight:600;letter-spacing:0;color:#e6ecf6;font-size:12px}
+#bar #more span,#bar #more strong{background:#283342}
+#desk .plate button.yanik,#desk label.on,#bar button.on,#desk button.on{color:white;background:#125bb8}
+#desk button.target{color:#ff4247!important;background:#46242e!important}
+#inventory{width:min(1100px,96vw);border-radius:4px;background:white;color:#202c3b}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+td,th{padding:11px 8px;border-bottom:1px solid #dce2ea;text-align:right}
+th:first-child{text-align:left;position:sticky;left:0;background:white}
+tr:last-child{font-weight:700;background:#edf4fc}
+@media(min-width:701px) and (min-height:501px){
+#desk:not(.fold){width:212px}#bar{left:224px}#desk button,#bar button{min-height:34px;font-size:12px}
+}
+@media(max-width:700px){
+#bar{left:4px!important;right:auto;top:4px;display:flex}
+#bar>button{padding:0 6px!important;font-size:12px!important}
+body :is(#desk,#bar,#detail,#remote) :is(button,select,label,summary){min-height:44px!important;min-width:44px}
+#detail:not(:empty){top:56px;bottom:auto;right:5px;width:205px;padding:6px;font-size:11px}
+#detail h2,#detail p{margin:2px;font-size:11px}
+#detail textarea{height:28px}
+}
+#detail .section{display:block;width:100%;height:122px;font-size:11px}
+#desk .plate footer{flex-wrap:wrap}
+#desk .plate footer small{margin:0;color:#b8cedd}
+#desk .plate label.on,#desk .plate>div label.on{background:#0077ff;color:white}
+#desk .plate header button.target{color:#ff4747!important}
+#desk:not(.fold)~#bar{left:224px}
+@media(max-width:700px){
+body:not(.bird) #desk.full~#detail:not(:empty){display:block!important}
+#detail:not(:empty){width:100%!important;top:auto!important;bottom:38dvh!important;max-height:126px;left:0;right:0;padding:5px 10px 5px 134px}
+#desk.fold~#detail:not(:empty){bottom:65px!important}
+#detail .section{position:absolute;left:5px;top:5px;width:125px;height:88px}
+#detail textarea{display:block}
+#detail h2{font-size:13px}
+#bar>button{white-space:nowrap}
+}
+@media(min-width:701px) and (min-height:501px){
+#desk:not(.fold){width:255px;padding:0 16px 16px}
+#desk:not(.fold)~#bar{left:268px}
+#desk .plate footer{display:block}
+#desk .plate footer .isimler{width:100%;font-size:12px}
+#desk .plate footer small{font-size:11px;line-height:22px}
+#desk .plate header{font-size:11px;letter-spacing:.35px}
+#desk nav{display:grid;grid-template-columns:1fr 1fr}
+#desk nav button{max-width:none}
+#desk nav button:first-child{grid-column:1/-1}
+#desk #roomB{font-size:16px}
+}
+body:has(#detail:not(:empty)) #mapB{visibility:hidden}
+#desk .plate footer .isimler .yanik i{background:#008aff;border-color:#008aff}
+#desk .plate footer .isimler .yanik{color:#88caff}
+#desk .plate header button.target{background:none!important;color:#ff4858!important}
+#bar>button.on{background:#1157aa;color:white}
+@media(max-width:700px){
+body:not(.bird) #desk~#detail:not(:empty){right:0;left:0;width:100%;max-width:100%;padding-left:133px;max-height:132px}
+#detail .section{width:130px}
+#detail p{margin-bottom:14px}
+#desk.full main .plate .isimler button{font-size:12px}
+#desk.full main .plate .isimler button.yanik{background:#104e9c;color:white;border-color:#287ada}
+#desk.full main .plate .isimler button.yanik i{background:#008aff}
+}
+.glyph{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle;pointer-events:none}
+#bar>button{display:inline-flex;align-items:center;gap:7px;justify-content:center;border-radius:3px;font-weight:500;vertical-align:middle}
+#bar>button[aria-pressed=true]:not(.on) .glyph{color:#76bcff}
+#bar>button.on,#bar>button.on:hover{background:#144b84;color:white}
+#desk .heatPanel button,#desk>button[data-act^="near:"]{text-align:left;display:block;width:100%;line-height:1.45;border-bottom:1px solid var(--rule);padding:8px}
+#desk .heatPanel p{color:#c0ccda;font-size:12px;line-height:1.45;margin:9px 6px}
+#desk summary{padding:9px 0;cursor:pointer;border-top:1px solid var(--rule)}
+#desk details button{display:block;width:100%;text-align:left;padding:5px 9px}
+#desk .plate header .glyph{width:19px;height:19px}
+#desk .plate header button.target .glyph{stroke-width:2.3}
+#desk nav button{background:#ffffff09;border:1px solid #ffffff13}
+#desk nav{gap:4px;padding:9px 0}
+#desk .handle{margin-bottom:5px}
+#bar{padding:4px}
+@media(min-width:701px) and (min-height:501px){#bar>button{padding:0 12px}#desk .plate footer .isimler button{font-size:12px;min-height:30px}}
+@media(max-width:700px){#bar>button{flex-direction:column;gap:3px;font-size:11px!important}#bar{padding:2px}#bar>button .glyph{height:15px}}
+#desk,#desk .handle,#desk #roomB,#mapB,#msg,#invite,#more,#bar,#detail,#remote,#birdTip,#hint{background:#171f2b!important;color:#f3f6fd!important;--bg:#171f2b;--rule:#344154;accent-color:#2d89f5}
+#desk .handle{padding:0;min-height:44px}
+#desk .switchTabs{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin:6px 0;border-bottom:1px solid var(--rule)}
+#desk .switchTabs button.on,#bar #more .on,#remote button.on,#desk .heatPanel button.on{background:#164b87!important;color:white!important}
+#desk .sockets{display:block!important;overflow:visible!important}
+#desk .sockets h3{font-size:13px;color:#90c7ff;padding:4px 8px;margin:6px 0}
+#desk .sockets button{display:block;width:100%;text-align:left;line-height:1.4;border-bottom:1px solid #ffffff10}
+#desk .sockets button:hover,#desk .sockets button.target{background:#283b56;color:#fff}
+#bar #more header{display:flex;align-items:center;justify-content:space-between;font-size:16px;padding:0 6px 0 10px;font-weight:600}
+#bar #more header button{font-size:20px;width:44px}
+#bar #more input,#desk input{accent-color:#3693ff}
+#desk .plate footer .isimler button:hover{color:#94cbff}
+#inventory{max-height:95dvh;padding:14px 20px}
+#inventory h2{margin:6px 0}
+#inventory td,#inventory th{font-size:12px;padding:6px;text-align:right}
+#inventory th:first-child{text-align:left}
+#inventory td:last-child{background:#e9f2ff;font-weight:650}
+#inventory form{float:right}
+#inventory form button,#inventory select{color:#164b87;background:#e9f2ff}
+#inventory table{table-layout:fixed}
+#inventory th:first-child{width:16%}
+#inventory tr:last-child{font-weight:400;background:transparent}
+#inventory p{font-size:12px}
+#inventory section{padding:0}
+@media(max-width:700px){
+#desk:not(.fold){height:42dvh!important}
+body:has(#desk.full):not(.bird) :is(iframe,#sceneB){transform:translateY(-21dvh)!important}
+#desk.full~#detail:not(:empty){bottom:42dvh!important;max-height:112px!important}
+#desk.full main .plate .isimler:has(button:nth-child(4)){display:grid!important;grid-template-columns:repeat(2,1fr)!important}
+#desk.full main .plate .isimler button{min-height:44px!important;height:44px!important;line-height:14px!important}
+#desk.full main .plate{padding:0}
+#desk nav{display:grid;grid-template-columns:repeat(3,1fr);padding:5px 0}
+#desk nav button{width:100%;max-width:none;min-height:44px;font-size:11px}
+#desk .switchTabs{margin:0}
+#inventory{width:97vw;padding:6px 12px}
+#inventory td,#inventory th{padding:4px 3px;font-size:11px}
+#inventory th:first-child{width:40%}
+#inventory h2{font-size:14px;margin:5px 0}
+#inventory p{font-size:11px}
+#inventory select{font-size:14px}
+}
+#detail canvas.section{cursor:zoom-in;object-fit:contain}
+#bar #more header{position:sticky;top:0;z-index:2;background:#171f2b}
+#desk .handle,#desk .handle select,#desk .handle button{background-color:#171f2b!important}
+#desk .plate label.on,#desk button.yanik i{color:#fff;background-color:#188cff!important}
+@media(max-width:700px){
+#desk.full main .plate .isimler:has(button:nth-child(4)){gap:4px!important}
+#desk.full main .plate .isimler:has(button:nth-child(4)) button{min-height:44px!important;padding:2px 6px!important}
+#desk.full~#cubuk{bottom:calc(42dvh + 8px)}
+}
+@media(max-width:700px){
+ body #desk.full~#msg:not(:empty){bottom:calc(42dvh + 12px)!important}
+ body #desk.full{overflow-x:hidden!important}
+ body #desk.full main{display:block!important;width:100%!important;overflow:visible!important;scroll-snap-type:none}
+ body #desk.full main .plate{width:100%!important;max-width:100%!important;min-width:0!important}
+ body:not(.bird) #desk~#detail:not(:empty):not(:has(.section)){padding-left:12px!important}
+}
+@font-face{font-family:InterY;src:url(inter.ttf) format("truetype");font-weight:100 900;font-display:swap}
+body[data-skin],body[data-skin] :is(#desk,#bar,#detail,#inventory,#remote,#msg,#invite,#hint,#mapB,#birdTip,#planBox),body[data-skin] :is(button,summary,select,textarea,output,input,small,h2,h3,label,header,strong,td,th){font-family:InterY,sans-serif!important;font-variant-numeric:tabular-nums;letter-spacing:0}
+body[data-skin] :is(#desk,#bar,#more,#mapB,#msg,#detail,#inventory,#remote,#invite,#hint,#birdTip,#desk .handle,#desk .handle button,#desk .handle select,#bar #more header){
+ --bg:var(--paper);--mute:var(--sub);--rule:var(--line);background:var(--paper)!important;color:var(--ink)!important;border-color:var(--line)!important;box-shadow:none!important;accent-color:var(--accent)}
+body[data-skin] :is(#desk,#bar,#more,#detail,#inventory,#remote) :is(button,select,label,summary,header,p,small,textarea,h3,h2,strong,span,th,td,section,nav,footer,details,main,div){
+ border-color:var(--line)!important;color:var(--ink);box-shadow:none;text-transform:none!important}
+body[data-skin] :is(#desk,#bar,#more,#detail,#inventory,#remote) :is(button,select,textarea,th){background:var(--paper);border-radius:var(--radius);font-weight:450}
+body[data-skin] :is(#bar,#more,#detail,#mapB,#msg,#inventory){border-radius:var(--radius)}
+body[data-skin] #desk .handle #roomB{font-size:17px!important;font-weight:650!important;letter-spacing:-.45px}
+body[data-skin] #desk .handle :is(button,span){color:var(--sub)!important;font-size:11px;font-weight:500}
+body[data-skin] #desk .switchTabs{border:0;gap:4px;margin:3px 0 8px}
+body[data-skin] #desk .switchTabs button{font-weight:550;color:var(--sub);border:0}
+body[data-skin] #desk .switchTabs button.on,body[data-skin] #bar #more button.on,body[data-skin] #desk .heatPanel button.on,body[data-skin] #bar>button.on,body[data-skin] #remote button.on{background:var(--active)!important;color:var(--ink)!important;font-weight:650}
+body[data-skin] #desk .plate header,body[data-skin] #desk .sockets h3{font-size:12px;font-weight:650;line-height:18px;letter-spacing:-.12px}
+body[data-skin] #desk .plate header button:not(.target){color:var(--sub)!important}
+body[data-skin] #desk .plate header button.target{background:transparent!important;color:#ed394a!important}
+body[data-skin] #desk .plate header button.target svg{fill:#ed394a}
+body[data-skin] #desk .plate>div{background:var(--soft);border:0;border-radius:var(--radius)}
+body[data-skin] #desk .plate>div label{border-color:var(--line);color:var(--sub)}
+body[data-skin] #desk .plate>div label.on{background:var(--accent)!important;color:#fff}
+body[data-skin] #desk .plate footer .isimler button{font-size:var(--row);font-weight:450;line-height:17px;min-height:32px;gap:9px;background:transparent;color:var(--ink)}
+body[data-skin] #desk .plate footer .isimler button i{display:block;position:relative;flex:none;width:24px;height:14px;border-radius:9px;border:0;background:var(--track)}
+body[data-skin] #desk .plate footer .isimler button i:after{content:"";position:absolute;top:2px;left:2px;width:10px;height:10px;border-radius:50%;background:white}
+body[data-skin] #desk .plate footer .isimler button.yanik i:after{left:12px}
+body[data-skin] #desk .plate footer .isimler button.yanik i{background:var(--accent)!important}
+body[data-skin] #desk .plate footer .isimler button.yanik{font-weight:620;color:var(--lit)}
+body[data-skin] #desk .plate footer small,body[data-skin] #detail>strong{display:block;text-align:right;font-size:11px;font-weight:530;color:var(--sub);margin:3px 0 6px}
+body[data-skin] #desk nav button,body[data-skin] #detail button,body[data-skin] #detail textarea,body[data-skin] #inventory :is(select,button,td:last-child){background:var(--soft);color:var(--ink);border:0}
+body[data-skin] #desk summary{display:flex;align-items:center;gap:10px;font-size:12px;list-style:none;font-weight:550;border:0}
+body[data-skin] #desk summary::-webkit-details-marker{display:none}
+body[data-skin] #desk summary:before{content:"";width:5px;height:5px;border:solid var(--sub);border-width:1.4px 1.4px 0 0;transform:rotate(45deg);margin:0 4px}
+body[data-skin] #desk details[open] summary:before{transform:rotate(135deg)}
+body[data-skin] #desk .sockets button{font-size:var(--row);min-height:32px;border:0}
+body[data-skin] #bar #more :is(span,strong){background:transparent;color:var(--sub);font-size:11px;font-weight:650;letter-spacing:.25px}
+body[data-skin] #bar #more span{color:var(--ink);font-size:13px}
+body[data-skin] #bar #more output{float:right}
+body[data-skin] #bar #more button{line-height:18px;font-size:12px}
+body[data-skin] #bar>button[aria-pressed=true] .glyph{color:var(--lit)}
+body[data-skin] :is(#desk,#bar,#inventory,#detail) button:not(.on,.target):hover{background:var(--soft)!important;color:var(--ink)!important}
+body[data-skin] #detail p,body[data-skin] #inventory p,body[data-skin] #desk .heatPanel p{color:var(--sub)}
+body[data-skin] #inventory th{font-weight:600}
+body[data-skin] #inventory td{font-weight:450}
+body[data-skin] #inventory td:last-child{font-weight:650}
+body[data-skin] #mapB polygon{fill:var(--plan);stroke:var(--paper)}
+body[data-skin] #mapB polygon[fill="#2663ac"]{fill:var(--accent)}
+body[data-skin] #mapB polygon[fill="#70baff"]{fill:var(--active)}
+body[data-skin] #mapB text{fill:var(--ink)}
+body[data-skin] #mapB polygon[fill="#2663ac"]+text{fill:white}
+body[data-skin] #mapB path{fill:var(--lit)}
+body[data-skin] #mapB circle{stroke:var(--paper);fill:var(--sub)}
+body[data-skin] #mapB circle[fill="#63b4ff"]{fill:var(--lit)}
+@media(max-width:700px){
+body[data-skin] #desk.full main .plate footer .isimler button{font-size:11.5px!important;gap:5px!important;border:0!important;background:var(--soft)!important;padding:3px 5px!important}
+body[data-skin] #desk.full main .plate footer .isimler button.yanik{background:var(--active)!important;color:var(--ink)!important}
+body[data-skin] #desk.full main .plate footer small{display:none}
+body[data-skin] #desk.full main .plate header{font-size:12px}
+body[data-skin] #desk.full main .plate footer .isimler button i{width:21px}
+body[data-skin] #desk.full main .plate footer .isimler button.yanik i:after{left:9px}
+body[data-skin] #desk nav button{font-size:10.7px;padding:2px}
+body[data-skin] #detail p{line-height:14px;margin:1px}
+body[data-skin] #detail>strong{margin:0}
+}
+body[data-skin] #desk .plate header{border:0}
+body[data-skin] #desk .plate{border-top:1px solid var(--line);padding-top:6px}
+body[data-skin] #desk .plate footer .isimler button{border-radius:var(--radius)}
+body[data-skin] #desk .plate footer .isimler button:hover{color:var(--lit)!important}
+body[data-skin] #bar #more button{border:0}
+body[data-skin] #desk .handle select,body[data-skin] #desk .handle button{border:0}
+body[data-skin] #bar #more button.target,body[data-skin] #desk .sockets button.target{color:var(--lit)!important;background:var(--active)!important}
+@media(max-width:700px){
+ body[data-skin]:not(.bird) #desk.full~#detail:has(.section){padding-left:140px!important}
+ body[data-skin] #detail .section{width:126px}
+ body[data-skin] #desk.full .switchTabs button,body[data-skin] #desk.full main button{min-height:44px!important}
+}
+@media(max-width:700px){
+ body[data-skin] #desk.full .handle{margin:0}
+ body[data-skin] #desk.full .switchTabs{margin:2px 0;padding:0;border:0}
+ body[data-skin] #desk.full main .plate{margin:0;padding:0!important}
+ body[data-skin] #desk.full main .plate :is(header,footer,.isimler){margin:0;padding:0}
+ body[data-skin] #desk.full main .plate header{height:44px;min-height:44px}
+ body[data-skin] #desk.full main .plate footer .isimler{padding-top:0}
+ body[data-skin] #bar>button{border:0}
+ body[data-skin] #detail .line{display:block;min-height:0;padding:0 42px 0 0;margin:0}
+ body[data-skin] #detail .line button{position:absolute;top:0;right:1px;margin:0}
+ body[data-skin] #detail .line h2{font-size:12px;line-height:15px;margin:1px 0}
+ body[data-skin] #detail>strong{margin:2px 43px 3px 0;line-height:14px}
+ body[data-skin] #detail p{font-size:11px;line-height:13px;margin-top:8px}
+ body[data-skin] #detail{overflow-y:auto}
+}
+
+body:has(#detail:not(:empty)) #hint{display:none!important}
+body[data-skin] #desk details[open] button.target,
+body[data-skin] #desk details[open] button.target:hover{background:var(--active)!important;color:var(--lit)!important;font-weight:600}

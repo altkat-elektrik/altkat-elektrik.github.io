@@ -1,0 +1,28 @@
+<!doctype html><meta name="robots" content="noindex,nofollow,noarchive"><script>if(Date.now()>Date.UTC(2027,0,17,21)){document.documentElement.innerHTML="<p style='font:18px sans-serif;padding:40px'>Bu linkin süresi doldu.</p>";window.stop()}</script><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Elektrik planı</title><style>body{margin:0;background:#142021;color:white;font:15px Arial}iframe{position:fixed;inset:0;width:100%;height:100%;border:0}#notice{position:fixed;top:40%;width:100%;text-align:center}</style><body><script>
+
+window.tani=s=>{if(!/^192\.168\./.test(location.hostname))return;try{fetch('/tani',{method:'POST',body:Math.round(performance.now())+'ms '+s,keepalive:true})}catch{}}
+tani('acildi '+innerWidth+'x'+innerHeight+' dpr '+devicePixelRatio)
+addEventListener('error',e=>tani('HATA '+(e.message||e.target?.src||e.target?.href||'')+' '+(e.filename||'')+':'+(e.lineno||'')),true)
+addEventListener('unhandledrejection',e=>tani('RED '+(e.reason?.stack||e.reason)))
+addEventListener('pagehide',()=>tani('kapandi'))
+let taniSay=0,taniSaat=setInterval(()=>{let r=document.body?.classList.contains('ready'),w=document.querySelector('iframe')?.contentWindow;tani((r?'HAZIR':'bekliyor')+' kaynak '+(w?.performance.getEntriesByType('resource').length||0)+' sahne '+!!w?.qa+' '+!!w?.qa?.state?.ready);if(r||++taniSay>30)clearInterval(taniSaat)},2000)
+</script><link rel="stylesheet" href="prova.css"><script>
+const styleChoice=new URLSearchParams(location.search).get('gorunus')||'b'
+if(['a','b'].includes(styleChoice)){
+ document.body.dataset.skin=styleChoice
+ const skin=document.createElement('link')
+ skin.rel='stylesheet';skin.href='panel_'+styleChoice+'.css';document.currentScript.after(skin)
+}
+</script><script src="prova_bag.js"></script><script src="prova.js"></script><div id="notice">Işık provası hazırlanıyor…</div><script>
+function failB(e){tani('ACILAMADI '+(e?.stack||e));document.querySelector('iframe')?.remove();notice.textContent='Işık provası açılamadı · Senaryoyu ve çizim desteğini kontrol edin. ';let a=document.createElement('button');a.textContent='Geri dön';a.onclick=()=>location.href='./';notice.append(a)}
+;(async()=>{
+let raw=await (await fetch('qa/elektrik_senaryo/senaryo.json',{cache:'no-store'})).text(),s=JSON.parse(raw)
+window.datasetB=s
+if(window.crypto&&crypto.subtle)window.sha=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw))),x=>x.toString(16).padStart(2,'0')).join('')
+else{let z=2166136261;for(let i=0;i<raw.length;i++)z=Math.imul(z^raw.charCodeAt(i),16777619);window.sha='ag'+(z>>>0).toString(16)} // yerel ağ adresinde crypto.subtle yok
+if(!['noktalar','gruplar','anahtarlar','devreler','cizgiler'].every(k=>Array.isArray(s[k]))||s.noktalar.filter(n=>n.durum!=='kalktı').some(n=>!n.id||![n.x,n.y,n.z,n.hamZ].every(Number.isFinite)))throw Error('Senaryo biçimi doğrulanamadı')
+let ids=new Set(s.noktalar.filter(n=>n.durum!=='kalktı').map(n=>n.id))
+if(!s.spotSirasi||Object.values(s.spotSirasi).flat().some(i=>!ids.has(i))||!s.gruplar.every(g=>g.armaturler.every(i=>ids.has(i)))||!s.anahtarlar.every(t=>ids.has(t.id)&&t.gruplar.every(i=>s.gruplar.some(g=>g.id===i))))throw Error('Senaryo denetlenmeli')
+let f=document.createElement('iframe');f.src='prova_sahne.html';f.addEventListener('load',()=>{f.contentWindow.addEventListener('error',e=>tani('SAHNE '+(e.message||e.target?.src||'')),true);f.contentDocument.querySelectorAll('canvas').forEach(c=>c.addEventListener('webglcontextlost',()=>tani('WEBGL KAYBOLDU')))});f.onload=()=>{let d=f.contentDocument,j=d.createElement('script');j.src='prova_motor.bundle.js';d.body.append(j)};document.body.prepend(f)
+})().catch(failB)
+</script></body></html>

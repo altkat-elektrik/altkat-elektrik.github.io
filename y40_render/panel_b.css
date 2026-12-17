@@ -1,0 +1,15 @@
+body[data-skin=b]{--paper:#151515;--soft:#242425;--ink:#f1f1f3;--sub:#aaaab1;--line:#303032;--accent:#5865ce;--active:#303044;--track:#55555d;--lit:#b1baff;--plan:#38383c;--radius:8px;--row:13px;color-scheme:dark}
+body[data-skin=b] .glyph{stroke-width:1.6}
+body[data-skin=b] #desk .switchTabs{display:flex;gap:4px;border-top:1px solid #292929;padding-top:10px}
+body[data-skin=b] #desk .switchTabs button{border-radius:20px;padding:0 14px;min-height:30px}
+body[data-skin=b] #desk .switchTabs button.on{background:#303030!important}
+body[data-skin=b] #desk .plate header,body[data-skin=b] #desk .sockets h3{color:#bcbcc6;font-size:12px}
+body[data-skin=b] #desk .plate>div{background:transparent;gap:4px}
+body[data-skin=b] #desk .plate>div label{border-radius:7px;background:#242425;border:0}
+body[data-skin=b] #desk .plate footer .isimler{padding-top:8px}
+body[data-skin=b] #desk .plate footer .isimler button{min-height:36px;letter-spacing:-.16px}
+body[data-skin=b] #desk summary:before{order:2;margin-left:auto}
+body[data-skin=b] #desk .sockets button{padding-left:12px}
+body[data-skin=b] #desk .sockets h3{margin-top:12px}
+body[data-skin=b] #bar #more :is(strong,span){color:#b1baff}
+body[data-skin=b] #inventory td:last-child{color:#c8ceff}
