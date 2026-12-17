@@ -292,9 +292,25 @@ async function init(){
  u.fill.value= .5*(1-Math.exp(-2*fill))
  }
  const hi=layers,lo=[0,1].map(()=>{let g=target(W,H);g.depthTexture=new T.DepthTexture(W,H,T.UnsignedIntType);return {g,n:target(W,H),o:target(W,H)}})
- function quality(m){layers=m?lo:hi;combine.uniforms.e.value=layers[1].o.texture;combine.uniforms.z.value=layers[0].o.texture;let scale=m?1:Math.min(2,devicePixelRatio);if(r.getPixelRatio()!==scale)r.setPixelRatio(scale)}
+ let net=null
+ // Telefonda netlik: dur ve gez ölçekleri 1, 2 ya da 3. Güçsüz cihazda ilk değerler kalır.
+ const level={dur:Math.min(2,devicePixelRatio),gez:1}
+ function setLevel(dur,gez){
+ if(dur===3&&!net){
+ const w=W*3,h=H*3
+ net=[0,1].map(()=>{let g=target(w,h);g.depthTexture=new T.DepthTexture(w,h,T.UnsignedIntType);return {g,n:target(w,h),o:new T.WebGLRenderTarget(w,h,{depthBuffer:false})}})
+ let ok=true
+ for(const {g,n,o} of net)for(const t of [g,n,o]){r.setRenderTarget(t);ok=ok&&gl.checkFramebufferStatus(gl.FRAMEBUFFER)===gl.FRAMEBUFFER_COMPLETE}
+ r.setRenderTarget(null)
+ if(!ok||gl.isContextLost()){dropNet();dur=2}
+ }
+ if(dur!==3&&net)dropNet()
+ level.dur=dur;level.gez=gez
+ }
+ function dropNet(){if(layers===net)layers=hi;for(const a of net){a.g.depthTexture.dispose();a.g.dispose();a.n.dispose();a.o.dispose()}net=null}
+ function quality(m){let scale=m?level.gez:level.dur;layers=m&&scale===1?lo:scale===3?net:hi;combine.uniforms.e.value=layers[1].o.texture;combine.uniforms.z.value=layers[0].o.texture;if(r.getPixelRatio()!==scale)r.setPixelRatio(scale)}
  quality(false)
- const api={quality,leak,Q,cam,r,u,light,zone,update,items,bench,capture,scene,project(x,y,z){let v=new T.Vector3(-x,z,-y).project(cam);return [(1+v.x)*W/2,(1-v.y)*H/2,v.z]}}
+ const api={quality,level,setLevel,leak,Q,cam,r,u,light,zone,update,items,bench,capture,scene,project(x,y,z){let v=new T.Vector3(-x,z,-y).project(cam);return [(1+v.x)*W/2,(1-v.y)*H/2,v.z]}}
  win.engine=api
  if(parent.runB)parent.runB(api)
 }

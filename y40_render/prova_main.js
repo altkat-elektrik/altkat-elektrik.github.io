@@ -11,7 +11,7 @@ const $=s=>document.querySelector(s), P=window.plan,H=P.H, pi=Math.PI, mobile=in
 $('#v').append(r.domElement);scene.add(roof,outside);scene.background=new T.Color('#e9f3fc');r.setPixelRatio(Math.min(devicePixelRatio,mobile?1.5:1.5));r.shadowMap.enabled=true;r.shadowMap.type=T.PCFShadowMap;r.shadowMap.autoUpdate=false;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.00
 scene.environment=new T.PMREMGenerator(r).fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=.68
 const sun=new T.DirectionalLight(0xffedcf,3),hemi=new T.HemisphereLight(0xffebd6,0xffd5ad,1.25)
-sun.target.position.set(-425,0,-590);scene.add(sun,sun.target,hemi);sun.castShadow=true;sun.shadow.mapSize.setScalar(mobile||lite?1536:Math.min(4096,r.capabilities.maxTextureSize));Object.assign(sun.shadow.camera,{left:-850,right:850,top:850,bottom:-850,near:20,far:4000});sun.shadow.normalBias= .44;sun.shadow.bias=-.00016;sun.shadow.radius=2.8
+sun.target.position.set(-425,0,-590);scene.add(sun,sun.target,hemi);sun.castShadow=true;sun.shadow.mapSize.setScalar(mobile||lite?2048:Math.min(4096,r.capabilities.maxTextureSize));Object.assign(sun.shadow.camera,{left:-850,right:850,top:850,bottom:-850,near:20,far:4000});sun.shadow.normalBias= .44;sun.shadow.bias=-.00016;sun.shadow.radius=2.8
 sun.shadow.camera.updateProjectionMatrix()
 let high=!lite&&!mobile;const rt=new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType,depthTexture:new T.DepthTexture(1,1),samples:mobile||lite?0:4})
 const post=new T.Scene(),quadCam=new T.OrthographicCamera(-1,1,1,-1,0,2)
@@ -614,7 +614,7 @@ qaTag='';for(let x of [666,743])softened(x,880,76,42,21,30,olive,.06,-.13,.42)
 
 
 
-const garden=new T.TextureLoader().load(mobile?'pbr/citrus2048.jpg':'pbr/citrus8192.jpg',()=>dirty=true)
+const garden=new T.TextureLoader().load(mobile?'pbr/citrus4096.jpg':'pbr/citrus8192.jpg',()=>dirty=true)
 garden.colorSpace=T.SRGBColorSpace;garden.mapping=T.EquirectangularReflectionMapping
 scene.background=garden;scene.backgroundIntensity=1.35
 let trees=[[-199,205],[-248,440],[-218,682],[-180,1030],[125,-223],[385,-262],[659,-249],[1093,350],[1053,986],[230,1442],[472,1508]].map(([x,y])=>[x<0?-505:x>860?1345:x,y<0?-555:y>1235?1745:y]);for(let [x,y] of trees){
@@ -632,7 +632,7 @@ for(let x of [615,711])box([x,x+4,135,139,0,224],dark);for(let h of [0,220])box(
 
 const reflectors=[]
 function panel(name,geo,x,y,z,angle,color){
-const p=new Reflector(geo,{color,textureWidth:mobile||lite?384:1024,textureHeight:mobile||lite?384:1024,multisample:mobile?0:4,clipBias:.0001})
+const p=new Reflector(geo,{color,textureWidth:mobile||lite?768:1024,textureHeight:mobile||lite?768:1024,multisample:mobile?0:4,clipBias:.0001})
 if(name==='banyo'){
 const pass=p.onBeforeRender;p.onBeforeRender=function(renderer,world,camera,...args){if(camera===cam){let v=reflection.visible;reflection.visible=false;pass.call(this,renderer,world,camera,...args);reflection.visible=v}}
 p.material.fragmentShader=p.material.fragmentShader.replace('blendOverlay( base.rgb, color )','base.rgb*.88')
@@ -1139,7 +1139,7 @@ box([488,498,1045,1116,85,110],tile)
 qaTag='Lavabo bataryası';rod([488,1080,103],[485,1080,103],3.2,3.2,steel)
 pipe([[486,1080,103],[477,1080,103],[473,1080,102.8],[470.9,1080,101]],1.18,chrome)
 rod([488,1091,103],[484,1091,103],2.35,2.35,steel);rod([484,1091,103],[484,1091,109],.65,.65,chrome)
-qaTag='';const reflection=new Reflector(new T.PlaneGeometry(125.3,207.8),{color:0x989998,textureWidth:mobile||lite?256:768,textureHeight:mobile||lite?256:768,multisample:mobile?0:4,clipBias:.0001})
+qaTag='';const reflection=new Reflector(new T.PlaneGeometry(125.3,207.8),{color:0x989998,textureWidth:mobile||lite?512:768,textureHeight:mobile||lite?512:768,multisample:mobile?0:4,clipBias:.0001})
 reflection.position.set(-434.75,104,-1148.94);reflection.name='banyo';reflection.raycast=()=>{}
 Object.assign(reflection.material,{transparent:true,depthWrite:false})
 reflection.material.fragmentShader=reflection.material.fragmentShader.replace('color ), 1.0','color ), .115')

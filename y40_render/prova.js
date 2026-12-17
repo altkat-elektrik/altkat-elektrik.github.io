@@ -431,7 +431,7 @@ const current=()=>N.filter(n=>n.oda===room&&(proposal||n.durum!=='oneri')),chang
 const review=N.filter(n=>n.durum!=='oneri'&&(keys[n.id]||n.tur==='Priz')),count=()=>review.length
 $('#notice').remove()
 document.body.insertAdjacentHTML('beforeend','<canvas id="sceneB"></canvas><aside id="desk" class="'+(mob?'fold':'')+'"></aside><div id="bar"></div><svg id="mapB" viewBox="-20 -90 930 1400"></svg><div id="msg"></div><div id="detail"></div><div id="planBox"></div>')
-const cv=$('#sceneB'),ctx=cv.getContext('2d'),desk=$('#desk'),dpr=Math.min(devicePixelRatio,2)
+const cv=$('#sceneB'),ctx=cv.getContext('2d'),desk=$('#desk'),dpr=Math.min(devicePixelRatio,mob?3:2)
 cv.width=W*dpr;cv.height=H*dpr;ctx.scale(dpr,dpr)
 function msg(s){$('#msg').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('#msg').textContent='',3000)}
 function plan(){
@@ -1103,7 +1103,39 @@ cubukEl.onpointerdown=e=>{e.preventDefault();cubukEl.setPointerCapture(e.pointer
 cubukEl.onpointermove=e=>{if(cubuk.on)cubukOynat(e)}
 cubukEl.onpointerup=cubukEl.onpointercancel=cubukEl.onlostpointercapture=cubukBirak
 const held=new Set(),dirs={w:[0,1],s:[0,-1],a:[-1,0],d:[1,0],arrowup:[0,1],arrowdown:[0,-1],arrowleft:[0,0],arrowright:[0,0]}
-let turn=0,renderTimer;function moving(){E.quality(true);clearTimeout(renderTimer);renderTimer=setTimeout(()=>{E.quality(false);render(true)},300)}
+let turn=0,renderTimer;function moving(){E.quality(true);if(mob)watchFps();clearTimeout(renderTimer);renderTimer=setTimeout(()=>{renderTimer=0;E.quality(false);render(true)},300)}
+// Telefonun gücü ölçülür, netlik ona göre açılır. Gezerken zorlanırsa bir daha açılmamak üzere iner.
+const flushGl=()=>{let gl=r.getContext();gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4))}
+let fpsRaf=0
+function watchFps(){
+ if(fpsRaf||!(E.level?.gez>1))return
+ let last=0,slow=0,count=0
+ fpsRaf=requestAnimationFrame(function tick(t){
+  if(!renderTimer||document.hidden){fpsRaf=0;return}
+  if(last){count++;if(t-last>45)slow++}
+  last=t
+  if(count>=30){if(slow>9){E.setLevel(E.level.dur,1);fpsRaf=0;return}count=slow=0}
+  fpsRaf=requestAnimationFrame(tick)
+ })
+}
+const memo=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}}
+function sharpen(){
+ if(!mob||!E.setLevel||devicePixelRatio<2||memo('netlikKapali')||navigator.deviceMemory<6)return
+ if(renderTimer||window.movingB||document.hidden)return setTimeout(sharpen,1200)
+ // Önceki denemede sayfa kapandıysa aynı yükü yeniden açma.
+ if(memo('netlikDeneme')){memo('netlikDeneme',null);memo('netlikKapali','1');return}
+ const time=[]
+ for(let i=0;i<4;i++){let t=performance.now();render(true);flushGl();time.push(performance.now()-t)}
+ const ms=time.slice(1).sort((a,b)=>a-b)[1]
+ if(ms>70)return
+ memo('netlikDeneme','1')
+ E.setLevel(devicePixelRatio>=3?3:2,ms<20?2:1);E.quality(false);render(true);flushGl()
+ if(E.level.dur===3){let t=performance.now();render(true);flushGl();if(performance.now()-t>220){E.setLevel(2,E.level.gez);E.quality(false);render(true)}}
+ setTimeout(()=>memo('netlikDeneme',null),6000)
+}
+addEventListener('pagehide',()=>memo('netlikDeneme',null))
+r.domElement.addEventListener('webglcontextlost',()=>{if(mob&&!memo('netlikKapali')){memo('netlikKapali','1');location.reload()}})
+setTimeout(sharpen,1500)
 let vx1=0,vy1=0,raf=0,clock=0,ix=0,iy=0
 function startWalk(){if(!raf)glide=null;if(popup)hideKeys();cancelAnimationFrame(anim);window.movingB=false;if(!raf){clock=performance.now();raf=requestAnimationFrame(move)}}
 let impulseEnd=0
