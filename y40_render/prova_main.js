@@ -437,7 +437,7 @@ qaTag='';box([-19,882,-70,1254,H,H+5],wall,false,0,roof)
 const shellBlocks=blocks.slice()
 root=furn
 function frame(a,b,y,z,h){for(let x of [a,b-2.5])box([x,x+2.5,y,y+1.2,z,h],white);for(let u of [z,h-2.5])box([a,b,y,y+1.2,u,u+2.5],white)}
-frame(538,782,526.7,57,209);for(let q of [[571,621],[631,776],[786,835]])frame(...q,833.6,35,211)
+for(let q of [[571,621],[631,776],[786,835]])frame(...q,833.6,35,211)
 const shellShade=mat(0x263328)
 function innerB(b,face="s"){
  let [x,X,y,Y,z,Z]=b;block(b)
@@ -514,7 +514,7 @@ function upperCab(b,n,side='s',a=null,c=null){
  for(let i=0;i<n;i++)finishDoor(side,w?X+2:(y===(589+northDelta)?(585+northDelta):y-2),lo+(hi-lo)*i/n,lo+(hi-lo)*(i+1)/n,z,Z)
 }
 
-qaTag='Üst dolap';upperCab([0,31,493,558,160.3,269],1,'w');upperCab([0,31,558,572.3,160.3,269],1,'w');qaTag="Kuzey üst dolap";upperCab([0,31,(647+northDelta),(680+northDelta),146,269],1,'w');upperCab([31,115,(650+northDelta),(680+northDelta),146,269],2,'s',33,115);qaTag="Buzdolabı üstü";upperCab([195,292,(589+northDelta),(680+northDelta),198,269],2,'s',195,292)
+qaTag='Üst dolap';upperCab([0,31,493,558,160.3,269],1,'w');upperCab([0,31,558,572.3,160.3,269],1,'w');qaTag="Kuzey üst dolap";upperCab([0,31,647,(680+northDelta),146,269],1,'w');upperCab([31,115,(650+northDelta),(680+northDelta),146,269],2,'s',33,115);qaTag="Buzdolabı üstü";upperCab([195,292,(589+northDelta),(680+northDelta),198,269],2,'s',195,292)
 qaTag='Fırın paneli';box([8,66,496,556,69.5,84.3],black);qaTag="Tezgâh altı arkalık";for(let [a,b,c,d] of [[212.2,447,10,87.95],[495,(679+northDelta),10,87.95],[447,495,10,24],[447,495,46,87.95]])box([0,7,a,b,c,d],stone)
 qaTag='';
 // Kilitli yerleşime bağlı ince parçalar
