@@ -2362,14 +2362,14 @@
       "ad": "Ayna IP65 SELV 24 V",
       "x": 474.5,
       "y": 1072.25,
-      "z": 187,
+      "z": 201,
       "yuz": "D6/a0",
       "durum": "var",
       "eskiYer": null,
       "gerekce": "Duş tarama alanı, yalnız uygun belgeli sabit ürün",
       "devre": "AY7",
       "grup": "AY",
-      "hamZ": 195,
+      "hamZ": 209,
       "secenek": "AB",
       "bag": {
         "tur": "kenar",
@@ -2381,7 +2381,7 @@
         "kayma": {
           "x": -24,
           "y": 1072.25,
-          "z": 187
+          "z": 201
         },
         "kenar2": {
           "x": null
@@ -2395,14 +2395,14 @@
       "ad": "Ayna IP65 SELV 24 V",
       "x": 474.5,
       "y": 1110.25,
-      "z": 187,
+      "z": 201,
       "yuz": "D6/a0",
       "durum": "var",
       "eskiYer": null,
       "gerekce": "Duş tarama alanı, yalnız uygun belgeli sabit ürün",
       "devre": "AY7",
       "grup": "AY",
-      "hamZ": 195,
+      "hamZ": 209,
       "secenek": "AB",
       "bag": {
         "tur": "kenar",
@@ -2414,7 +2414,7 @@
         "kayma": {
           "x": -24,
           "y": 1110.25,
-          "z": 187
+          "z": 201
         },
         "kenar2": {
           "x": null
