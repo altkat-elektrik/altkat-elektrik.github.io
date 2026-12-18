@@ -198,8 +198,8 @@ function floor(k,x,X,y,Y){if(!floorMaps.has(k)){let c=document.createElement('ca
 for(let i=0;i<1024;i+=w)for(let j=0;j<1024;j+=h){a.fillStyle=k?'#eee8d9':'#d8d0bf';a.fillRect(i,j,w,h);a.strokeStyle=k?'#c7bfb1':'#b6ae9f';a.lineWidth=k?2.56:1.7;a.strokeRect(i,j,w,h)}
 if(k)for(let i=0;i<=1024;i+=w)for(let j=0;j<=1024;j+=h){a.save();a.translate(i,j);a.rotate(pi/4);a.fillStyle='#879e80';a.fillRect(-13.58,-13.58,27.16,27.16);a.restore()}
 floorMaps.set(k,new T.CanvasTexture(c))}
-let t=floorMaps.get(k).clone();t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set((X-x)/(k?80:120),(Y-y)/(k?80:120));t.offset.set(-X/(k?80:120),y/(k?80:120));t.colorSpace=T.SRGBColorSpace;t.anisotropy=r.capabilities.getMaxAnisotropy();let m=mat(0xffffff,t,.56);surface(m,'marble_01',105,.23,.08,.47,'floor');let geo=new T.PlaneGeometry(X-x,Y-y,y===689?260:1,y===689?73:1)
-if(y===(D3.a0+D3.a1)/2){let p=geo.attributes.position;for(let i=0;i<p.count;i++){let d=Math.max(Math.abs((X+x)/2-p.getX(i)-126),Math.abs((y+Y)/2+p.getY(i)-755));p.setZ(i,Math.min(0,(d-55)*.01))}geo.computeVertexNormals()}
+let t=floorMaps.get(k).clone();t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set((X-x)/(k?80:120),(Y-y)/(k?80:120));t.offset.set(-X/(k?80:120),y/(k?80:120));t.colorSpace=T.SRGBColorSpace;t.anisotropy=r.capabilities.getMaxAnisotropy();let m=mat(0xffffff,t,.56);surface(m,'marble_01',105,.23,.08,.47,'floor');let geo=new T.PlaneGeometry(X-x,Y-y,y===(D3.a0+D3.a1)/2?260:1,y===(D3.a0+D3.a1)/2?73:1)
+if(y===(D3.a0+D3.a1)/2){let p=geo.attributes.position;for(let i=0;i<p.count;i++){let wx=(X+x)/2-p.getX(i),wy=(y+Y)/2+p.getY(i),d=Math.hypot(Math.max(0,wx-3),wy<748?748-wy:Math.max(0,wy-789));p.setZ(i,wx<7.1||wy<757.5?Math.min(0,(d-30)*.02):0)}geo.computeVertexNormals()}
 mesh(geo,m,(x+X)/2,(y+Y)/2,0,scene,false).rotation.x=-pi/2}
 floor(true,-1,376,-1,((D1.a0+D1.a1)/2));floor(true,-1,((D2.a0+D2.a1)/2),((D1.a0+D1.a1)/2),((D3.a0+D3.a1)/2));floor(false,376,879,-52,((D1.a0+D1.a1)/2));floor(false,((D2.a0+D2.a1)/2),519,((D1.a0+D1.a1)/2),((D3.a0+D3.a1)/2));floor(false,0,519,((D3.a0+D3.a1)/2),834);floor(false,0,879,834,1150);floor(false,0,309+westX,1150,1254);floor(false,497.5+bathX,879,1150,1254)
 qaTag='S:Merdiven';for(let [a,b,c,d,z] of P.steps)box([a,b,c,d,-65,z],stone);qaTag='';
@@ -460,7 +460,12 @@ box(face==='s'||face==='n'?[x+(X-x)*a+.14,x+(X-x)*l-.14,face==='s'?y-2:Y,face===
 function shelves(x,X,y,Y,z,Z,n){for(let a of [x,X-2])box([a,a+2,y,Y,z,Z],oak,true);for(let j=0;j<=n;j++){let h=z+(Z-z)*j/n;box([x,X,y,Y,h,h+2],oak,true);if(j<n&&j%2===0)for(let i=0;i<6;i++)box([x+5+i*4,x+8.9+i*4,y+3,y+21,h+2,h+18+rand()*10],[white,stone,sage,linen,dark][i%5])}}
 function rug(x,X,y,Y){box([x,X,y,Y,.1,1.5],linen,false,.7);for(let a of [x+4,X-5])box([a,a+1,y+3,Y-3,1.5,1.6],stone)}
 function light(x,y,z,power,range){let l=new T.PointLight(0xffb56a,power,range,2);l.position.set(-x,z,-y);scene.add(l);return l}
-rug(527,776,311,480);rug(578,834,874,1105);rug(47,216,1026,1149)
+// The Met, Star Ushak, 445364, public domain
+const usak=new T.TextureLoader().load('pbr/usak_445364.jpg',()=>dirty=true)
+usak.colorSpace=T.SRGBColorSpace;usak.anisotropy=r.capabilities.getMaxAnisotropy()
+box([527,776,311,480,.05,.44],mat(0x682825))
+mesh(new T.PlaneGeometry(249,169),mat(0xffffff,usak,.98),651.5,395.5,.46,furn,false).rotation.x=-pi/2
+rug(578,834,874,1105);rug(47,216,1026,1149)
 const tvCover=new T.Group(),tvConduits=new T.Group();furn.add(tvCover);scene.add(tvConduits);tvConduits.visible=false
 qaTag='TV sehpası';for(let z of [30,52])box([560,760,490,528,z,z+3],oak,true,0,z===52?tvCover:furn)
 for(let x of [560,644,757])box([x,x+3,490,528,33,52],oak)
@@ -514,7 +519,7 @@ function upperCab(b,n,side='s',a=null,c=null){
  for(let i=0;i<n;i++)finishDoor(side,w?X+2:(y===(589+northDelta)?(585+northDelta):y-2),lo+(hi-lo)*i/n,lo+(hi-lo)*(i+1)/n,z,Z)
 }
 
-qaTag='Üst dolap';upperCab([0,31,493,558,160.3,269],1,'w');upperCab([0,31,558,572.3,160.3,269],1,'w');qaTag="Kuzey üst dolap";upperCab([0,31,647,(680+northDelta),146,269],1,'w');upperCab([31,115,(650+northDelta),(680+northDelta),146,269],2,'s',33,115);qaTag="Buzdolabı üstü";upperCab([195,292,(589+northDelta),(680+northDelta),198,269],2,'s',195,292)
+qaTag='Üst dolap';upperCab([0,31,493,558,160.3,269],1,'w');upperCab([0,31,558,572.3,160.3,269],1,'w');qaTag="Kuzey üst dolap";upperCab([0,115,649,680+northDelta,146,269],3,'s');qaTag="Buzdolabı üstü";upperCab([195,292,(589+northDelta),(680+northDelta),198,269],2,'s',195,292)
 qaTag='Fırın paneli';box([8,66,496,556,69.5,84.3],black);qaTag="Tezgâh altı arkalık";for(let [a,b,c,d] of [[212.2,447,10,87.95],[495,(679+northDelta),10,87.95],[447,495,10,24],[447,495,46,87.95]])box([0,7,a,b,c,d],stone)
 qaTag='';
 // Kilitli yerleşime bağlı ince parçalar
@@ -656,6 +661,10 @@ p.position.set(-x,z,-y);p.rotation.y=angle;p.name=name;reflectors.push(p);furn.a
 const arch=new T.Shape();arch.moveTo(-36,0);arch.lineTo(36,0);arch.lineTo(36,43.5);arch.absarc(0,43.5,36,0,pi,false);arch.closePath()
 panel('ebeveyn',new T.ShapeGeometry(arch),(518.25+bedX),1076,120,-pi/2,0xbcb6a8)
 panel('banyo',new T.PlaneGeometry(65,75),(481.5+bathX),(1080+lavY),148,pi/2,0xaaaaaa)
+// D2 sürgüsünde tutamak için kuzey kenarını boş bırak.
+const mirrorX=D2.a1+P.siva+5, mirrorY=D2.ops[0].park[0]+41.7
+box([mirrorX,mirrorX+.65,mirrorY-41.4,mirrorY+41.4,3.6,206.4],mat(0x856947))
+panel('hol',new T.PlaneGeometry(81,201),mirrorX+.72,mirrorY,105,-pi/2,0xb8b5aa)
 panel('salon',new T.PlaneGeometry(144,82),660,520.55,121.5,0,0x464849)
 // 13.12 · Y40
 const bronze=mat(0x916e43,null,.34,.7),ash=mat(0xa58360),ceramic=mat(0xfffbf4,null,.26),warm=new T.MeshBasicMaterial({color:new T.Color(3.8,2.07,.85),toneMapped:false})
@@ -865,7 +874,11 @@ qaTag='Su musluğu';pipe([[17,298.2,88.5],[17,298.2,109],[23,298.2,112],[29,298.
 cylinder(17,298.2,88.5,1.6,5,pvd)
 
 qaTag='Kuzey tezgâhı';box([7,115,(619+northDelta),(679+northDelta),86,88],marble)
-qaTag='Tezgâh arkası';box([0,2,374.25,572.4,88,145.98],marble);box([0,2,558,572.4,145.98,160.3],marble)
+qaTag='Tezgâh arkası';box([0,2,374.25,493,88,146],marble)
+box([0,2,493,572.4,88,160.3],marble)
+const k2=P.cols.find(c=>c.id==='K2')
+box([2,k2.x1+1.2,k2.y0-1.2,k2.y1+1.2,88,157.25],marble)
+box([1,2.1,375.85,493,146,186],sage)
 qaTag='Üst dolap';box([0,33,374.2,375.8,146,269],sage)
 
 qaTag='Batarya';cylinder(15,338.2,91.8,2.5,1.3,inox);cylinder(15,338.2,93,1.64,16,pvd)
@@ -952,8 +965,8 @@ qaTag="";for(let x of [a+10,a+28])for(let y of [(636+northDelta),(655+northDelta
  cylinder(x,y,z+1.7,7,12,i?ceramic:olive,basket);cylinder(x,y,z+13.7,7.2,1.3,ash,basket)}}}
 
 qaTag='Üst dolap';upperCab([0,31,375.85,493,186,269],2,'w')
-for(let y of [375.9,434.4,491])box([1,31,y,y+2,146,186],oak)
-for(let z of [146,165])box([1,31,375.85,493,z,z+1.6],oak)
+for(let y of [375.9,434.4,491])box([1,31,y,y+2,146,186],sage)
+for(let z of [146,165])box([1,31,375.85,493,z,z+1.6],sage)
 for(let y of [375.85,434.4]){
  qaTag='Üst dolap';let upper=hinge('M09',32,y,186,'z',-1.3)
  finishDoor('w',33,y,y===434.4?493:434.4,146,186,upper)
@@ -986,6 +999,8 @@ box([6,30,496,556,160.3,174.8],black)
 qaTag='Kahve kapağı';let hatch=slide('M14',(g,t)=>g.position.y=23*t)
 
 qaTag="";// K1 boyunca arka kesim, ön cephe Y111,1–212,2
+box([7.05,51,111.1,112.7,8,88],sage)
+box([7.05,32,111.1,112.7,91,183],sage)
 for(let [a,b,x] of [[111.1,151.6,7.05],[151.6,212.2,0]]){
 qaTag="Kahve köşesi"; box([x,51,a,b,8,10],sage,true);box([x,54,a,b,88,91],marble)
  box([x,47,a,b,0,8],dark);qaTag="Kahve üst dolabı";box([x,32,a,b,183,269],sage)
@@ -1421,14 +1436,8 @@ function ekMeasure(){
 
 
 
-for(let y of [751,760,770])rod([0,y,46],[5,y,46],1.9,1.9,chrome)
-pipe([[1,751,46],[5,751,46],[5,755,39],[6,762,36],[8,762,34]],1,ash)
-for(let [a,b] of [[7,70],[0,7]]){
- let geo=new T.PlaneGeometry(b-a,61,15,16),v=geo.attributes.position
- for(let j=0;j<v.count;j++){let X=v.getX(j),Y=v.getY(j);v.setXYZ(j,X,.01+.006*Math.hypot(Math.max(0,X+(a+b)/2-7),Math.max(0,Math.abs(Y)-6.5)),-Y)}
- geo.computeVertexNormals();mesh(geo,tile,(a+b)/2,775.5,0,scene)}
-box([0,7,769,782,.1,.24],steel,false,0,scene)
-for(let y=770;y<782;y+=1.5)box([.5,6.5,y,y+.45,.24,.29],black,false,0,scene)
+// Çamaşır çizgi süzgeci: doğu duvarına sıfır, makinelerin arkasında, K3 kolonundan önce biter.
+box([1.5,4.5,748,789,-1.1,-.5],black);box([1.8,4.2,748.3,788.7,-.52,-.51],steel);for(let x of [1.5,4.3])box([x,x+.2,748,789,-.53,-.48],chrome)
 for(let r of [5.9,4.7,3.3])cylinder(15,715,178.6,r,1+(6-r)*.74,r===4.7?black:steel)
 
 // Giydirme yüzleri ve elektrik gizli kapakları
@@ -1937,7 +1946,7 @@ const targets=[
 ['C03',70,130,797,808,52,155],['S02',0,8,210,646,176,240],['S02',65,128,0,20,0,256],['S02',0,9,911,1032,179,240],['S02',106,226,1226,1235,177,240],['S06',384,403,525,529,105,115],['G03',155,218,695,732,20,88],['H03',307,510,540,556,1,220],['H03',290,314,635,810,210,220],['B13',310,497.5,1220,1234,0,101],
 ['M03',12,38,330,347,92,131],['M02',12,62,274,375,65,94],['M01',6,68,212,(620+northDelta),85,88.5],['M05',8,110,239,276,9,84],['M04',8,66,276,386,10,68],['M06',7,69,386,446,9,86],['M08',8,108,446,495,9,85],['M07',7,115,(620+northDelta),(679+northDelta),8,86],['M09',0,34,374,493,146,269],['M10',115,290,(585+northDelta),(679+northDelta),0,269],['M11',7,68,496,557,10,162],['M13',212,275,323,458,0,89],['M12',182,303,293,488,90,94],['M14',0,54,111.1,212.2,0,269],['M15',0,31,383,493,90,146],
 ['B02',404,497.5,1180,1208,214,223],['B03',309,497.5,1150,1235,-3,1],['B04',378,408,1234,1241,89,156],['B05',478.5,498.5,1151,1216,32,166],['B06',300.5,316,1052,1111,54,117],['B07',315.5,369.5,1063,1099,8,48],['B06',309,330,1052,1110,118,269],['B10',470,491,1072+lavY,1096+lavY,99,109],['B09',448,498,1045+lavY,1116+lavY,27,88],['B11',471,498,1045+lavY,1116+lavY,110,192],['B12',b12Left,498+bathX,963+bathY,1034+bathY,0,269],['B12',486,499,1128,1148,80,147],
-['C01',0,31,701,741,115,190],['C03',7,130,747,807,17,181],['C04',120,132,749,761,-1,2],['C05',230,291,697,734,0,91],['C06',75,100,697,723,16,142],['C07',311,315,636,722,0,207],['S04',383.5,493.5,153,180,211,245],['S01',510,766,164,186,1,263],['S02',839,859,214,482.5,0,260],['S03',587,735,515,528,78,165],['S03',560,760,488,528,18,43],['H01',497,507,714,772,221.5,257.5],['E02',515,855,1153,1235,0,269],['E01',559,830,834,912,50,189],['J01',100,190,824,850,211,245],['J01',232,292,1034.08,1235,0,269],['A01',715,860,-47,134,0,96],['B01',372,497.5,1149,1150,0,208]]
+['C01',0,31,701,741,115,190],['C03',7,130,747,807,17,181],['C04',0,8,746,791,-1.2,2],['C05',230,291,697,734,0,91],['C06',75,100,697,723,16,142],['C07',311,315,636,722,0,207],['S04',383.5,493.5,153,180,211,245],['S01',510,766,164,186,1,263],['S02',839,859,214,482.5,0,260],['S03',587,735,515,528,78,165],['S03',560,760,488,528,18,43],['H01',497,507,714,772,221.5,257.5],['E02',515,855,1153,1235,0,269],['E01',559,830,834,912,50,189],['J01',100,190,824,850,211,245],['J01',232,292,1034.08,1235,0,269],['A01',715,860,-47,134,0,96],['B01',372,497.5,1149,1150,0,208]]
 r.domElement.addEventListener('pointerup',e=>{
  if(top||power||!startPick||Math.hypot(e.clientX-startPick[0],e.clientY-startPick[1])>5)return
  let ray=new T.Raycaster();ray.setFromCamera(new T.Vector2(2*e.clientX/innerWidth-1,1-2*e.clientY/innerHeight),cam)
@@ -1961,8 +1970,8 @@ points(0,19,'Ana vana seçenekleri',[309,1064,55],[309,1020,55],[186,(697+laundr
 points(0,20,'Güneş',[309,1072,175]);points(0,21,'Termosifon rezervi',[32,(697+laundryY),75],[42,(697+laundryY),75])
 points(1,21,'Emniyet tahliyesi',[52,(697+laundryY),62])
 points(0,22,'Kombi rezervi',[0,721,100]);points(1,22,'Yoğuşma',[0,738,48])
-points(0,23,'Makine vanası',[115,(807+machineY),105]);points(1,23,'Yıkama / kurutma',[105,(807+machineY),70],[125,(807+machineY),70])
-points(1,24,'Yer süzgeci',[126,755,-.5]);points(0,24,'Robot • boş yer',[235,(697+laundryY),40]);points(1,24,'Robot • boş yer',[235,(697+laundryY),25])
+points(0,23,'Makine vanası',[4,718+laundryY,65]);points(1,23,'Yıkama / kurutma',[4,725+laundryY,45])
+points(1,24,'Çizgi süzgeç',[3,768.5,-.5]);points(0,24,'Robot • boş yer',[235,(697+laundryY),40]);points(1,24,'Robot • boş yer',[235,(697+laundryY),25])
 points(0,25,'Evye / makine / filtre',[7,346,52],[7,330,52],[7,358,52],[7,318,52])
 points(1,25,'Evye ve sifon',[7,338,47],[7,358,57]);points(1,26,'PM_D • üst dirseği ölç, Y705 veya 728',[8,728,null])
 points(0,27,'Buzdolabı rezervi',[141,(679+northDelta),40])
