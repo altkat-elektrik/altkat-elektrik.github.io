@@ -27,7 +27,7 @@ async function init(){
  source.push(v);ends.push(e);power.push(new T.Vector4(1,.87,.734,0))
  }
  while(source.length<64){source.push(new T.Vector4());ends.push(new T.Vector3());power.push(new T.Vector4())}
- const lamps=items.map((n,i)=>({n,v:source[i].clone(),e:ends[i].clone()}))
+ const lamps=items.map((n,i)=>({n,v:source[i].clone(),e:ends[i].clone()})).filter(({n})=>n.id!=='40')
  source.length=power.length=ends.length=64
  // Açık planın paylaşılan kenarını iki oda poligonundan al.
  const kitchen=plan.zones.find(z=>z.id==='mutfak'),lounge=plan.zones.find(z=>z.id==='salon')
@@ -56,11 +56,11 @@ async function init(){
  }
  const scene2=new T.Scene(),quad=new T.OrthographicCamera(-1,1,1,-1,0,2),mesh=new T.Mesh(new T.PlaneGeometry(2,2));scene2.add(mesh)
  const vertexShader='varying vec2 coord;void main(){coord=uv;gl_Position=vec4(position.xy,0.,1.);}'
- const u=Object.fromEntries(Object.entries({moon:1,spotOnly:0,openPlan:0,seam:new T.Vector3(seam[0][0],seam[0][1],seam[1][1]),fill:0,doors,day:0,ao:null,mode:0,contact:1,proj:new T.Matrix4(),g:null,d:null,n:null,inv:new T.Matrix4(),world:cam.matrixWorld,src:source,endp:ends,power,poly,count:items.length,intensity:1,mask:0,ceil:win.plan.H||269}).map(([k,value])=>[k,{value}]))
+ const u=Object.fromEntries(Object.entries({nis:0,moon:1,spotOnly:0,openPlan:0,seam:new T.Vector3(seam[0][0],seam[0][1],seam[1][1]),fill:0,doors,day:0,ao:null,mode:0,contact:1,proj:new T.Matrix4(),g:null,d:null,n:null,inv:new T.Matrix4(),world:cam.matrixWorld,src:source,endp:ends,power,poly,count:items.length,intensity:1,mask:0,ceil:win.plan.H||269}).map(([k,value])=>[k,{value}]))
  const common=`
  varying vec2 coord;uniform sampler2D g,d,n,ao;uniform mat4 inv,world,proj;
  uniform vec4 src[64],power[64];uniform vec3 endp[64];uniform int count,mask,mode,contact;
- uniform vec3 seam;uniform float moon,spotOnly,openPlan;uniform vec4 doors[${doors.length}];uniform float fill,day;uniform float intensity,ceil;uniform vec2 poly[${poly.length}];
+ uniform vec3 seam;uniform float nis,moon,spotOnly,openPlan;uniform vec4 doors[${doors.length}];uniform float fill,day;uniform float intensity,ceil;uniform vec2 poly[${poly.length}];
  vec3 point(vec2 uv){vec4 v=inv*vec4(uv*2.-1.,texture2D(d,uv).r*2.-1.,1.);return v.xyz/v.w;}
  vec3 norm(vec2 uv){return normalize(mat3(world)*(texture2D(n,uv).xyz*2.-1.));}
  float edgeDistance;
@@ -162,7 +162,14 @@ async function init(){
  sum=sum/(1.+.38*sum);
  float ceiling=smoothstep(235.,255.,p.y)*max(smoothstep(.65,.98,-N.y),smoothstep(253.,260.,p.y));
  vec3 light=G*(1.+.24*pale)*(base+intensity*cover*(sum+fill*(1.-.88*ceiling)*vec3(1.,.86,.71)))*aoVal+intensity*valid*shine;
- vec3 night=1.-exp(-1.4*light);night+=vec3(.077,.085,.102)*(1.-smoothstep(.0,.54,night.g));gl_FragColor=vec4(mix(min(vec3(.95),night),G+intensity*cover*sum*.13,day),1.);
+ float wash=0.;
+ if(p.x<-311.2&&p.x>-496.1&&p.z<-1234.99&&p.z>-1245.2&&p.y>99.9&&p.y<130.1){
+ float h=max(0.,130.-p.y);
+ wash=nis*intensity*(abs(N.y)>.7?(h>15.?.11+.031*(-p.z-1235.):.05):1.45*exp(-.12*h)+.12);
+ }
+ vec3 glow=wash*vec3(1.,.62,.29);
+ light+=glow;
+ vec3 night=1.-exp(-1.4*light);night+=vec3(.077,.085,.102)*(1.-smoothstep(.0,.54,night.g));gl_FragColor=vec4(mix(min(vec3(.95),night),G+intensity*cover*sum*.13+glow*.32,day),1.);
  }`})
   const combine=new T.ShaderMaterial({vertexShader,uniforms:{e:{value:layers[1].o.texture},z:{value:layers[0].o.texture},k:{value:1}},fragmentShader:'varying vec2 coord;uniform sampler2D e,z;uniform float k;void main(){gl_FragColor=mix(texture2D(z,coord),texture2D(e,coord),k);}'})
  const glass=[];scene.traverse(m=>{if(m.material===Q.screenMat)glass.push(m)})
@@ -277,6 +284,7 @@ async function init(){
   configure(name,state)
  }
  function configure(name,state){
+ u.nis.value=name==='Banyo'?(state.L4||0):0
  u.moon.value=name==="Hol"?.77:name==="Banyo"?.81:.89;let fill=0
  const shared=room===kitchen||room===lounge
  u.openPlan.value=+shared

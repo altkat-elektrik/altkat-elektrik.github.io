@@ -365,7 +365,7 @@ box([498.5,500,814.5,839.5,0,H],wall);box([498.46,498.51,814.5,839.5,0,7.5],whit
 for(let w of P.walls){
 qaTag="W:"+w.id;let {id,axis,r0,r1,a0,a1,ops}=w,inner=/^D\d/.test(id),s=inner?P.siva:0,A=a0-(id==="M_D"?P.siva:s),B=a1+s,end=w.h||H
 let b=(i,j,u,v,z,h)=>axis==='x'?[i,j,u,v,z,h]:[u,v,i,j,z,h],put=(i,j,u,v,z,h,m,hit=false)=>{
- const recess={D6:[[1128,1153,499,516,0,H]],K:[[378,408,1235,1243,89,119],[378,408,1235,1243,126,156]],D2:[[1052,1110,300.5+westX,309+westX,0,116]],D4:[[150,230,806+machineY,811.5+machineY,20,80]],M_D:[[714,772,499,507,221.5,257.5]]}
+ const recess={D6:[[1128,1153,499,516,0,H]],K:[[311,496.25,1235,1246,99.8,130.2]],D2:[[1052,1110,300.5+westX,309+westX,0,116]],D4:[[150,230,806+machineY,811.5+machineY,20,80]],M_D:[[714,772,499,507,221.5,257.5]]}
  function cut(a,c,d,e,f,g,k){
   if(c<=a||e<=d||g<=f)return
   let q=recess[id]?.[k]
@@ -1313,14 +1313,16 @@ box([(497.5+bathX),(498.5+bathX),1150,1235,0,H],tile,true)
 for(let [a,b,z] of [[(963+bathY),1052,0],[1052,1110,116],[1110,1235,0]])box([(309+westX),(310+westX),a,b,z,269],tile)
 for(let y=970;y<1235;y+=60)box([(310+westX),(310.1+westX),y,y+.25,y>=1052&&y<1110?116:0,269],stone)
 for(let z=60;z<269;z+=60)for(let [a,b] of z<116?[[(963+bathY),1052],[1110,1235]]:[[(963+bathY),1235]])box([(310+westX),(310.1+westX),a,b,z,z+.24],stone)
-// K duvarında 8 cep, 2 arka katman, net 6. Önde ek duvar yok.
-for(let z of [89,126])box([378,408,1241,1243,z,z+30],tile)
-
-for(let z of [89,126])for(let i=0;i<3;i++){
- let x=384+i*9,h=15+i*3;cylinder(x,1238,z,2.65,h,i===1?olive:ceramic);cylinder(x,1238,z+h,1.5,3,bronze)}
 const grout=Object.assign(mat(0xcbc4b7),{polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-2})
-for(let z of [60,120,180,240])box([(309+westX),(497.5+bathX),1234.81,1234.9,z,z+.2],grout)
-for(let x of [369,489])box([x,x+.2,1234.81,1234.9,0,269],grout)
+for(let b of [
+ [311.25,496,1234.96,1235,0,100],[311.25,496,1234.96,1235,130,180],
+ [311.25,391.5,1234.96,1235,180,240],[451.5,496,1234.96,1235,180,240],
+ [311.25,496,1234.96,1235,240,269],
+ [311.25,496,1245,1246,100,130],[311.25,496,1235,1246,99.8,100],
+ [311.25,496,1235,1246,130,130.2],[311,311.25,1235,1246,100,130],[496,496.25,1235,1246,100,130]
+])box(b,tile)
+for(let z of [60,180,240])box([311.25,496,1234.81,1234.9,z,z+.16],grout)
+for(let x of [369,489])for(let [y,Y,z,Z] of [[1234.81,1234.9,0,100],[1234.81,1234.9,130,269],[1235,1245,100,100.035],[1235,1245,129.965,130]])box([x,x+.16,y,Y,z,Z],grout)
 for(let z of [60,120,180,240])box([(497.33+bathX),(497.45+bathX),1150,1235,z,z+.2],grout)
 
 
@@ -1797,7 +1799,7 @@ let str='',used=[]
 function label(x,y,t,col='#233930',id='',small=false){let w=t.length*(small?6:7)+12,h=small?17:22;str+='<g data-id="'+id+'" transform="translate('+x+' '+y+')"><rect x="'+(-w/2)+'" y="'+(-h/2)+'" width="'+w+'" height="'+h+'" rx="3" fill="'+col+'"/><text text-anchor="middle" fill="white" y="4" font-size="'+(small?10:12)+'">'+t+'</text></g>'}
 function line(points,color='#ae5623',dashed=false){str+='<polyline points="'+points.map(a=>a.slice(0,2).join(',')).join(' ')+'" stroke="'+color+'" fill="none" stroke-width="2" '+(dashed?'stroke-dasharray="5 3"':'')+'/>'}
 if(nicheMode){
-let boxes=[89,126].map((h,i)=>[[[378,1235,h],[408,1235,h],[408,1235,h+30],[378,1235,h+30]],'N'+(i+1)+' · 30 × 30 × 6 · +'+h])
+let boxes=[[[[311.25,1235,100],[496,1235,100],[496,1235,130],[311.25,1235,130]],'Niş · 184,75 × 30 × 10 · +100']]
 for(let [corners,name] of boxes){let pts=corners.map(c=>project(...c));if(pts.some(q=>q[2]>1||q[2]<-1))continue;line([...pts,pts[0]],'#c3722f',true);label((pts[0][0]+pts[2][0])/2,(pts[0][1]+pts[2][1])/2,name,'#823f1c','',true)}
 svg.innerHTML=str;return}
 if(!power){if(onlyHeat||Object.keys(layers).some(k=>k!=='mob'&&layers[k]))return;let m=(a,b,c,d,t)=>{let A=project(a,b),B=project(c,d);line([A,B]);for(let [x,y] of [A,B])line([[x-(b===d?0:6),y-(b===d?6:0)],[x+(b===d?0:6),y+(b===d?6:0)]])
@@ -1919,7 +1921,7 @@ const liningBtn=tool('lambiri','Lambiri',()=>{
 liningBtn.classList.add('active')
 liningBtn.setAttribute('aria-pressed','true')
 tool('details','Detaylar',()=>{if(!spec.hidden)spec.hidden=true;else showDetail(detay.find(d=>d.oda===rooms[idMap[zone(x,y)]])?.id||'M02')})
-const overrides={M12:'Y293–488 · X242,5 · kuzeyde park 88,5 cm, 30 cm çekince 58,5 cm',M13:'Merkez X242,5 Y390,5 · iki yüz +70 cm',C01:'40 × 27 × 62,6 cm örnek gövde · mevcut baca açık, yeni delik yok',B04:'2 × 30 × 30 × 6 cm net · +89 / +126'}
+const overrides={M12:'Y293–488 · X242,5 · kuzeyde park 88,5 cm, 30 cm çekince 58,5 cm',M13:'Merkez X242,5 Y390,5 · iki yüz +70 cm',C01:'40 × 27 × 62,6 cm örnek gövde · mevcut baca açık, yeni delik yok',B04:'184,75 × 30 × 10 cm · +100'}
 const cards={
  M03:'SCH-P34100 · spiral duş, şelale ve bardak yıkayıcı.',
  M06:'Bosch SMV4IMX62T · 598 × 815 × 550 mm.',
@@ -1945,7 +1947,7 @@ r.domElement.addEventListener('pointerdown',e=>startPick=[e.clientX,e.clientY])
 const targets=[
 ['C03',70,130,797,808,52,155],['S02',0,8,210,646,176,240],['S02',65,128,0,20,0,256],['S02',0,9,911,1032,179,240],['S02',106,226,1226,1235,177,240],['S06',384,403,525,529,105,115],['G03',155,218,695,732,20,88],['H03',307,510,540,556,1,220],['H03',290,314,635,810,210,220],['B13',310,497.5,1220,1234,0,101],
 ['M03',12,38,330,347,92,131],['M02',12,62,274,375,65,94],['M01',6,68,212,(620+northDelta),85,88.5],['M05',8,110,239,276,9,84],['M04',8,66,276,386,10,68],['M06',7,69,386,446,9,86],['M08',8,108,446,495,9,85],['M07',7,115,(620+northDelta),(679+northDelta),8,86],['M09',0,34,374,493,146,269],['M10',115,290,(585+northDelta),(679+northDelta),0,269],['M11',7,68,496,557,10,162],['M13',212,275,323,458,0,89],['M12',182,303,293,488,90,94],['M14',0,54,111.1,212.2,0,269],['M15',0,31,383,493,90,146],
-['B02',404,497.5,1180,1208,214,223],['B03',309,497.5,1150,1235,-3,1],['B04',378,408,1234,1241,89,156],['B05',478.5,498.5,1151,1216,32,166],['B06',300.5,316,1052,1111,54,117],['B07',315.5,369.5,1063,1099,8,48],['B06',309,330,1052,1110,118,269],['B10',470,491,1072+lavY,1096+lavY,99,109],['B09',448,498,1045+lavY,1116+lavY,27,88],['B11',471,498,1045+lavY,1116+lavY,110,192],['B12',b12Left,498+bathX,963+bathY,1034+bathY,0,269],['B12',486,499,1128,1148,80,147],
+['B02',404,497.5,1180,1208,214,223],['B03',309,497.5,1150,1235,-3,1],['B04',311.25,496,1234.9,1245.1,99.9,130.1],['B05',478.5,498.5,1151,1216,32,166],['B06',300.5,316,1052,1111,54,117],['B07',315.5,369.5,1063,1099,8,48],['B06',309,330,1052,1110,118,269],['B10',470,491,1072+lavY,1096+lavY,99,109],['B09',448,498,1045+lavY,1116+lavY,27,88],['B11',471,498,1045+lavY,1116+lavY,110,192],['B12',b12Left,498+bathX,963+bathY,1034+bathY,0,269],['B12',486,499,1128,1148,80,147],
 ['C01',0,31,701,741,115,190],['C03',7,130,747,807,17,181],['C04',0,8,746,791,-1.2,2],['C05',230,291,697,734,0,91],['C06',75,100,697,723,16,142],['C07',311,315,636,722,0,207],['S04',383.5,493.5,153,180,211,245],['S01',510,766,164,186,1,263],['S02',839,859,214,482.5,0,260],['S03',587,735,515,528,78,165],['S03',560,760,488,528,18,43],['H01',497,507,714,772,221.5,257.5],['E02',515,855,1153,1235,0,269],['E01',559,830,834,912,50,189],['J01',100,190,824,850,211,245],['J01',232,292,1034.08,1235,0,269],['A01',715,860,-47,134,0,96],['B01',372,497.5,1149,1150,0,208]]
 r.domElement.addEventListener('pointerup',e=>{
  if(top||power||!startPick||Math.hypot(e.clientX-startPick[0],e.clientY-startPick[1])>5)return

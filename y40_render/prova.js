@@ -357,7 +357,7 @@ const specificNames={325:'Çocuk gece ışığı',
  312:'Ayna yanı kapaklı priz',317:'Tuşların yanı kapaklı priz',323:'Koltuk arkası prizi · pencere ile kolon arası',
  78:'Tezgâh ışığı · doğu kolu',79:'Tezgâh ışığı · kuzey kolu',259:'Tezgâh ışığı tuşu',
  82:'Makine ışığı',237:'Çalışma ışığı',307:'Çamaşır makinesi prizi',
- 90:'Ayna ışığı · sol',91:'Ayna ışığı · sağ',311:'Ayna ışığı tuşu',
+ 90:'Ayna ışığı · sol',91:'Ayna ışığı · sağ',310:'Orta',311:'Ayna ışığı tuşu',
  97:'Duvar ışığı · sol',101:'Duvar ışığı · sağ',
  100:'Tavan ışığı tuşu · sol',104:'Tavan ışığı tuşu · sağ',
  228:'Elektrikli süpürge prizi · TV yanı',229:'Elektrikli süpürge prizi · balkon yanı',
@@ -389,7 +389,7 @@ const controls=g=>S.anahtarlar.filter(t=>t.islev!=='kapat'&&t.gruplar.includes(g
 function grouped(){
 return '<main>'+frames.filter(publicFrame).filter(f=>(f.oda===room||room==='Mutfak'&&f.nodes.some(n=>n.id==='322'))&&f.nodes.some(n=>keys[n.id])).map(f=>{
  let list=f.nodes.filter(n=>keys[n.id]),n=list[0],title=({301:'Giriş kapısı yanı',259:'Tezgâh',62:'Kahve rafı',237:'Kapı yanı',82:'Kapı yanı',94:'Kapı yanı',96:'Kapı yanı',67:'Hol kapısı · koltuk tarafı'})[n.id]||n.frame||'Kapı yanı'
- return '<section class="plate"><header>'+title+'<button aria-label="Yakından bak" data-act="near:'+n.id+'">'+glyph('target')+'</button></header><div>'+f.nodes.map(t=>keys[t.id]?'<label for="switch'+t.id+'" class="'+(on(t)?'on':'')+'">'+(on(t)?'●':'○')+'</label>':'<b>• •</b>').join('')+'</div><footer><span class="isimler">'+list.map(t=>button('<i></i>'+label(t),'key:'+t.id,on(t)?'yanik':'').replace('<button ','<button id="switch'+t.id+'" ')).join('')+'</span><small>'+vertical(n)+'</small></footer></section>'
+ return '<section class="plate"><header>'+title+'<button aria-label="Yakından bak" data-act="near:'+n.id+'">'+glyph('target')+'</button></header><div>'+f.nodes.map(t=>keys[t.id]?'<label for="switch'+t.id+'" class="'+(on(t)?'on':'')+'">'+(on(t)?'●':'○')+'</label>':'<b>• •</b>').join('')+'</div><footer><span class="isimler">'+list.map(t=>button('<i></i>'+label(t),'key:'+t.id,on(t)?'yanik':'').replace('<button ','<button id="switch'+t.id+'" ')).join('')+'</span><small>'+vertical(n)+'</small></footer>'+(list.some(t=>t.id==='310')&&state.L4?'<small style="display:block;line-height:1.6">310 · Orta<br>07 · Tavan<br>40 · '+label(ns['40'])+'</small>':'')+'</section>'
 }).join('')+'</main>'
 }
 function counts(name){
@@ -572,6 +572,7 @@ function sight(){
  if(!proposal&&n.durum==='oneri')return false
  const dx=n.x-ox,dy=n.y-oy
  for(const w of P.walls){
+ if(w.id==='K'&&n.id==='40'&&oy<1235)continue
  const h=w.axis==='x',u=((w.a0+w.a1)/2-(h?oy:ox))/(h?dy:dx)
  if(!(u>0&&u<.99999))continue
  const a=h?ox+dx*u:oy+dy*u,z=oz+(n.z-oz)*u
@@ -696,8 +697,8 @@ function overlay(){
  ctx.restore()
  if(!n.grup||groups[n.grup]?.tetik!=="kapak")hits.push({x,y,n,...area});if(area&&(!just&&!only||hover||pinned))continue;if(near||intro&&hover!==n&&!just||n===selected||itemOf(hover)||pinned)continue
  if(only&&n.id==='62'||n.grup==='KLED'&&only)continue
- if(k<1&&d>55&&['73','74','75','77'].includes(n.id)||notes[n.id]||just||only||hover===n||groups[n.grup]?.tetik==="kapak"&&k>0&&d<180||selected&&n!==selected&&groupFor(n).some(g=>groupFor(selected).includes(g))||Math.abs(cam.position.y-65)<.01&&d<120&&Math.hypot(x-W/2,y-H/2)<H*.16||!k&&['ALT','KLED'].includes(n.grup)){
- let str=(notes[n.id]?notes[n.id].isaret+' · ':'')+label(n)+(numbers?'  '+n.id:'')+(Math.abs(cam.position.y-65)<.01&&!n.grup?(Math.hypot(n.x+cam.position.x,n.y+cam.position.z,n.z-50)<=65?' ✓':' · uzak'):'')+(groups[n.grup]?.tetik==='kapak'?' · kapak açılınca yanar':''),w=ctx.measureText(str).width+18,bx=Math.max(!mob&&!desk.classList.contains('fold')?308:4,Math.min(W-w-4,x-w/2)),by=y-43-(t?Math.min(30,s):0)-(Math.abs(cam.position.y-65)<.01?84:0)
+ if(pulse?.id==='310'&&n.grup==='L4'||k<1&&d>55&&['73','74','75','77'].includes(n.id)||notes[n.id]||just||only||hover===n||groups[n.grup]?.tetik==="kapak"&&k>0&&d<180||selected&&n!==selected&&groupFor(n).some(g=>groupFor(selected).includes(g))||Math.abs(cam.position.y-65)<.01&&d<120&&Math.hypot(x-W/2,y-H/2)<H*.16||!k&&['ALT','KLED'].includes(n.grup)){
+ let str=(pulse?.id==='310'&&n.grup==='L4'&&!numbers?n.id+' · ':'')+(notes[n.id]?notes[n.id].isaret+' · ':'')+label(n)+(numbers?'  '+n.id:'')+(Math.abs(cam.position.y-65)<.01&&!n.grup?(Math.hypot(n.x+cam.position.x,n.y+cam.position.z,n.z-50)<=65?' ✓':' · uzak'):'')+(groups[n.grup]?.tetik==='kapak'?' · kapak açılınca yanar':''),w=ctx.measureText(str).width+18,bx=Math.max(!mob&&!desk.classList.contains('fold')?308:4,Math.min(W-w-4,x-w/2)),by=y-43-(t?Math.min(30,s):0)-(Math.abs(cam.position.y-65)<.01?84:0)
  const compact=desk.classList.contains('fold'),left=mob&&H>500?6:compact?82:desk.offsetWidth+6,top=cv.getBoundingClientRect().top
  const high=H-(mob&&H>500?desk.offsetHeight:5)-top-32
  bx=Math.max(left,bx);by=Math.max((mob?128:78)-top,by)
@@ -741,7 +742,7 @@ function overlay(){
  ctx.save();ctx.translate(hit.x+21*Math.cos(a),hit.y+21*Math.sin(a));ctx.rotate(a);ctx.fillStyle='#61b9ff';ctx.fillText('→',-6,0);ctx.restore();continue}
  ctx.beginPath();ctx.moveTo(hit.x,hit.y);ctx.lineTo(x,y);ctx.stroke();ctx.beginPath();ctx.arc(x,y,6,0,7);ctx.stroke()
  }ctx.restore()}}
- if(started||hover)labels.forEach(f=>f());if(!near)annotate(hover||pinned);for(let v of Object.values(notes))if(!ns[v.id]&&v.oda===room&&String(v.id).startsWith('i')){let [x,y,z]=project(v.x,v.y,v.hamZ-S.pay);if(z<1){ctx.fillStyle="#ffc473";ctx.beginPath();ctx.arc(x,y,7,0,7);ctx.fill()}}
+ if(started||hover||pulse)labels.forEach(f=>f());if(!near)annotate(hover||pinned);for(let v of Object.values(notes))if(!ns[v.id]&&v.oda===room&&String(v.id).startsWith('i')){let [x,y,z]=project(v.x,v.y,v.hamZ-S.pay);if(z<1){ctx.fillStyle="#ffc473";ctx.beginPath();ctx.arc(x,y,7,0,7);ctx.fill()}}
 }
 // Ortak hol ve kapı eşikleri. Dallar odadan salona doğru sıralı.
 const centerB=id=>{const w=P.walls.find(w=>w.id===id);return (w.a0+w.a1)/2}
@@ -817,13 +818,15 @@ function hinge(g){
  requestAnimationFrame(next)
 }
 function toggle(g){if(groups[g].tetik==='kapak'){lids[g]=!lids[g];state[g]=+lids[g];hinge(g);clearTimeout(auto[g]);if(lids[g])auto[g]=setTimeout(()=>{if(lids[g]){toggle(g);ui()}},6000)}else state[g]=state[g]?0:(dim[g]||100)/100}
+const nisInfo="Banyo orta ışığı + duş nişi LED'i birlikte yanar."
+document.addEventListener('pointerover',e=>{if(e.target.closest('[data-act="key:310"],[for="switch310"]'))msg(nisInfo)})
 function press(id,long=false,card=false){
  if(shutting)return
  intro=false;$('#invite').hidden=true
  const n=ns[id],g=keys[id].gruplar[0],key=Q.keysB[id]
  toggle(g);pulse=n;clearTimeout(flashTimer);flashTimer=setTimeout(()=>{pulse=null;overlay()},1500)
  key.rotation.x=.14;render(true);ui();setTimeout(()=>{key.rotation.x=0;render(true)},140)
- if(card||!hover&&!pinned)msg(label(n)+' · '+(state[g]?'Açık':'Kapalı'))
+ if(id==='310')msg(nisInfo);else if(card||!hover&&!pinned)msg(label(n)+' · '+(state[g]?'Açık':'Kapalı'))
 }
 function lightView(g,n){
  let p=({L0:[448,456],L1:[144,508],L2:[404,594],L3:[259,757],IS:[69,757],L4:[357,973],L5:[246,883],L6:[563,898],L7:[674,39],TVL:[634,335],KLED:[144,237],ALT:[158,390],AY:[348,1041],AP1:[657,984],AP2:[747,984],SF:[636,1010],S1:[450,459],S2:[515,459],M1:[158,485],M2:[164,439],H1:[400,796],H2:[402,795],SLED:[579,421],MLED:[164,476],HLED:[408,786],CG:[162,970],HG:[401,784]})[g]||rooms[n.oda]
@@ -1050,7 +1053,7 @@ cv.onpointerleave=e=>{if(e.pointerType==='mouse'&&(hover||pinned)){hover=pinned=
 cv.onpointerdown=e=>{if(Q.orbit)return;cancelAnimationFrame(anim);window.movingB=false;vx=vy=0;cv.setPointerCapture(e.pointerId);fingers.set(e.pointerId,[e.clientX,e.clientY-cv.getBoundingClientRect().top]);moved=fingers.size>1}
 cv.onpointermove=e=>{if(Q.orbit)return;
  let x=e.clientX,y=e.clientY-cv.getBoundingClientRect().top,f=fingers.get(e.pointerId)
- if(!f){if(e.pointerType!=='mouse'||!started&&!e.movementX&&!e.movementY)return;let n=hit(x,y,e.pointerType==='touch')||tvHover(x,y);if(n!==hover){hover=n;overlay()}return}
+ if(!f){if(e.pointerType!=='mouse'||!started&&!e.movementX&&!e.movementY)return;let n=hit(x,y,e.pointerType==='touch')||tvHover(x,y);if(n!==hover){hover=n;if(n?.id==="310")msg(nisInfo);overlay()}return}
  let dx=x-f[0],dy=y-f[1];if(!moved&&Math.hypot(dx,dy)<=(e.pointerType==='mouse'?3:14))return;if(!moved){moved=true;if(e.pointerType!=='mouse'){fingers.set(e.pointerId,[x,y]);return}}
  fingers.set(e.pointerId,[x,y])
  if(fingers.size===2){

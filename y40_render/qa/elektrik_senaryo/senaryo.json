@@ -6196,6 +6196,37 @@
         "Çocuk"
       ],
       "gerekce": "Resideo ElitePro Series Thermostats Installation Manual 33-00762-01, Selecting Thermostat Location · iç duvar, bitmiş zeminden yaklaşık 1,5 m. 94 tuşu üzerinde."
+    },
+    {
+      "id": "40",
+      "oda": "Banyo",
+      "tur": "Işık",
+      "ad": "Duş nişi LED IP65 SELV 24 V",
+      "x": 403.625,
+      "y": 1245,
+      "z": 130,
+      "yuz": "K/a0",
+      "durum": "yeni",
+      "devre": "AY8",
+      "grup": "L4",
+      "hamZ": 138,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": "D2.a1",
+          "y": "K.a0",
+          "z": null
+        },
+        "kenar2": {
+          "x": "D6.a0"
+        },
+        "kayma": {
+          "x": 0.25,
+          "y": 10,
+          "z": 130
+        }
+      }
     }
   ],
   "gruplar": [
@@ -6237,9 +6268,10 @@
     },
     {
       "id": "L4",
-      "ad": "Banyo tavan ışığı",
+      "ad": "Banyo tavanı + duş nişi LED",
       "armaturler": [
-        "07"
+        "07",
+        "40"
       ],
       "devre": "AY8",
       "tetik": "tus"
