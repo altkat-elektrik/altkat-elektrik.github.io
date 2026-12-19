@@ -389,7 +389,7 @@ const controls=g=>S.anahtarlar.filter(t=>t.islev!=='kapat'&&t.gruplar.includes(g
 function grouped(){
 return '<main>'+frames.filter(publicFrame).filter(f=>(f.oda===room||room==='Mutfak'&&f.nodes.some(n=>n.id==='322'))&&f.nodes.some(n=>keys[n.id])).map(f=>{
  let list=f.nodes.filter(n=>keys[n.id]),n=list[0],title=({301:'Giriş kapısı yanı',259:'Tezgâh',62:'Kahve rafı',237:'Kapı yanı',82:'Kapı yanı',94:'Kapı yanı',96:'Kapı yanı',67:'Hol kapısı · koltuk tarafı'})[n.id]||n.frame||'Kapı yanı'
- return '<section class="plate"><header>'+title+'<button aria-label="Yakından bak" data-act="near:'+n.id+'">'+glyph('target')+'</button></header><div>'+f.nodes.map(t=>keys[t.id]?'<label for="switch'+t.id+'" class="'+(on(t)?'on':'')+'">'+(on(t)?'●':'○')+'</label>':'<b>• •</b>').join('')+'</div><footer><span class="isimler">'+list.map(t=>button('<i></i>'+label(t),'key:'+t.id,on(t)?'yanik':'').replace('<button ','<button id="switch'+t.id+'" ')).join('')+'</span><small>'+vertical(n)+'</small></footer>'+(list.some(t=>t.id==='310')&&state.L4?'<small style="display:block;line-height:1.6">310 · Orta<br>07 · Tavan<br>40 · '+label(ns['40'])+'</small>':'')+'</section>'
+ return '<section class="plate"><header>'+title+'<button aria-label="Yakından bak" data-act="near:'+n.id+'">'+glyph('target')+'</button></header><div>'+f.nodes.map(t=>keys[t.id]?'<label for="switch'+t.id+'" class="'+(on(t)?'on':'')+'">'+(on(t)?'●':'○')+'</label>':'<b>• •</b>').join('')+'</div><footer><span class="isimler">'+list.map(t=>button('<i></i>'+label(t),'key:'+t.id,on(t)?'yanik':'').replace('<button ','<button id="switch'+t.id+'" ')).join('')+'</span><small>'+vertical(n)+'</small></footer>'+(list.some(t=>t.id==='310')&&state.L4?'<small style="display:block;line-height:1.6">310 · Orta<br>07 · Tavan<br>40 · '+label(ns['40'])+(ns['41']?'<br>41 · '+label(ns['41']):'')+'</small>':'')+'</section>'
 }).join('')+'</main>'
 }
 function counts(name){
@@ -818,7 +818,7 @@ function hinge(g){
  requestAnimationFrame(next)
 }
 function toggle(g){if(groups[g].tetik==='kapak'){lids[g]=!lids[g];state[g]=+lids[g];hinge(g);clearTimeout(auto[g]);if(lids[g])auto[g]=setTimeout(()=>{if(lids[g]){toggle(g);ui()}},6000)}else state[g]=state[g]?0:(dim[g]||100)/100}
-const nisInfo="Banyo orta ışığı + duş nişi LED'i birlikte yanar."
+const nisInfo="Banyo orta ışığı, duş nişi ve WC nişi LED'leri birlikte yanar."
 document.addEventListener('pointerover',e=>{if(e.target.closest('[data-act="key:310"],[for="switch310"]'))msg(nisInfo)})
 function press(id,long=false,card=false){
  if(shutting)return

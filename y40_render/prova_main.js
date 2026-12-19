@@ -665,7 +665,7 @@ panel('banyo',new T.PlaneGeometry(65,75),(481.5+bathX),(1080+lavY),148,pi/2,0xaa
 const mirrorX=D2.a1+P.siva+5, mirrorY=D2.ops[0].park[0]+41.7
 box([mirrorX,mirrorX+.65,mirrorY-41.4,mirrorY+41.4,3.6,206.4],mat(0x856947))
 panel('hol',new T.PlaneGeometry(81,201),mirrorX+.72,mirrorY,105,-pi/2,0xb8b5aa)
-panel('salon',new T.PlaneGeometry(144,82),660,520.55,121.5,0,0x464849)
+panel('salon',new T.PlaneGeometry(144,82),660,520.55,110,0,0x464849)
 // 13.12 · Y40
 const bronze=mat(0x916e43,null,.34,.7),ash=mat(0xa58360),ceramic=mat(0xfffbf4,null,.26),warm=new T.MeshBasicMaterial({color:new T.Color(3.8,2.07,.85),toneMapped:false})
 const foliage=[0x566333,0x73814e,0x94a16a].map(c=>{let m=mat(c);m.side=T.DoubleSide;return m})
@@ -689,8 +689,8 @@ const lights={
 
 function lit(k,...a){let l=light(...a);l.userData.nominal=l.intensity;lights[k][2].push(l);return l}
 
-lights.TVL[1].name="TVL";box([605,715,525.7,526.4,150,151],lights.TVL[1])
-for(let a of [628,692])lit('TVL',a,521,155,720,98)
+lights.TVL[1].name="TVL";box([605,715,525.7,526.4,138.5,139.5],lights.TVL[1])
+for(let a of [628,692])lit('TVL',a,521,143.5,720,98)
 lit('SP',813,392,244,1580,245)
 const fixturesB=new T.Group();roof.add(fixturesB)
 function lamp(x,y,z,radius=17){cylinder(x,y,z-4,radius,4,bronze,fixturesB);cylinder(x,y,z-5,radius-1,1.7,x===658?lights.L0[1]:warm,fixturesB)}
@@ -1228,8 +1228,9 @@ qaTag='Rezervuar';box([(300.5+westX),(315.5+westX),1052,1110,0,115],tile,true)
 box([(314.24+westX),(315.54+westX),1068.7,1093.3,91.8,108.2],steel)
 for(let [y,r] of [[1076,3.6],[1087,2.6]]){rod([(315.54+westX),y,100],[(315.61+westX),y,100],r,r,black);rod([(315.61+westX),y,100],[(315.67+westX),y,100],r-.18,r-.18,chrome)}
 glb('klozet_asma',[(315.5+westX),(369.5+westX),1062.75,1099.25,8,43],-pi/2)
-qaTag='Klozet dolabı';cabinet([(309+westX),(328+westX),1052,1110,118,269],2,'w',sage,2)
-box([(300.5+westX),(318+westX),1052,1110,115,118],oak)
+qaTag='Klozet dolabı';cabinet([(309+westX),(328+westX),1052,1110,148,269],2,'w',sage,2)
+box([(300.5+westX),(328+westX),1052,1110,115,118],oak)
+box([(310.5+westX),(328.5+westX),1053,1109,147.3,148],white);box([(328+westX),(328.6+westX),1052,1110,145.5,148],oak)
 qaTag='';rod([(315.5+westX),1057,70],[(320.5+westX),1057,70],2.5,1.4,chrome)
 cylinder(359,1123,0,9,25,ceramic);cylinder(359,1123,25,9.2,.6,bronze);cylinder(359,1123,25.6,9.2,1.3,ash)
 box([366,370,1120,1126,1,2],steel)

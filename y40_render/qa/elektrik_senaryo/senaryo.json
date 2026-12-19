@@ -3120,14 +3120,14 @@
       "ad": "TV arka ışığı",
       "x": 660,
       "y": 526,
-      "z": 150,
+      "z": 138.5,
       "yuz": "M_G/a0",
       "durum": "var",
       "eskiYer": null,
       "gerekce": "Sahnedeki TV arka ışığı konumu korunur",
       "devre": "AY1",
       "grup": "TVL",
-      "hamZ": 158,
+      "hamZ": 146.5,
       "secenek": "AB",
       "bag": {
         "tur": "kenar",
@@ -3139,7 +3139,7 @@
         "kayma": {
           "x": 660,
           "y": 526,
-          "z": 150
+          "z": 138.5
         }
       },
       "metre": 1.1
@@ -6227,6 +6227,36 @@
           "z": 130
         }
       }
+    },
+    {
+      "id": "41",
+      "oda": "Banyo",
+      "tur": "Işık",
+      "ad": "WC nişi LED IP44 SELV 24 V",
+      "x": 310.25,
+      "y": 1081,
+      "z": 145,
+      "yuz": "D2/a1",
+      "durum": "yeni",
+      "eskiYer": null,
+      "gerekce": "Klozet üstü açık niş, dolap altında gizli LED",
+      "devre": "AY8",
+      "grup": "L4",
+      "hamZ": 153,
+      "secenek": "AB",
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": "D2.a1",
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 2,
+          "y": 1081,
+          "z": 145
+        }
+      }
     }
   ],
   "gruplar": [
@@ -6268,10 +6298,11 @@
     },
     {
       "id": "L4",
-      "ad": "Banyo tavanı + duş nişi LED",
+      "ad": "Banyo tavanı + duş nişi + WC nişi LED",
       "armaturler": [
         "07",
-        "40"
+        "40",
+        "41"
       ],
       "devre": "AY8",
       "tetik": "tus"
