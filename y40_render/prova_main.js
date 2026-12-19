@@ -796,8 +796,8 @@ qaTag='';// S03. Ayrı duvar geçişleri, güç grubu ve alçak gerilim terminal
 const tvFace=new T.Group(),tvService=new T.Group();furn.add(tvFace);scene.add(tvService)
 tvFace.attach(reflectors.find(o=>o.name==='salon'))
 qaTag='TV';root=tvFace
-box([587.455,732.545,520.7,523.27,79.93,163.07],panelGlass,false,.38)
-box([654,666,520.6,521,79.54,80],black,false,.1)
+box([587.455,732.545,520.7,523.27,68.43,151.57],panelGlass,false,.38)
+box([654,666,520.6,521,68.04,68.5],black,false,.1)
 root=furn
 box([634,674,523.27,528,108,110],black)
 for(let x of [640,670])box([x-1,x+1,523.3,527,95,108],steel)
