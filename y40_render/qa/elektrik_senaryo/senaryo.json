@@ -6235,14 +6235,14 @@
       "ad": "WC nişi LED IP44 SELV 24 V",
       "x": 310.25,
       "y": 1081,
-      "z": 145,
+      "z": 150,
       "yuz": "D2/a1",
       "durum": "yeni",
       "eskiYer": null,
-      "gerekce": "Klozet üstü açık niş, dolap altında gizli LED",
+      "gerekce": "Besleme dolabın içinde; LED niş tavanında ön kenardan geride, görünmez",
       "devre": "AY8",
       "grup": "L4",
-      "hamZ": 153,
+      "hamZ": 158,
       "secenek": "AB",
       "bag": {
         "tur": "kenar",
@@ -6254,7 +6254,7 @@
         "kayma": {
           "x": 2,
           "y": 1081,
-          "z": 145
+          "z": 150
         }
       }
     }
