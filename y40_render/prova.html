@@ -13,7 +13,7 @@ if(['a','b'].includes(styleChoice)){
  const skin=document.createElement('link')
  skin.rel='stylesheet';skin.href='panel_'+styleChoice+'.css';document.currentScript.after(skin)
 }
-</script><script src="prova_bag.js?v=16"></script><script src="prova.js?v=16"></script><div id="notice">Işık provası hazırlanıyor…</div><script>
+</script><script src="prova_bag.js?v=17"></script><script src="prova.js?v=17"></script><div id="notice">Işık provası hazırlanıyor…</div><script>
 function failB(e){tani('ACILAMADI '+(e?.stack||e));document.querySelector('iframe')?.remove();notice.textContent='Işık provası açılamadı · Senaryoyu ve çizim desteğini kontrol edin. ';let a=document.createElement('button');a.textContent='Geri dön';a.onclick=()=>location.href='./';notice.append(a)}
 ;(async()=>{
 let raw=await (await fetch('qa/elektrik_senaryo/senaryo.json',{cache:'no-store'})).text(),s=JSON.parse(raw)
@@ -23,6 +23,6 @@ else{let z=2166136261;for(let i=0;i<raw.length;i++)z=Math.imul(z^raw.charCodeAt(
 if(!['noktalar','gruplar','anahtarlar','devreler','cizgiler'].every(k=>Array.isArray(s[k]))||s.noktalar.filter(n=>n.durum!=='kalktı').some(n=>!n.id||![n.x,n.y,n.z,n.hamZ].every(Number.isFinite)))throw Error('Senaryo biçimi doğrulanamadı')
 let ids=new Set(s.noktalar.filter(n=>n.durum!=='kalktı').map(n=>n.id))
 if(!s.spotSirasi||Object.values(s.spotSirasi).flat().some(i=>!ids.has(i))||!s.gruplar.every(g=>g.armaturler.every(i=>ids.has(i)))||!s.anahtarlar.every(t=>ids.has(t.id)&&t.gruplar.every(i=>s.gruplar.some(g=>g.id===i))))throw Error('Senaryo denetlenmeli')
-let f=document.createElement('iframe');f.src='prova_sahne.html?v=16';f.addEventListener('load',()=>{f.contentWindow.addEventListener('error',e=>tani('SAHNE '+(e.message||e.target?.src||'')),true);f.contentDocument.querySelectorAll('canvas').forEach(c=>c.addEventListener('webglcontextlost',()=>tani('WEBGL KAYBOLDU')))});f.onload=()=>{let d=f.contentDocument,j=d.createElement('script');j.src='prova_motor.bundle.js?v=16';d.body.append(j)};document.body.prepend(f)
+let f=document.createElement('iframe');f.src='prova_sahne.html?v=17';f.addEventListener('load',()=>{f.contentWindow.addEventListener('error',e=>tani('SAHNE '+(e.message||e.target?.src||'')),true);f.contentDocument.querySelectorAll('canvas').forEach(c=>c.addEventListener('webglcontextlost',()=>tani('WEBGL KAYBOLDU')))});f.onload=()=>{let d=f.contentDocument,j=d.createElement('script');j.src='prova_motor.bundle.js?v=17';d.body.append(j)};document.body.prepend(f)
 })().catch(failB)
 </script></body></html>

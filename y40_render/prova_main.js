@@ -1056,7 +1056,8 @@ root=tvCover;plant(647,400,42,.78);root=furn;plant(79,640+northDelta,89,1);plant
 // Gardıroplar
 const childCloset=new T.Group();furn.add(childCloset)
 const slidesY40=[]
-function wardrobe(name,face,start,end,front,depth,z,h,count,base=furn){
+const doorMirror=mat(0xd2cbbd,null,.04,1)
+function wardrobe(name,face,start,end,front,depth,z,h,count,base=furn,faces=[]){
  // Kapalı cephelerin arkasındaki rafları ilk harekette bir kez hazırla.
  const inside=new T.Group(),contents=[]
  base.add(inside)
@@ -1073,10 +1074,14 @@ function wardrobe(name,face,start,end,front,depth,z,h,count,base=furn){
   inside.visible=v>0
  }
  const child=face==='e',wash=face==='n',parent=face==='s',w=end-start
- const thick=wash?1:1.6,gap=wash?1.4:1.3,d=2*thick+gap+.8,back=depth-.8
+ const thick=wash?1.8:2.2,gap=1.2,d=2*thick+gap+.8,back=depth-.8
  const leaf=(w-.4+2.4*(count-1))/count,pitch=leaf-2.4
  const rect=(l,r,a,b,t,u)=>child?[front+a,front+b,start+l,start+r,t,u]:[start+l,start+r,...(wash?[front-b,front-a]:[front+a,front+b]),t,u]
  function panel(l,r,a,b,t,u,m,g=base,rad=.08){box(rect(l,r,a,b,t,u),m,false,rad,g)}
+ // Sürgü aynası: bronz tonlu gerçek yansıma, kapakla birlikte kayar.
+ // Elektrikçi sahnesinde ayna sabit parlak yüzey; gerçek yansıma büyük panelde.
+ function mirror(g,l,r,a,t,u){panel(l,r,a-.05,a,t,u,doorMirror,g,0)}
+
  for(const edge of [0,w-.12])panel(edge,edge+.12,0,d,z,h,sage,base,.025)
  block(rect(0,w,0,depth,z,h))
  const low=parent?-48:0
@@ -1084,6 +1089,7 @@ function wardrobe(name,face,start,end,front,depth,z,h,count,base=furn){
  panel(low,low+1.6,d,back,z,h,sage)
  panel(w-1.6,w,d,back,z,h,sage)
  for(let k of [z,h-1.6])panel(low+1.6,w-1.6,d,back,k,k+1.6,oak)
+ // Alt ve üst ray: kapaklar yere değmeden üst raydan asılı kayar.
  for(let k of [z+.24,h-.59])for(let t of [0,thick+gap])panel(.3,w-.3,t+.2,t+thick-.2,k,k+.35,dark)
  if(parent){
   block([515,563,1153,1235,0,255])
@@ -1091,48 +1097,71 @@ function wardrobe(name,face,start,end,front,depth,z,h,count,base=furn){
   box([515,563,1153,1235,255,269],sage,false,.12,base)
  }
  for(let i=0;i<count;i++){
-  let l=.2+pitch*i,r=l+leaf,t=i%2?0:thick+gap
+  let l=.2+pitch*i,r=l+leaf,t=i%2?0:thick+gap,kind=faces[i]||'lake'
   let pivot=new T.Group();base.add(pivot)
   let axis=child?'z':'x',travel=child?(i===1?pitch:0):(i===0?-(count===3?pitch-2.8:pitch):0)
   const item={name,reveal,pivot,axis,travel,range:rect(l,r,t,t+thick,z+.6,h-.6)}
   slidesY40.push(item)
   ;(lidsB[name]??=[]).push(item)
-  panel(l,r,t+.09,t+thick,z+.6,h-.6,sage,pivot,.13)
-  let handle=i===0?r-5:l+3.8
-  panel(handle,handle+1.2,t+.02,t+.09,z+.63,h-.63,bronze,pivot,.03)
-  panel(handle+.27,handle+.94,t,t+.02,z+.76,h-.76,dark,pivot,0)
+  // İnce bronz alüminyum çerçeve; yan profiller tam boy tutamak.
+  const side=wash?2:2.6,rail=wash?2.4:3.2,lo=z+.6,hi=h-.6
+  for(const [x0,x1] of [[l,l+side],[r-side,r]])panel(x0,x1,t-.12,t+thick,lo,hi,bronze,pivot,.25)
+  for(const [z0,z1] of [[lo,lo+rail],[hi-rail,hi]])panel(l+side,r-side,t-.06,t+thick,z0,z1,bronze,pivot,.12)
+  panel(l+side,r-side,t+.5,t+thick,lo+rail,hi-rail,kind==='ayna'?dark:sage,pivot,.02)
+  if(kind==='ayna')mirror(pivot,l+side,r-side,t+.45,lo+rail,hi-rail)
+  if(kind==='boy'){
+   // Çocuk kapağı: her kıza bir boy aynası, çocuk ve genç boyuna göre +30–200.
+   const m0=(l+r)/2-22,m1=m0+44
+   for(const [x0,x1] of [[m0-1.6,m0],[m1,m1+1.6]])panel(x0,x1,t-.08,t+.5,30,200,bronze,pivot,.2)
+   for(const [z0,z1] of [[28.4,30],[200,201.6]])panel(m0-1.6,m1+1.6,t-.08,t+.5,z0,z1,bronze,pivot,.2)
+   mirror(pivot,m0,m1,t+.3,30,200)
+  }
   let a=i*w/count+2,b=(i+1)*w/count-2
   if(i)panel(a-2.8,a-1.2,d,back,z+1.6,h-1.6,oak)
-  if((wash&&z&&i===0)||(child&&i===1)||(parent&&i===0)){
-   const mid=wash?72:child?1150-start:91,dep=wash?6.5:8,Z=wash?202:252
-   panel(mid-2,mid+2,dep-.55,dep+.55,Z-.5,Z+.5,white)
-   panel(mid-1,mid+1,dep-.56,dep+.56,Z+.5,h-1.6,nickel)
-  }
   contents.push(()=>{
-  function shelf(l,r,a,b,t,u,m,g=inside,rad=.08){panel(l,r,a,b,t,u,m,inside,rad)}
-  if(!wash){
-   shelf(parent&&!i?low+1.6:a,b,d,back,z+48,z+49.6,oak)
-   shelf(parent&&!i?low+1.6:a,b,d,back,h-48,h-46.4,oak)
-   const mid=(d+back)/2
-   shelf(a,b,mid,mid+2,h-62,h-60,nickel)
-   for(let j=0;j<8;j++){
-    let x=a+6+j*5
-    shelf(x,x+.65,mid+.6,mid+1.2,h-70,h-62,bronze)
-    shelf(x-1.6,x+2,mid-18,mid+18,h-158+j%3*6,h-70,[linen,cloth,weave,white][j%4],base,1.2)
-   }
-  }else shelf(a,b,d,back,z+38,z+39.6,oak)
-  for(let level of (wash?[z+1.6,z+39.6]:[z+1.6,h-46.4]))for(let j=0;j<3;j++){
-   let v=level+j*5.2
-   shelf(a+4,Math.min(b-2,a+38),d+3,back-2,v,v+5,[linen,weave,cloth][j],base,1.3)
+  function shelf(l,r,a,b,t,u,m,rad=.08){panel(l,r,a,b,t,u,m,inside,rad)}
+  const mid=(d+back)/2
+  function boardAt(x0,x1,k){shelf(x0,x1,d,back,k,k+1.8,oak)}
+  function hang(x0,x1,k,len){
+   shelf(x0,x1,mid-.6,mid+.6,k,k+2,nickel,.6)
+   for(let x=x0+4;x<x1-3;x+=4.6)shelf(x-1.4,x+1.6,mid-(wash?10:child?19:21),mid+(wash?10:child?19:21),k-len+((x*7)%5),k-2,[linen,cloth,weave,white][Math.round(x)%4],1.1)
+  }
+  function stacks(x0,x1,k,n=3){for(let x=x0+2;x+28<=x1;x+=31)for(let j=0;j<n;j++)shelf(x,x+28,d+3,Math.min(back-2,d+3+(wash?24:34)),k+1.8+j*5.4,k+6.8+j*5.4,[linen,weave,cloth][j%3],1.3)}
+  function drawers(x0,x1,k0,k1,n){
+   const step=(k1-k0)/n
+   for(let j=0;j<n;j++){const q=k0+j*step;shelf(x0+.4,x1-.4,d+1.2,d+3,q+.4,q+step-.4,sage,.25);shelf((x0+x1)/2-9,(x0+x1)/2+9,d+.6,d+1.2,q+step-5,q+step-4,bronze,.2)}
+  }
+  function divide(x){shelf(x-.9,x+.9,d,back,z+1.6,h-1.6,oak)}
+  if(parent){
+   if(i===0){const x0=low+1.6;boardAt(x0,b,212);hang(x0,b,200,118);boardAt(x0,b,14);boardAt(x0,b,32)}
+   else if(i===1){boardAt(a,b,212);hang(a,b,200,82);hang(a,b,104,74)}
+   else{boardAt(a,b,212);drawers(a,b,z+1.6,86,4);for(const k of [86,118,150,182])boardAt(a,b,k);for(const k of [118,150,182])stacks(a,b,k)}
+  }else if(child){
+   // Her kıza aynı düzen: yarısı çift askı (çocukken alt askı +100, gençken üst askı +190), yarısı çekmece ve raf.
+   const c=(a+b)/2,hangSide=i===0?[a,c-1]:[c+1,b],shelfSide=i===0?[c+1,b]:[a,c-1]
+   divide(c);boardAt(a,b,210)
+   hang(...hangSide,190,72);hang(...hangSide,100,62)
+   drawers(...shelfSide,z+1.6,60,3)
+   for(const k of [60,95,130,165])boardAt(...shelfSide,k)
+   for(const k of [95,130,165])stacks(...shelfSide,k,2)
+  }else if(z){
+   for(const k of [128,168])boardAt(a,b,k)
+   for(const k of [z+1.6,128,168])stacks(a,b,k)
+  }else if(i===0){
+   for(const k of [30,60])boardAt(a,b,k)
+   for(const k of [z+1.6,30,60])for(let x=a+3;x<b-5;x+=7.5)shelf(x,x+5.5,d+4,d+11,k+1.8,k+(x%3?20:24),[white,linen,sage][Math.round(x)%3],.8)
+  }else{
+   // Kirli çamaşır için iki çekme sepet.
+   for(const [q0,q1] of [[z+3,42],[46,86]]){shelf(a+1,b-1,d+1.2,back-2,q0,q1,weave,1.5);shelf((a+b)/2-7,(a+b)/2+7,d+.6,d+1.2,q1-7,q1-5.5,bronze,.2)}
   }
   })
  }
 }
 qaTag='Çocuk gardırop';
-wardrobe('Çocuk gardırop','e',1034.08,1235,232,60,0,255,2,childCloset)
+wardrobe('Çocuk gardırop','e',1034.08,1235,232,60,0,255,2,childCloset,['boy','boy'])
 box([232,292,1034.08,1235,255,269],sage)
 qaTag='Gardırop';
-wardrobe('Gardırop','s',563,854,1160.5,74.5,0,255,3)
+wardrobe('Gardırop','s',563,854,1160.5,74.5,0,255,3,furn,['lake','ayna','lake'])
 box([563,854,1160.5,1235,255,269],sage)
 // Balkon
 qaTag='Balkon köşe';for(let b of [[715,853,75,133],[801,864,-47,75]]){box([...b,0,31],oak,true,2);box([...b,31,44],cloth,false,5)}
@@ -1167,12 +1196,12 @@ root=furn
 for(let z of [1,90])for(let i=0;i<42;i+=5)box([32.7,33,(699+laundryY)+i,(702+laundryY)+i,z,z+.32],nickel)
 for(let y of [(699+laundryY),(742+laundryY)])for(let i=0;i<88;i+=5)box([32.7,33,y,y+.3,i,i+3],nickel)
 qaTag='';for(let i=0;i<6;i++){let x=162+i*20;box([x-1,x+1,(800+machineY),(807+machineY),157,159],bronze);sphere(x,(800+machineY),158,2,2,2,oak)}
-qaTag='Çamaşır dolabı';wardrobe('Çamaşır dolabı','n',116,229,728+laundryY,31,0,90,2)
-wardrobe('Çamaşır dolabı','n',116,291,728+laundryY,31,90,209,2)
-box([291.05,291.95,(697+laundryY),(730+laundryY),0,209],sage,true)
+qaTag='Çamaşır dolabı';wardrobe('Çamaşır dolabı','n',116,229,732+laundryY,35,0,90,2)
+wardrobe('Çamaşır dolabı','n',116,291,732+laundryY,35,90,209,3,furn,['lake','ayna','lake'])
+box([291.05,291.95,(697+laundryY),(734+laundryY),0,209],sage,true)
 
 
-box([231,291,(697+laundryY),(698+laundryY),0,90],oak);box([230,231,(697+laundryY),(730+laundryY),0,90],sage)
+box([231,291,(697+laundryY),(698+laundryY),0,90],oak);box([230,231,(697+laundryY),(734+laundryY),0,90],sage)
 qaTag='Dikey süpürge';// V15 · duvar yuvasından taşınan 25 × 26 × 126 cm zarf
 const violet=mat(0x59407e,null,.34,.28),copper=mat(0xb78748,null,.28,.62),gun=mat(0x47484c,null,.32,.42)
 const can=mat(0xb9d0cc,null,.12,.16);Object.assign(can,{transparent:true,opacity:.36,depthWrite:false})
