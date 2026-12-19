@@ -2654,7 +2654,7 @@
       "ad": "Okuma",
       "x": 599.6,
       "y": 835,
-      "z": 62,
+      "z": 67,
       "yuz": "M_K/a1",
       "durum": "taşındı",
       "eskiYer": {
@@ -2665,7 +2665,7 @@
       },
       "gerekce": "Gezi 1",
       "devre": "AY7",
-      "hamZ": 70,
+      "hamZ": 75,
       "secenek": "AB",
       "frame": "Sol yatak",
       "unit": 1,
@@ -2680,7 +2680,7 @@
         "kayma": {
           "x": 599.6,
           "y": 835,
-          "z": 62
+          "z": 67
         }
       }
     },
@@ -2691,7 +2691,7 @@
       "ad": "Orta",
       "x": 599.6,
       "y": 835,
-      "z": 62,
+      "z": 67,
       "yuz": "M_K/a1",
       "durum": "taşındı",
       "eskiYer": {
@@ -2702,7 +2702,7 @@
       },
       "gerekce": "Gezi 1",
       "devre": "AY8",
-      "hamZ": 70,
+      "hamZ": 75,
       "secenek": "AB",
       "frame": "Sol yatak",
       "unit": 1,
@@ -2717,7 +2717,7 @@
         "kayma": {
           "x": 599.6,
           "y": 835,
-          "z": 62
+          "z": 67
         }
       }
     },
@@ -2779,7 +2779,7 @@
       "ad": "Okuma",
       "x": 806.9,
       "y": 835,
-      "z": 62,
+      "z": 67,
       "yuz": "M_K/a1",
       "durum": "taşındı",
       "eskiYer": {
@@ -2790,7 +2790,7 @@
       },
       "gerekce": "Gezi 1",
       "devre": "AY8",
-      "hamZ": 70,
+      "hamZ": 75,
       "secenek": "AB",
       "frame": "Sağ yatak",
       "unit": 0,
@@ -2805,7 +2805,7 @@
         "kayma": {
           "x": 806.9,
           "y": 835,
-          "z": 62
+          "z": 67
         }
       }
     },
@@ -2816,7 +2816,7 @@
       "ad": "Orta",
       "x": 806.9,
       "y": 835,
-      "z": 62,
+      "z": 67,
       "yuz": "M_K/a1",
       "durum": "taşındı",
       "eskiYer": {
@@ -2827,7 +2827,7 @@
       },
       "gerekce": "Gezi 1",
       "devre": "AY8",
-      "hamZ": 70,
+      "hamZ": 75,
       "secenek": "AB",
       "frame": "Sağ yatak",
       "unit": 0,
@@ -2842,7 +2842,7 @@
         "kayma": {
           "x": 806.9,
           "y": 835,
-          "z": 62
+          "z": 67
         }
       }
     },
@@ -5709,8 +5709,8 @@
       "devre": null,
       "x": 592.5,
       "y": 835,
-      "z": 62,
-      "hamZ": 70,
+      "z": 67,
+      "hamZ": 75,
       "ad": "Komodin",
       "yuz": "M_K/a1",
       "gerekce": "Gezi 1",
@@ -5727,7 +5727,7 @@
         "kayma": {
           "x": 592.5,
           "y": 835,
-          "z": 62
+          "z": 67
         }
       }
     },
@@ -5739,8 +5739,8 @@
       "devre": null,
       "x": 814,
       "y": 835,
-      "z": 62,
-      "hamZ": 70,
+      "z": 67,
+      "hamZ": 75,
       "ad": "Komodin",
       "yuz": "M_K/a1",
       "gerekce": "Gezi 1",
@@ -5757,7 +5757,7 @@
         "kayma": {
           "x": 814,
           "y": 835,
-          "z": 62
+          "z": 67
         }
       }
     },
