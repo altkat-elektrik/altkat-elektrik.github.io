@@ -2150,7 +2150,7 @@
       "id": "82",
       "oda": "Çamaşır",
       "tur": "Anahtar",
-      "ad": "Çamaşır makine",
+      "ad": "Çamaşır tavan",
       "x": 268,
       "y": 817.75,
       "z": 110,
@@ -4399,9 +4399,9 @@
       "y": 817.75,
       "z": 110,
       "yuz": "D4/a0",
-      "durum": "yeni",
+      "durum": "kalktı",
       "eskiYer": null,
-      "gerekce": "Aynı çerçevede bağımsız tuş",
+      "gerekce": "Usta+Kaan 20.12: tek tavan lambası, tek tuş",
       "devre": "AY6",
       "hamZ": 118,
       "secenek": "AB",
@@ -6099,16 +6099,13 @@
         "tur": "kenar",
         "kenar1": {
           "x": null,
-          "y": "D3.a1",
+          "y": null,
           "z": null
         },
         "kayma": {
           "x": 44,
-          "y": 1.5,
+          "y": 706.75,
           "z": 110
-        },
-        "kenar2": {
-          "y": null
         }
       },
       "id": "330",
@@ -6137,16 +6134,13 @@
         "tur": "kenar",
         "kenar1": {
           "x": null,
-          "y": "D3.a1",
+          "y": null,
           "z": null
         },
         "kayma": {
           "x": 54,
-          "y": 1.5,
+          "y": 706.75,
           "z": 110
-        },
-        "kenar2": {
-          "y": null
         }
       },
       "id": "331",
@@ -6172,16 +6166,13 @@
         "tur": "kenar",
         "kenar1": {
           "x": null,
-          "y": "D3.a1",
+          "y": null,
           "z": null
         },
         "kayma": {
           "x": 64,
-          "y": 1.5,
+          "y": 706.75,
           "z": 110
-        },
-        "kenar2": {
-          "y": null
         }
       },
       "id": "332",
@@ -6338,18 +6329,11 @@
     },
     {
       "id": "L3",
-      "ad": "Makine",
+      "ad": "Tavan ışığı",
       "armaturler": [
         "05"
       ],
       "devre": "AY4",
-      "tetik": "tus"
-    },
-    {
-      "id": "IS",
-      "ad": "Çalışma",
-      "armaturler": [],
-      "devre": "AY6",
       "tetik": "tus"
     },
     {
@@ -6638,7 +6622,7 @@
     {
       "id": "82",
       "cerceve": "Çamaşır268,807",
-      "tus": 2,
+      "tus": 1,
       "gruplar": [
         "L3"
       ],
@@ -6718,17 +6702,6 @@
       "tus": 2,
       "gruplar": [
         "L7"
-      ],
-      "tip": "darbe",
-      "islev": "toggle",
-      "uzun": null
-    },
-    {
-      "id": "237",
-      "cerceve": "Çamaşır268,807",
-      "tus": 1,
-      "gruplar": [
-        "IS"
       ],
       "tip": "darbe",
       "islev": "toggle",

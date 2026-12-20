@@ -694,8 +694,8 @@ for(let a of [628,692])lit('TVL',a,521,143.5,720,98)
 lit('SP',813,392,244,1580,245)
 const fixturesB=new T.Group();roof.add(fixturesB)
 function lamp(x,y,z,radius=17){cylinder(x,y,z-4,radius,4,bronze,fixturesB);cylinder(x,y,z-5,radius-1,1.7,x===658?lights.L0[1]:warm,fixturesB)}
-const centers=[[658,345,269],[223,352,269],[405,746,269],[79,(752+(laundryY+machineY)/2),269],[207,(752+(laundryY+machineY)/2),269],[400,1095,269],[146,(1029+childY/2),269],[684,1034,269],[505,41,269],[744,41,269]]
-for(let [a,b,c] of centers){if(a===405)continue;lamp(a,b,c,a===79||a===207||b===41?10:17);if(a===658)lit("L0",a,b,235,5100,385);else light(a,b,235,3600,330)}
+const centers=[[658,345,269],[223,352,269],[405,746,269],[143,(752+(laundryY+machineY)/2),269],[400,1095,269],[146,(1029+childY/2),269],[684,1034,269],[505,41,269],[744,41,269]]
+for(let [a,b,c] of centers){if(a===405)continue;lamp(a,b,c,a===143||b===41?10:17);if(a===658)lit("L0",a,b,235,5100,385);else light(a,b,235,3600,330)}
 let spots=[]
 function rail(x,y,X,Y,side,area){let horiz=y===Y,dx=X-x,dy=Y-y,off=side*20
 let line=(l,w,z,h,m)=>box(horiz?[Math.min(x,X),Math.max(x,X),y+l-w,y+l+w,z,h]:[x+l-w,x+l+w,Math.min(y,Y),Math.max(y,Y),z,h],m,false,0,roof)
@@ -1264,7 +1264,7 @@ box([(314.24+westX),(315.54+westX),1068.7,1093.3,91.8,108.2],steel)
 for(let [y,r] of [[1076,3.6],[1087,2.6]]){rod([(315.54+westX),y,100],[(315.61+westX),y,100],r,r,black);rod([(315.61+westX),y,100],[(315.67+westX),y,100],r-.18,r-.18,chrome)}
 glb('klozet_asma',[(315.5+westX),(369.5+westX),1062.75,1099.25,8,43],-pi/2)
 qaTag='Klozet dolabı';cabinet([(309+westX),(328+westX),1052,1110,148,269],2,'w',sage,2)
-box([(300.5+westX),(328+westX),1052,1110,115,118],sage);box([(309+westX),(328+westX),1052,1053.8,118,148],sage);box([(309+westX),(328+westX),1108.2,1110,118,148],sage);box([(310+westX),(310.8+westX),1053.8,1108.2,118,147.4],oak);box([(310.8+westX),(327.2+westX),1053.8,1108.2,118,118.8],oak);box([(310.8+westX),(327.2+westX),1053.8,1054.6,118.8,147.4],oak);box([(310.8+westX),(327.2+westX),1107.4,1108.2,118.8,147.4],oak);box([(310.8+westX),(327.2+westX),1053.8,1108.2,147.4,148],oak);box([(323.4+westX),(324.6+westX),1055.5,1106.5,146.9,147.4],oak)
+box([(300.5+westX),(328+westX),1052,1110,115,118],sage);box([(309+westX),(328+westX),1052,1053.8,118,148],sage);box([(309+westX),(328+westX),1108.2,1110,118,148],sage);box([(310+westX),(310.8+westX),1053.8,1108.2,118,147.4],oak);box([(310.8+westX),(327.2+westX),1053.8,1108.2,118,118.8],oak);box([(310.8+westX),(327.2+westX),1053.8,1054.6,118.8,147.4],oak);box([(310.8+westX),(327.2+westX),1107.4,1108.2,118.8,147.4],oak);box([(310.8+westX),(327.2+westX),1053.8,1108.2,147.4,148],oak)
 qaTag='';rod([(315.5+westX),1057,70],[(320.5+westX),1057,70],2.5,1.4,chrome)
 cylinder(359,1123,0,9,25,ceramic);cylinder(359,1123,25,9.2,.6,bronze);cylinder(359,1123,25.6,9.2,1.3,ash)
 box([366,370,1120,1126,1,2],steel)
