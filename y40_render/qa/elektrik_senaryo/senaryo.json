@@ -111,14 +111,14 @@
       "id": "05",
       "oda": "Çamaşır",
       "tur": "Işık",
-      "ad": "Tavan 1",
-      "x": 79,
+      "ad": "Tavan (tek, güçlü)",
+      "x": 143,
       "y": 762.25,
       "z": 269,
       "yuz": "tavan",
       "durum": "var",
       "eskiYer": null,
-      "gerekce": "Sahnedeki Tavan 1 konumu korunur",
+      "gerekce": "Usta+Kaan 20.12: iki lamba yerine ortada tek lamba",
       "devre": "AY4",
       "grup": "L3",
       "hamZ": 277,
@@ -131,7 +131,7 @@
           "z": null
         },
         "kayma": {
-          "x": 79,
+          "x": 143,
           "y": 0,
           "z": 269
         },
@@ -149,9 +149,9 @@
       "y": 762.25,
       "z": 269,
       "yuz": "tavan",
-      "durum": "var",
+      "durum": "kalktı",
       "eskiYer": null,
-      "gerekce": "Sahnedeki Tavan 2 konumu korunur",
+      "gerekce": "Usta+Kaan 20.12: çamaşır odasına tek güçlü tavan lambası yeter",
       "devre": "AY6",
       "grup": "IS",
       "hamZ": 277,
@@ -165,7 +165,7 @@
         },
         "kayma": {
           "x": 207,
-          "y": 0,
+          "y": 762.25,
           "z": 269
         },
         "kenar2": {
@@ -1475,7 +1475,7 @@
       "ad": "Kahve 1",
       "x": 1.5,
       "y": 175,
-      "z": 73,
+      "z": 57,
       "yuz": "D/a1",
       "durum": "taşındı",
       "eskiYer": {
@@ -1484,9 +1484,9 @@
         "z": 103,
         "yuz": "D/a1"
       },
-      "gerekce": "Gezi 1",
+      "gerekce": "Usta+Kaan 20.12: tezgâh kenarına yakındı; 65 (ham), dolap içinde",
       "devre": "KET",
-      "hamZ": 81,
+      "hamZ": 65,
       "secenek": "AB",
       "frame": "Kahve",
       "unit": 0,
@@ -1501,7 +1501,7 @@
         "kayma": {
           "x": 1.5,
           "y": 175,
-          "z": 73
+          "z": 57
         }
       }
     },
@@ -1512,7 +1512,7 @@
       "ad": "Kahve 2",
       "x": 1.5,
       "y": 182.1,
-      "z": 73,
+      "z": 57,
       "yuz": "D/a1",
       "durum": "taşındı",
       "eskiYer": {
@@ -1521,9 +1521,9 @@
         "z": 103,
         "yuz": "D/a1"
       },
-      "gerekce": "Gezi 1",
+      "gerekce": "Usta+Kaan 20.12: tezgâh kenarına yakındı; 65 (ham), dolap içinde",
       "devre": "KHV",
-      "hamZ": 81,
+      "hamZ": 65,
       "secenek": "AB",
       "frame": "Kahve",
       "unit": 1,
@@ -1538,7 +1538,7 @@
         "kayma": {
           "x": 1.5,
           "y": 182.1,
-          "z": 73
+          "z": 57
         }
       }
     },
@@ -1549,7 +1549,7 @@
       "ad": "Kahve 3",
       "x": 1.5,
       "y": 189.2,
-      "z": 73,
+      "z": 57,
       "yuz": "D/a1",
       "durum": "taşındı",
       "eskiYer": {
@@ -1558,9 +1558,9 @@
         "z": 103,
         "yuz": "D/a1"
       },
-      "gerekce": "Gezi 1",
+      "gerekce": "Usta+Kaan 20.12: tezgâh kenarına yakındı; 65 (ham), dolap içinde",
       "devre": "KHV",
-      "hamZ": 81,
+      "hamZ": 65,
       "secenek": "AB",
       "frame": "Kahve",
       "unit": 2,
@@ -1575,7 +1575,7 @@
         "kayma": {
           "x": 1.5,
           "y": 189.2,
-          "z": 73
+          "z": 57
         }
       }
     },
@@ -2009,7 +2009,7 @@
       "ad": "Buzdolabı",
       "x": 183,
       "y": 689,
-      "z": 160,
+      "z": 62,
       "yuz": "D3/a0",
       "durum": "taşındı",
       "eskiYer": {
@@ -2018,9 +2018,9 @@
         "z": 160,
         "yuz": "D3/a0"
       },
-      "gerekce": "Sahnede uygulanmış karar. Boy dolabından erişim, X195–196,5 geçişi",
+      "gerekce": "Usta+Kaan 20.12: 160 çok yüksek; 70 (ham), buzdolabının sağında erzak dolabının arkasında, buzdolabını çekmeden takılır",
       "devre": "BUZ",
-      "hamZ": 168,
+      "hamZ": 70,
       "secenek": "AB",
       "bag": {
         "tur": "kenar",
@@ -2032,7 +2032,7 @@
         "kayma": {
           "x": 183,
           "y": -1.5,
-          "z": 160
+          "z": 62
         },
         "kenar2": {
           "y": null
@@ -6091,20 +6091,20 @@
       "hamZ": 232
     },
     {
-      "x": 257,
-      "y": 817.75,
+      "x": 44,
+      "y": 706.75,
       "oda": "Çamaşır",
-      "yuz": "D4/a0",
+      "yuz": "D3/a1",
       "bag": {
         "tur": "kenar",
         "kenar1": {
           "x": null,
-          "y": "D4.a0",
+          "y": "D3.a1",
           "z": null
         },
         "kayma": {
-          "x": 257,
-          "y": -1.5,
+          "x": 44,
+          "y": 1.5,
           "z": 110
         },
         "kenar2": {
@@ -6126,23 +6126,23 @@
         "Hol",
         "Çamaşır"
       ],
-      "gerekce": "Resideo ElitePro Series Thermostats Installation Manual 33-00762-01, Selecting Thermostat Location · iç duvar, bitmiş zeminden yaklaşık 1,5 m. 318 tuşu üzerinde."
+      "gerekce": "Usta+Kaan 20.12: termostatlar kombiye yakın, güney duvarında süpürge istasyonunun solunda yan yana"
     },
     {
-      "x": 246,
-      "y": 817.75,
+      "x": 54,
+      "y": 706.75,
       "oda": "Çamaşır",
-      "yuz": "D4/a0",
+      "yuz": "D3/a1",
       "bag": {
         "tur": "kenar",
         "kenar1": {
           "x": null,
-          "y": "D4.a0",
+          "y": "D3.a1",
           "z": null
         },
         "kayma": {
-          "x": 246,
-          "y": -1.5,
+          "x": 54,
+          "y": 1.5,
           "z": 110
         },
         "kenar2": {
@@ -6161,23 +6161,23 @@
         "Ebeveyn",
         "Banyo"
       ],
-      "gerekce": "Resideo ElitePro Series Thermostats Installation Manual 33-00762-01, Selecting Thermostat Location · iç duvar, bitmiş zeminden yaklaşık 1,5 m. Kaldırılan 96 ekseni, girişte etkin tuş yok."
+      "gerekce": "Usta+Kaan 20.12: termostatlar kombiye yakın, güney duvarında süpürge istasyonunun solunda yan yana"
     },
     {
-      "x": 235,
-      "y": 817.75,
+      "x": 64,
+      "y": 706.75,
       "oda": "Çamaşır",
-      "yuz": "D4/a0",
+      "yuz": "D3/a1",
       "bag": {
         "tur": "kenar",
         "kenar1": {
           "x": null,
-          "y": "D4.a0",
+          "y": "D3.a1",
           "z": null
         },
         "kayma": {
-          "x": 235,
-          "y": -1.5,
+          "x": 64,
+          "y": 1.5,
           "z": 110
         },
         "kenar2": {
@@ -6195,7 +6195,7 @@
       "bolge": [
         "Çocuk"
       ],
-      "gerekce": "Resideo ElitePro Series Thermostats Installation Manual 33-00762-01, Selecting Thermostat Location · iç duvar, bitmiş zeminden yaklaşık 1,5 m. 94 tuşu üzerinde."
+      "gerekce": "Usta+Kaan 20.12: termostatlar kombiye yakın, güney duvarında süpürge istasyonunun solunda yan yana"
     },
     {
       "id": "40",
@@ -6348,9 +6348,7 @@
     {
       "id": "IS",
       "ad": "Çalışma",
-      "armaturler": [
-        "06"
-      ],
+      "armaturler": [],
       "devre": "AY6",
       "tetik": "tus"
     },
