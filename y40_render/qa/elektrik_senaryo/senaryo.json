@@ -6286,6 +6286,35 @@
           "z": 37
         }
       }
+    },
+    {
+      "id": "334",
+      "oda": "Çamaşır",
+      "tur": "Priz",
+      "durum": "yeni",
+      "devre": null,
+      "x": 109,
+      "y": 706.75,
+      "z": 232,
+      "hamZ": 240,
+      "ad": "Termosifon besleme (ayrı hat)",
+      "yuz": "D3/a1",
+      "gerekce": "Kaan 20.12: termosifon süpürge istasyonunun üstüne, güney duvarına; besleme sağında, dolaptan önce",
+      "unit": 0,
+      "tus": 1,
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 109,
+          "y": 706.75,
+          "z": 232
+        }
+      }
     }
   ],
   "gruplar": [
