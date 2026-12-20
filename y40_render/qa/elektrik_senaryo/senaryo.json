@@ -6257,6 +6257,35 @@
           "z": 150
         }
       }
+    },
+    {
+      "id": "333",
+      "oda": "Mutfak",
+      "tur": "Priz",
+      "durum": "yeni",
+      "devre": null,
+      "x": 1.5,
+      "y": 50.5,
+      "z": 37,
+      "hamZ": 45,
+      "ad": "Doğu duvarı · K1 kolonu ile güney köşe arası",
+      "yuz": "D/a1",
+      "gerekce": "Kaan 20.12: eski kahve köşesinin güneyi, kolon ile köşenin tam ortası; yükseklik güney duvarındaki 323 ile aynı",
+      "unit": 0,
+      "tus": 1,
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": null,
+          "y": null,
+          "z": null
+        },
+        "kayma": {
+          "x": 1.5,
+          "y": 50.5,
+          "z": 37
+        }
+      }
     }
   ],
   "gruplar": [
