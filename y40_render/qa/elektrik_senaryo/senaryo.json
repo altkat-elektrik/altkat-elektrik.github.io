@@ -6237,9 +6237,9 @@
       "y": 1081,
       "z": 150,
       "yuz": "D2/a1",
-      "durum": "yeni",
+      "durum": "kalktı",
       "eskiYer": null,
-      "gerekce": "Besleme dolabın içinde; LED niş tavanında ön kenardan geride, görünmez",
+      "gerekce": "Kaan 20.12: WC nişinde LED yok, yalnız raf",
       "devre": "AY8",
       "grup": "L4",
       "hamZ": 158,
@@ -6298,11 +6298,10 @@
     },
     {
       "id": "L4",
-      "ad": "Banyo tavanı + duş nişi + WC nişi LED",
+      "ad": "Banyo tavanı + duş nişi LED",
       "armaturler": [
         "07",
-        "40",
-        "41"
+        "40"
       ],
       "devre": "AY8",
       "tetik": "tus"
