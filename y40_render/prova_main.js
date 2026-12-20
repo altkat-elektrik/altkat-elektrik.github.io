@@ -1210,6 +1210,12 @@ box([81.5,93.5,(699.4+laundryY),(708+laundryY),114,119],gun,false,1)
 box([82.7,92.3,(699.4+laundryY),(703+laundryY),128,136],gun,false,1)
 pipe([[92,(699+laundryY),118],[96,(699+laundryY),110],[101,(699+laundryY),108],[105,(699+laundryY),117],[108,(699+laundryY),121]],.34,black)
 for(let z of [114,137])sphere(87.5,(699.5+laundryY),z,.63,.4,.63,nickel)
+qaTag='Termosifon';// yassı 65–80 L, 52 × 85 × 27 cm, süpürge istasyonunun üstünde güney duvarında (20.12). Doğalgaz gelince sökülür.
+box([50,102,(697+laundryY),(724+laundryY),157,242],ceramic,true,3)
+box([64,88,(723.6+laundryY),(724.4+laundryY),222,232],dark,false,.4)
+sphere(76,(724.2+laundryY),178,2.2,1,2.2,nickel)
+for(let x of [64,88])rod([x,(704+laundryY),157],[x,(704+laundryY),148],1.1,1.1,nickel)
+qaTag='';
 const cleaner=new T.Group();furn.add(cleaner);root=cleaner
 // Filtre, motor ve hazne yatay taşıyıcıdan öne açılır.
 const axle=(y,z,Y,Z,r,R,m)=>rod([87.5,y,z],[87.5,Y,Z],r,R,m)
@@ -1998,7 +2004,7 @@ r.domElement.addEventListener('pointerup',e=>{
 const kinds=['Su','Gider','Elektrik'],colors=['#136986','#92512d','#876612'],tesis=[]
 function points(k,i,desc,...arr){for(let [a,b,z] of arr)tesis.push({k,i,desc,a,b,z})}
 points(0,19,'Ana vana seçenekleri',[309,1064,55],[309,1020,55],[186,(697+laundryY),55])
-points(0,20,'Güneş',[309,1072,175]);points(0,21,'Termosifon rezervi',[32,(697+laundryY),75],[42,(697+laundryY),75])
+points(0,20,'Güneş',[309,1072,175]);points(0,21,'Termosifon rezervi',[64,(697+laundryY),150],[88,(697+laundryY),150])
 points(1,21,'Emniyet tahliyesi',[52,(697+laundryY),62])
 points(0,22,'Kombi rezervi',[0,721,100]);points(1,22,'Yoğuşma',[0,738,48])
 points(0,23,'Makine vanası',[4,718+laundryY,65]);points(1,23,'Yıkama / kurutma',[4,725+laundryY,45])
