@@ -73,3 +73,34 @@ body:not(.water) #info.serviceNote:not([hidden]){display:block;bottom:72px;left:
 #water .list button{min-height:33px}
 #water .detail{max-height:98px}
 }
+#water .roomName{position:absolute;transform:translate(-50%,-50%);height:21px;font-size:11px;padding:0 5px;border-radius:3px;background:#192423de}
+#water .focused{outline:3px solid #fc9;z-index:2}
+#water .sheet.tall{height:calc(100dvh - 12px);bottom:6px;top:auto}
+#water .sheet.tall .list{display:block}
+#water #expandSu{padding:0 6px}
+#water #showLamp{height:25px;margin-left:5px;font-size:12px}
+#moreTools{display:none}
+@media(min-width:971px){body:not(.top) #tools#tools{max-width:calc(100vw - 440px);left:calc(50% + 20px)}
+body:not(.top) header{max-width:205px}body:not(.top) #room{font-size:29px}}
+@media(max-width:700px){
+#water .roomName{font-size:10px;height:17px;padding:0 3px}
+#water .head{gap:2px;padding:5px 8px}
+#water .head button{padding:0 6px}
+#water .head b{font-size:15px}
+#water .sheet.tall .list button{min-height:30px;padding:4px 8px}
+#tools#tools{display:flex;gap:2px;max-height:calc(100dvh - 40px);padding:4px;z-index:8}
+#tools#tools #tabs{flex-wrap:wrap;justify-content:center;gap:2px}
+#tools#tools button,#tools#tools #tabs button{height:36px!important;line-height:36px!important;font-size:12px!important;padding:0 8px!important}
+#tools#tools #moreTools{display:block}
+#tools#tools:not(.expanded)>:not(#tabs,#moreTools,#fullWater,#fullElectric,#jointView){display:none!important}
+#tools#tools.expanded{overflow:auto}
+body:not(.top):not(.water):not(.medya) header{top:169px!important}
+}
+#water .sheet.tall .legend,#water .sheet.tall .detail{display:none}
+#water .sheet.tall .list button{min-height:27px;padding:4px 7px;font-size:13px}
+#water .sheet.tall .list{touch-action:pan-y}
+#water .laundry .pin{width:19px;height:19px}
+#water .sheet.tall .actions{display:none}
+@media(max-width:700px){#water .sheet.tall .list button{font-size:12px;min-height:28px;padding:3px 6px}}
+body.water.serviceClose:not(.top)>#stick,body.water.serviceClose:not(.top)>#map{display:none!important}
+#water .ep.focused{z-index:3}

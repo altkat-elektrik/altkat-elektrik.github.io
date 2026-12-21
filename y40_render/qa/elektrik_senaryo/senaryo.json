@@ -118,7 +118,7 @@
       "yuz": "tavan",
       "durum": "var",
       "eskiYer": null,
-      "gerekce": "Usta+Kaan 20.12: iki lamba yerine ortada tek lamba",
+      "gerekce": "20.12 kararı: iki lamba yerine ortada tek lamba",
       "devre": "AY4",
       "grup": "L3",
       "hamZ": 277,
@@ -151,7 +151,7 @@
       "yuz": "tavan",
       "durum": "kalktı",
       "eskiYer": null,
-      "gerekce": "Usta+Kaan 20.12: çamaşır odasına tek güçlü tavan lambası yeter",
+      "gerekce": "20.12 kararı: çamaşır odasına tek güçlü tavan lambası yeter",
       "devre": "AY6",
       "grup": "IS",
       "hamZ": 277,
@@ -1484,7 +1484,7 @@
         "z": 103,
         "yuz": "D/a1"
       },
-      "gerekce": "Usta+Kaan 20.12: tezgâh kenarına yakındı; 65 (ham), dolap içinde",
+      "gerekce": "20.12 kararı: tezgâh kenarına yakındı; 65 (ham), dolap içinde",
       "devre": "KET",
       "hamZ": 65,
       "secenek": "AB",
@@ -1521,7 +1521,7 @@
         "z": 103,
         "yuz": "D/a1"
       },
-      "gerekce": "Usta+Kaan 20.12: tezgâh kenarına yakındı; 65 (ham), dolap içinde",
+      "gerekce": "20.12 kararı: tezgâh kenarına yakındı; 65 (ham), dolap içinde",
       "devre": "KHV",
       "hamZ": 65,
       "secenek": "AB",
@@ -1558,7 +1558,7 @@
         "z": 103,
         "yuz": "D/a1"
       },
-      "gerekce": "Usta+Kaan 20.12: tezgâh kenarına yakındı; 65 (ham), dolap içinde",
+      "gerekce": "20.12 kararı: tezgâh kenarına yakındı; 65 (ham), dolap içinde",
       "devre": "KHV",
       "hamZ": 65,
       "secenek": "AB",
@@ -2018,7 +2018,7 @@
         "z": 160,
         "yuz": "D3/a0"
       },
-      "gerekce": "Usta+Kaan 20.12: 160 çok yüksek; 70 (ham), buzdolabının sağında erzak dolabının arkasında, buzdolabını çekmeden takılır",
+      "gerekce": "20.12 kararı: 160 çok yüksek; 70 (ham), buzdolabının sağında erzak dolabının arkasında, buzdolabını çekmeden takılır",
       "devre": "BUZ",
       "hamZ": 70,
       "secenek": "AB",
@@ -4401,7 +4401,7 @@
       "yuz": "D4/a0",
       "durum": "kalktı",
       "eskiYer": null,
-      "gerekce": "Usta+Kaan 20.12: tek tavan lambası, tek tuş",
+      "gerekce": "20.12 kararı: tek tavan lambası, tek tuş",
       "devre": "AY6",
       "hamZ": 118,
       "secenek": "AB",
@@ -6123,7 +6123,7 @@
         "Hol",
         "Çamaşır"
       ],
-      "gerekce": "Usta+Kaan 20.12: termostatlar kombiye yakın, güney duvarında süpürge istasyonunun solunda yan yana"
+      "gerekce": "20.12 kararı: termostatlar kombiye yakın, güney duvarında süpürge istasyonunun solunda yan yana"
     },
     {
       "x": 54,
@@ -6155,7 +6155,7 @@
         "Ebeveyn",
         "Banyo"
       ],
-      "gerekce": "Usta+Kaan 20.12: termostatlar kombiye yakın, güney duvarında süpürge istasyonunun solunda yan yana"
+      "gerekce": "20.12 kararı: termostatlar kombiye yakın, güney duvarında süpürge istasyonunun solunda yan yana"
     },
     {
       "x": 64,
@@ -6186,7 +6186,7 @@
       "bolge": [
         "Çocuk"
       ],
-      "gerekce": "Usta+Kaan 20.12: termostatlar kombiye yakın, güney duvarında süpürge istasyonunun solunda yan yana"
+      "gerekce": "20.12 kararı: termostatlar kombiye yakın, güney duvarında süpürge istasyonunun solunda yan yana"
     },
     {
       "id": "40",
@@ -6230,7 +6230,7 @@
       "yuz": "D2/a1",
       "durum": "kalktı",
       "eskiYer": null,
-      "gerekce": "Kaan 20.12: WC nişinde LED yok, yalnız raf",
+      "gerekce": "20.12 kararı: WC nişinde LED yok, yalnız raf",
       "devre": "AY8",
       "grup": "L4",
       "hamZ": 158,
@@ -6261,7 +6261,7 @@
       "hamZ": 45,
       "ad": "Doğu duvarı · K1 kolonu ile güney köşe arası",
       "yuz": "D/a1",
-      "gerekce": "Kaan 20.12: eski kahve köşesinin güneyi, kolon ile köşenin tam ortası; yükseklik güney duvarındaki 323 ile aynı",
+      "gerekce": "20.12 kararı: eski kahve köşesinin güneyi, kolon ile köşenin tam ortası; yükseklik güney duvarındaki 323 ile aynı",
       "unit": 0,
       "tus": 1,
       "bag": {
@@ -6290,7 +6290,7 @@
       "hamZ": 240,
       "ad": "Termosifon prizi (ayrı hat, fişli)",
       "yuz": "D3/a1",
-      "gerekce": "Kaan 20.12: fişli, ayrı sigortalı hatta tek priz",
+      "gerekce": "20.12 kararı: fişli, ayrı sigortalı hatta tek priz",
       "unit": 0,
       "tus": 1,
       "bag": {
