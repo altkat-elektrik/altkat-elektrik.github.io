@@ -5824,15 +5824,15 @@
       "tur": "Kumanda",
       "durum": "taşındı",
       "devre": null,
-      "x": 374.8,
+      "x": 389,
       "y": 527.375,
       "z": 110,
       "hamZ": 118,
       "ad": "Spot B",
       "yuz": "D1/a0",
-      "gerekce": "Kapıdan mutfağa tek beşli çerçeve",
+      "gerekce": "Tek ikili Viko Karre çerçeve · kapıya yakın üçlü dar tuş",
       "frame": "Hol kapısı · mutfak tarafı",
-      "unit": 2,
+      "unit": 0,
       "tus": 3,
       "bag": {
         "tur": "kenar",
@@ -5842,7 +5842,7 @@
           "z": null
         },
         "kayma": {
-          "x": -28.2,
+          "x": -14,
           "y": -1.5,
           "z": 110
         },
@@ -5864,15 +5864,15 @@
       "tur": "Kumanda",
       "durum": "taşındı",
       "devre": null,
-      "x": 367.7,
+      "x": 381.9,
       "y": 527.375,
       "z": 110,
       "hamZ": 118,
       "ad": "Tavan içi şerit LED",
       "yuz": "D1/a0",
-      "gerekce": "Kapıdan mutfağa tek beşli çerçeve",
+      "gerekce": "Tek ikili Viko Karre çerçeve · mutfak tarafında ikili dar tuş",
       "frame": "Hol kapısı · mutfak tarafı",
-      "unit": 3,
+      "unit": 1,
       "tus": 4,
       "bag": {
         "tur": "kenar",
@@ -5882,7 +5882,7 @@
           "z": null
         },
         "kayma": {
-          "x": -35.3,
+          "x": -21.1,
           "y": -1.5,
           "z": 110
         },
@@ -5904,13 +5904,13 @@
       "tur": "Kumanda",
       "durum": "taşındı",
       "devre": null,
-      "x": 389.0,
+      "x": 389,
       "y": 527.375,
       "z": 110,
       "hamZ": 118,
       "ad": "Salon orta lamba",
       "yuz": "D1/a0",
-      "gerekce": "Kapıdan mutfağa tek beşli çerçeve",
+      "gerekce": "Tek ikili Viko Karre çerçeve · kapıya yakın üçlü dar tuş",
       "frame": "Hol kapısı · mutfak tarafı",
       "unit": 0,
       "tus": 1,
@@ -5922,7 +5922,7 @@
           "z": null
         },
         "kayma": {
-          "x": -14.0,
+          "x": -14,
           "y": -1.5,
           "z": 110
         },
@@ -5944,15 +5944,15 @@
       "tur": "Kumanda",
       "durum": "taşındı",
       "devre": null,
-      "x": 381.9,
+      "x": 389,
       "y": 527.375,
       "z": 110,
       "hamZ": 118,
       "ad": "Spot A",
       "yuz": "D1/a0",
-      "gerekce": "Kapıdan mutfağa tek beşli çerçeve",
+      "gerekce": "Tek ikili Viko Karre çerçeve · kapıya yakın üçlü dar tuş",
       "frame": "Hol kapısı · mutfak tarafı",
-      "unit": 1,
+      "unit": 0,
       "tus": 2,
       "bag": {
         "tur": "kenar",
@@ -5962,7 +5962,7 @@
           "z": null
         },
         "kayma": {
-          "x": -21.1,
+          "x": -14,
           "y": -1.5,
           "z": 110
         },
@@ -5984,14 +5984,14 @@
       "tur": "Kumanda",
       "durum": "taşındı",
       "devre": null,
-      "x": 360.6,
+      "x": 381.9,
       "y": 527.375,
       "z": 110,
       "hamZ": 118,
       "ad": "Mutfak orta ışığı",
       "yuz": "D1/a0",
-      "gerekce": "Kapıdan mutfağa tek beşli çerçeve",
-      "unit": 4,
+      "gerekce": "Tek ikili Viko Karre çerçeve · mutfak tarafında ikili dar tuş",
+      "unit": 1,
       "tus": 5,
       "bag": {
         "tur": "kenar",
@@ -6001,7 +6001,7 @@
           "z": null
         },
         "kayma": {
-          "x": -42.4,
+          "x": -21.1,
           "y": -1.5,
           "z": 110
         },
