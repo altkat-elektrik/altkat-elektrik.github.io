@@ -1,0 +1,75 @@
+body.water>:not(#v,#water,#busy,script,style){display:none!important}
+#water{position:fixed;inset:0;pointer-events:none;color:#f1f1f3;font:14px -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+#water button,#water select,#backProva{pointer-events:auto;cursor:pointer;font:inherit;color:inherit;background:#29292c;border:0;border-radius:8px;height:36px;padding:0 11px}
+#water button:hover,#water button.on{background:#393956;color:#d8dcff}
+#water .sheet{background:#151515;position:absolute;top:14px;right:14px;bottom:14px;width:320px;display:flex;flex-direction:column;pointer-events:auto;border:1px solid #303032;border-radius:14px;overflow:hidden}
+#water .head,#water .actions{display:flex;align-items:center;padding:12px;gap:6px}
+#water .head{justify-content:space-between;font-size:18px}
+#water .actions{flex-wrap:wrap;padding-top:0}
+#water select{flex:1;min-width:100px}
+#water .list{overflow:auto;flex:1;touch-action:pan-y;padding:0 9px 8px}
+#water .list *{touch-action:pan-y}
+#water .list button{display:flex;align-items:center;gap:9px;width:100%;height:auto;min-height:42px;padding:8px;text-align:left;background:transparent;border-bottom:1px solid #303032;border-radius:0}
+#water .list button.on,#water .list button:hover{background:#303044;border-radius:7px}
+#water em{margin-left:auto;font:13px Y;white-space:nowrap}
+#water b.dot{display:inline-block;width:12px;height:12px;border-radius:50%;flex:none;border:1px solid #ffffff70}
+#water .detail{padding:14px 16px;background:#222225;line-height:1.45;font-size:13px}
+#water strong{display:block;font-size:16px;margin-bottom:4px}
+#water .muted{color:#bebec6;font-size:12px;line-height:1.5}
+#water .legend{padding:0 14px 10px;display:flex;flex-wrap:wrap;gap:5px 10px;font-size:12px}
+#water .legend b{vertical-align:-2px;margin-right:4px}
+#water .pin{position:absolute;transform:translate(-50%,-50%);width:21px;height:21px;padding:0;border:2px solid white;box-shadow:0 1px 5px #000a;border-radius:50%}
+#water .pin.on{outline:3px solid #222;z-index:1}
+#water svg{position:absolute;inset:0;width:100%;height:100%}
+#water .questions{font-size:15px;line-height:1.45;padding:0 12px}
+#water .questions p{border-top:1px solid #38383a;padding-top:10px}
+#provaFull{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:10000}
+#backProva{position:fixed;bottom:8px;left:8px;z-index:10001;background:#151515;color:white}
+@media(max-width:700px){
+#water .sheet{top:auto;left:6px;right:6px;bottom:6px;width:auto;height:min(44vh,390px)}
+#water .head{padding:6px 12px;font-size:16px}
+#water .actions{padding:0 9px 6px;gap:4px}
+#water button,#water select{height:32px;padding:0 8px;font-size:13px}
+#water .detail{padding:7px 11px;font-size:12px;max-height:115px;overflow:auto;touch-action:pan-y}
+#water .legend{padding:0 10px 5px}
+#water strong{font-size:14px}
+#water .sheet.ask .detail{display:none}
+}
+@media(min-width:701px){#water .sheet{left:0;top:0;bottom:0;border-radius:0;width:292px}}
+#provaFull{top:40px;height:calc(100% - 40px)}
+#backProva{top:0;bottom:auto;left:0;width:100%;height:40px;text-align:left;padding-left:16px;border-radius:0}
+body.water:not(.top)>#map{display:block!important;top:10px!important;bottom:auto!important;right:10px;width:76px!important;height:auto!important}
+#water .pin.behind{opacity:.6;border:2px dashed white}
+#water .pin.small{width:12px;height:12px}
+#water .ep,#water .collector{position:absolute;transform:translate(-50%,-50%);background:#252527;border:1px solid white;padding:0 5px;height:23px;font-size:12px}
+#water .ep.lit{background:#ffe093;color:#332a14}
+#water .ghost{opacity:.6;pointer-events:none;background:#555;border:1px solid #eee;height:17px;font-size:10px}
+#water .sheet{z-index:4}
+#water .list{min-height:0}
+@media(max-width:700px){
+body.water:not(.top)>#stick{display:block!important;bottom:53vh;left:9px;width:80px;height:80px}
+body.water #stick i{margin:18px}
+body.water:not(.top)>#map{width:53px!important}
+#water .sheet{height:50vh}
+#water .list button{min-height:35px;padding:5px 8px}
+#water .actions{gap:3px}
+#water .actions button,#water .actions select{font-size:12px;padding:0 6px}
+#water .detail{max-height:102px}
+#water .legend{font-size:11px}
+#water .detail *{touch-action:pan-y}
+#tools#tools button{font-size:11px!important;padding:0 4px!important;height:28px!important}
+#tools#tools #tabs{flex-wrap:nowrap;overflow:auto;justify-content:flex-start}
+#tools#tools #tabs button{white-space:nowrap}
+#tools#tools{max-height:155px;overflow:auto;touch-action:pan-y}
+#tools#tools *{touch-action:pan-y}
+}
+#livePins button{position:fixed;transform:translate(-50%,-50%);border:1px solid white;border-radius:50%;height:23px;width:23px;background:#212925;padding:0;font-size:12px}
+#water .head b{white-space:nowrap;font-size:16px}
+#water .head button{font-size:12px;padding:0 7px}
+@media(max-width:700px){
+body:not(.top):not(.water):not(.medya) header{top:165px!important}
+body:not(.water) #info.serviceNote:not([hidden]){display:block;bottom:72px;left:110px;max-width:calc(100vw - 120px);font-size:11px}
+#tools#tools button{padding:0 3px!important}
+#water .list button{min-height:33px}
+#water .detail{max-height:98px}
+}
