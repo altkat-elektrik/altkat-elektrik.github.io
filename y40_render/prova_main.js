@@ -1164,10 +1164,6 @@ qaTag='Gardırop';
 wardrobe('Gardırop','s',563,854,1160.5,74.5,0,255,3,furn,['lake','ayna','lake'])
 box([563,854,1160.5,1235,255,269],sage)
 // Balkon
-qaTag='Balkon köşe';for(let b of [[715,853,75,133],[801,864,-47,75]]){box([...b,0,31],oak,true,2);box([...b,31,44],cloth,false,5)}
-for(let x of [748,817])box([x-33,x+33,113,133,42,86],weave,false,6)
-for(let y of [-16,44])box([839,858,y-29,y+29,42,86],weave,false,6)
-box([768,839,93,112,44,78],olive,false,8)
 qaTag='Balkon masası';cylinder(733,9,0,11,55,bronze);cylinder(733,9,55,32,3,oak);block([701,765,-23,41,0,58])
 const apricot=woven(0x97a282),blush=woven(0xe2cfb1)
 qaTag='Balkon kanepe';box([393,457,-45,87,0,30],oak,true,2.7)
@@ -1294,8 +1290,7 @@ qaTag='';function slope(a,b,c,d,z,h,m){
 for(let [a,b] of [[(309+westX),369],[369,429],[429,(497.5+bathX)]])slope(a,b,1150,1218,0,-1.36,tile)
 for(let x of [369,429])slope(x,x+.2,1150,1218,.015,-1.345,dark)
 slope((309+westX),(497.5+bathX),1218,1235,-1.42,-1.42,tile)
-box([(310+westX),(489.5+bathX),1218,1221,-2,-1.4],black);box([(310.3+westX),(489.2+bathX),1218.52,1220.48,-1.4,-1.39],steel)
-for(let y of [1218,1220.8])box([(310+westX),(489.5+bathX),y,y+.2,-1.42,-1.36],chrome)
+cizgiGider(box,black,steel,chrome,310+westX,489.5+bathX,1218,-1.4)
 qaTag='Duş';rod([(497.5+bathX),1194,220],[(496.5+bathX),1194,220],3.7,3.7,steel)
 rod([(497.5+bathX),1194,220],[(418+bathX),1194,220],1.2,1.2,chrome);cylinder((418+bathX),1194,217,1.6,3,chrome)
 cylinder((418+bathX),1194,216,12,1.2,chrome);cylinder((418+bathX),1194,215.9,11.6,.16,steel)
@@ -1668,10 +1663,10 @@ for(let [y,z,m] of [[(805+machineY),60,flow],[(808+machineY),39,back]]){
  const x=z===60?18:24
  for(let [a,b] of [[[x,(718+laundryY),115],[x,(718+laundryY),z]],[[x,(718+laundryY),z],[x,z===60?(732+laundryY):(728+laundryY),z]],[[x,z===60?(732+laundryY):(728+laundryY),z],[z===60?141:145,z===60?(732+laundryY):(728+laundryY),z]],[[z===60?141:145,z===60?(732+laundryY):(728+laundryY),z],[z===60?141:145,y,z]],[[z===60?141:145,y,z],[151,y,z]]])rod(a,b,1,1,m)
 }
-import {balkon} from '../balkon.js'
+import {balkon,cizgiGider} from '../balkon.js'
 const balkonSabit=new T.Group()
 root=balkonSabit
-balkon(rod,pipe,box,mat,chrome,steel)
+balkon(rod,pipe,box,mat,chrome,steel,black)
 root=scene
 
 function finish(){boxTemplates.clear();
