@@ -1668,6 +1668,10 @@ for(let [y,z,m] of [[(805+machineY),60,flow],[(808+machineY),39,back]]){
  const x=z===60?18:24
  for(let [a,b] of [[[x,(718+laundryY),115],[x,(718+laundryY),z]],[[x,(718+laundryY),z],[x,z===60?(732+laundryY):(728+laundryY),z]],[[x,z===60?(732+laundryY):(728+laundryY),z],[z===60?141:145,z===60?(732+laundryY):(728+laundryY),z]],[[z===60?141:145,z===60?(732+laundryY):(728+laundryY),z],[z===60?141:145,y,z]],[[z===60?141:145,y,z],[151,y,z]]])rod(a,b,1,1,m)
 }
+import {balkon} from '../balkon.js'
+const balkonSabit=new T.Group()
+root=balkonSabit
+balkon(rod,pipe,box,mat,chrome,steel)
 root=scene
 
 function finish(){boxTemplates.clear();
@@ -2375,4 +2379,4 @@ function pickLeaf(x,y){
 }
 window.qa={slidesY40,bathReturn,circuits,radiant,bindOrbit,around,placeDolly,serviceB,threeB:T,nightTrimB,screenMat,plantRoom,fixturesB,shellBlocks,legacyB,pickLeaf,devicesB,lidsB,keysB,furn,air,render,saveView(){let a=[x,y,yaw,pitch],b=top,c=orbit;return ()=>{[x,y,yaw,pitch]=a;view(b);if(c)around()}},wall,qaParts,qaModels,renderer:r,get orbit(){return orbit},turnView,dolly,scene,cam,roof,outside,reflectors,get ek(){return ekMeasure()},get stats9(){return {calls:r.info.render.calls,panels:branches.length,zones:circuits.map(c=>c.name),dpr:r.getPixelRatio(),spots}},get acEdges(){const b=new T.Box3().setFromObject(split,true);return [-b.max.x,-b.min.x]},get system(){return {heat:heat.visible,floor:radiant.visible,count:circuits.length,boiler:plantRoom.visible}},get heatBounds(){return branches.map(g=>new T.Box3().setFromObject(g,true).min.y)},lights,layers,stoolMeasure,focusPlan,northSeat,split,ortho,get acSize(){return new T.Box3().setFromObject(split,true).getSize(new T.Vector3()).toArray()},seams,hvac,get north(){let b=new T.Box3().setFromObject(northSeat,true);return {edge:-b.min.z,net:585+northDelta+b.min.z,park:585+northDelta-seatBox[3]}},eye:160,detay,tesis,showDetail,frames:0,zone,pins,jump,view,free,record,blocks,get state(){return {x,y,yaw,top,ready,calls:r.info.render.calls,tri:r.info.render.triangles}}}
 T.DefaultLoadingManager.onLoad=()=>dirty=true
-Promise.all(todo).then(()=>{finish();size();hour();if(!lite&&r.extensions.has("EXT_color_buffer_float"))localMetal();loop(performance.now());ready=true;if(onlyHeat)openHeat();$('#busy').hidden=true;setTimeout(()=>$('#info').hidden=true,4200)}).catch(e=>{$('#busy').textContent='Model açılamadı · '+e.message;console.error(e)})
+Promise.all(todo).then(()=>{finish();size();hour();if(!lite&&r.extensions.has("EXT_color_buffer_float"))localMetal();scene.add(balkonSabit);loop(performance.now());ready=true;if(onlyHeat)openHeat();$('#busy').hidden=true;setTimeout(()=>$('#info').hidden=true,4200)}).catch(e=>{$('#busy').textContent='Model açılamadı · '+e.message;console.error(e)})
