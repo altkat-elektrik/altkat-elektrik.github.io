@@ -685,7 +685,7 @@ g.computeVertexNormals();groupGeo(g,foliage[i%3])}}
 
 function glb(id,b,angle=0,m){todo.push(place(id,b,angle,m))}
 const lights={
- L0:['Genel',warm.clone(),[]],SP:['Spot',warm.clone(),[]],TVL:['TV arkası',warm.clone(),[]]}
+ L0:['Salon orta lamba',warm.clone(),[]],SP:['Spot',warm.clone(),[]],TVL:['TV arkası',warm.clone(),[]]}
 
 function lit(k,...a){let l=light(...a);l.userData.nominal=l.intensity;lights[k][2].push(l);return l}
 
@@ -1797,7 +1797,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 </style>`)
 function switches(open=true){
  dimmer.hidden=!open
- dimmer.innerHTML='<strong>Salon</strong> · D1 giriş yanı<br>'+Object.entries(lights).map(([k,[n,m,ls]])=>'<button data-light="'+k+'" aria-pressed="'+(ls[0].intensity>0)+'">'+n+'<span>'+((ls[0].intensity>0)?'Açık':'Kapalı')+'</span></button>').join('')+'<small>Genel ve spot +110 cm · TV arkası kumandada</small>'
+ dimmer.innerHTML='<strong>Salon</strong> · D1 giriş yanı<br>'+Object.entries(lights).map(([k,[n,m,ls]])=>'<button data-light="'+k+'" aria-pressed="'+(ls[0].intensity>0)+'">'+n+'<span>'+((ls[0].intensity>0)?'Açık':'Kapalı')+'</span></button>').join('')+'<small>Salon orta lamba ve spot +110 cm · TV LED +119 cm</small>'
 }
 switches(false)
 dimmer.onclick=e=>{let k=e.target.closest('[data-light]')?.dataset.light;if(!k)return
@@ -1979,7 +1979,7 @@ function showDetail(id){
 let startPick
 r.domElement.addEventListener('pointerdown',e=>startPick=[e.clientX,e.clientY])
 const targets=[
-['C03',70,130,797,808,52,155],['S02',0,8,210,646,176,240],['S02',65,128,0,20,0,256],['S02',0,9,911,1032,179,240],['S02',106,226,1226,1235,177,240],['S06',384,403,525,529,105,115],['G03',155,218,695,732,20,88],['H03',307,510,540,556,1,220],['H03',290,314,635,810,210,220],['B13',310,497.5,1220,1234,0,101],
+['C03',70,130,797,808,52,155],['S02',0,8,210,646,176,240],['S02',65,128,0,20,0,256],['S02',0,9,911,1032,179,240],['S02',106,226,1226,1235,177,240],['S06',356,394,525,529,105,115],['G03',155,218,695,732,20,88],['H03',307,510,540,556,1,220],['H03',290,314,635,810,210,220],['B13',310,497.5,1220,1234,0,101],
 ['M03',12,38,330,347,92,131],['M02',12,62,274,375,65,94],['M01',6,68,212,(620+northDelta),85,88.5],['M05',8,110,239,276,9,84],['M04',8,66,276,386,10,68],['M06',7,69,386,446,9,86],['M08',8,108,446,495,9,85],['M07',7,115,(620+northDelta),(679+northDelta),8,86],['M09',0,34,374,493,146,269],['M10',115,290,(585+northDelta),(679+northDelta),0,269],['M11',7,68,496,557,10,162],['M13',212,275,323,458,0,89],['M12',182,303,293,488,90,94],['M14',0,54,111.1,212.2,0,269],['M15',0,31,383,493,90,146],
 ['B02',404,497.5,1180,1208,214,223],['B03',309,497.5,1150,1235,-3,1],['B04',311.25,496,1234.9,1245.1,99.9,130.1],['B05',478.5,498.5,1151,1216,32,166],['B06',300.5,316,1052,1111,54,117],['B07',315.5,369.5,1063,1099,8,48],['B06',309,330,1052,1110,118,269],['B10',470,491,1072+lavY,1096+lavY,99,109],['B09',448,498,1045+lavY,1116+lavY,27,88],['B11',471,498,1045+lavY,1116+lavY,124,206],['B12',b12Left,498+bathX,963+bathY,1034+bathY,0,269],['B12',486,499,1128,1148,80,147],
 ['C01',0,31,701,741,115,190],['C03',7,130,747,807,17,181],['C04',0,8,746,791,-1.2,2],['C05',230,291,697,734,0,91],['C06',75,100,697,723,16,142],['C07',311,315,636,722,0,207],['S04',383.5,493.5,153,180,211,245],['S01',510,766,164,186,1,263],['S02',839,859,214,482.5,0,260],['S03',587,735,515,528,78,165],['S03',560,760,488,528,18,43],['H01',497,507,714,772,221.5,257.5],['E02',515,855,1153,1235,0,269],['E01',559,830,834,912,50,189],['J01',100,190,824,850,211,245],['J01',232,292,1034.08,1235,0,269],['A01',715,860,-47,134,0,96],['B01',372,497.5,1149,1150,0,208]]

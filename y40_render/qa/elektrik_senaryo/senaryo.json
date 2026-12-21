@@ -34,7 +34,7 @@
       "id": "02",
       "oda": "Salon",
       "tur": "Işık",
-      "ad": "Tavan",
+      "ad": "Salon orta lamba",
       "x": 658,
       "y": 345,
       "z": 269,
@@ -1680,38 +1680,35 @@
       "oda": "Salon",
       "tur": "Kumanda",
       "ad": "TV LED",
-      "x": 506,
+      "x": 606.5,
       "y": 528,
-      "z": 110,
+      "z": 119,
       "yuz": "M_G/a0",
       "durum": "taşındı",
       "eskiYer": {
-        "x": 398,
+        "x": 506,
         "y": 528,
         "z": 110,
-        "yuz": "D1/a0"
+        "yuz": "M_G/a0"
       },
-      "gerekce": "Gezi 1",
+      "gerekce": "118 yanında ayrı tekli",
       "devre": "AY1",
-      "hamZ": 118,
+      "hamZ": 127,
       "secenek": "AB",
-      "frame": "Hol kapısı · koltuk tarafı",
+      "frame": "TV arkası",
       "unit": 0,
       "tus": 1,
       "bag": {
         "tur": "kenar",
         "kenar1": {
-          "x": "Salon – hol.r1",
+          "x": null,
           "y": null,
           "z": null
         },
         "kayma": {
-          "x": 14,
+          "x": 606.5,
           "y": 528,
-          "z": 110
-        },
-        "kenar2": {
-          "x": null
+          "z": 119
         }
       }
     },
@@ -3227,7 +3224,7 @@
       "id": "200",
       "oda": "Salon",
       "tur": "Işık",
-      "ad": "Tavan içi LED",
+      "ad": "Tavan içi şerit LED",
       "x": 395,
       "y": 188,
       "z": 256,
@@ -3274,7 +3271,7 @@
       "id": "201",
       "oda": "Salon",
       "tur": "Işık",
-      "ad": "Tavan içi LED",
+      "ad": "Tavan içi şerit LED",
       "x": 825,
       "y": 188,
       "z": 256,
@@ -3321,7 +3318,7 @@
       "id": "202",
       "oda": "Salon",
       "tur": "Işık",
-      "ad": "Tavan içi LED",
+      "ad": "Tavan içi şerit LED",
       "x": 825,
       "y": 496,
       "z": 256,
@@ -3368,7 +3365,7 @@
       "id": "203",
       "oda": "Mutfak",
       "tur": "Işık",
-      "ad": "Tavan içi LED",
+      "ad": "Tavan içi şerit LED",
       "x": 36,
       "y": 365,
       "z": 256,
@@ -3415,7 +3412,7 @@
       "id": "204",
       "oda": "Mutfak",
       "tur": "Işık",
-      "ad": "Tavan içi LED",
+      "ad": "Tavan içi şerit LED",
       "x": 36,
       "y": 35,
       "z": 256,
@@ -3462,7 +3459,7 @@
       "id": "205",
       "oda": "Mutfak",
       "tur": "Işık",
-      "ad": "Tavan içi LED",
+      "ad": "Tavan içi şerit LED",
       "x": 334,
       "y": 35,
       "z": 256,
@@ -3509,7 +3506,7 @@
       "id": "206",
       "oda": "Hol",
       "tur": "Işık",
-      "ad": "Tavan içi LED",
+      "ad": "Tavan içi şerit LED",
       "x": 344.25,
       "y": 575.625,
       "z": 256,
@@ -3560,7 +3557,7 @@
       "id": "207",
       "oda": "Hol",
       "tur": "Işık",
-      "ad": "Tavan içi LED",
+      "ad": "Tavan içi şerit LED",
       "x": 466,
       "y": 575.625,
       "z": 256,
@@ -3610,7 +3607,7 @@
       "id": "208",
       "oda": "Hol",
       "tur": "Işık",
-      "ad": "Tavan içi LED",
+      "ad": "Tavan içi şerit LED",
       "x": 466,
       "y": 915.25,
       "z": 256,
@@ -3660,7 +3657,7 @@
       "id": "209",
       "oda": "Hol",
       "tur": "Işık",
-      "ad": "Tavan içi LED",
+      "ad": "Tavan içi şerit LED",
       "x": 344.25,
       "y": 915.25,
       "z": 256,
@@ -5351,7 +5348,7 @@
       "y": 679.5,
       "z": 110,
       "hamZ": 118,
-      "ad": "Tavan LED",
+      "ad": "Tavan içi şerit LED",
       "yuz": "M_D/a0",
       "gerekce": "Gezi 1",
       "frame": "Giriş",
@@ -5825,15 +5822,95 @@
       "id": "318",
       "oda": "Salon",
       "tur": "Kumanda",
-      "durum": "yeni",
+      "durum": "taşındı",
       "devre": null,
-      "x": 389,
+      "x": 374.8,
       "y": 527.375,
       "z": 110,
       "hamZ": 118,
-      "ad": "SPB",
+      "ad": "Spot B",
       "yuz": "D1/a0",
-      "gerekce": "Gezi 1",
+      "gerekce": "Kapıdan mutfağa tek beşli çerçeve",
+      "frame": "Hol kapısı · mutfak tarafı",
+      "unit": 2,
+      "tus": 3,
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": "Salon – hol.r0",
+          "y": "D1.a0",
+          "z": null
+        },
+        "kayma": {
+          "x": -28.2,
+          "y": -1.5,
+          "z": 110
+        },
+        "kenar2": {
+          "y": null,
+          "x": null
+        }
+      },
+      "eskiYer": {
+        "x": 389,
+        "y": 527.375,
+        "z": 110,
+        "yuz": "D1/a0"
+      }
+    },
+    {
+      "id": "319",
+      "oda": "Salon",
+      "tur": "Kumanda",
+      "durum": "taşındı",
+      "devre": null,
+      "x": 367.7,
+      "y": 527.375,
+      "z": 110,
+      "hamZ": 118,
+      "ad": "Tavan içi şerit LED",
+      "yuz": "D1/a0",
+      "gerekce": "Kapıdan mutfağa tek beşli çerçeve",
+      "frame": "Hol kapısı · mutfak tarafı",
+      "unit": 3,
+      "tus": 4,
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": "Salon – hol.r0",
+          "y": "D1.a0",
+          "z": null
+        },
+        "kayma": {
+          "x": -35.3,
+          "y": -1.5,
+          "z": 110
+        },
+        "kenar2": {
+          "y": null,
+          "x": null
+        }
+      },
+      "eskiYer": {
+        "x": 389,
+        "y": 527.375,
+        "z": 110,
+        "yuz": "D1/a0"
+      }
+    },
+    {
+      "id": "320",
+      "oda": "Salon",
+      "tur": "Kumanda",
+      "durum": "taşındı",
+      "devre": null,
+      "x": 389.0,
+      "y": 527.375,
+      "z": 110,
+      "hamZ": 118,
+      "ad": "Salon orta lamba",
+      "yuz": "D1/a0",
+      "gerekce": "Kapıdan mutfağa tek beşli çerçeve",
       "frame": "Hol kapısı · mutfak tarafı",
       "unit": 0,
       "tus": 1,
@@ -5845,140 +5922,7 @@
           "z": null
         },
         "kayma": {
-          "x": -14,
-          "y": -1.5,
-          "z": 110
-        },
-        "kenar2": {
-          "y": null,
-          "x": null
-        }
-      }
-    },
-    {
-      "id": "319",
-      "oda": "Salon",
-      "tur": "Kumanda",
-      "durum": "yeni",
-      "devre": null,
-      "x": 389,
-      "y": 527.375,
-      "z": 110,
-      "hamZ": 118,
-      "ad": "LED",
-      "yuz": "D1/a0",
-      "gerekce": "Gezi 1",
-      "frame": "Hol kapısı · mutfak tarafı",
-      "unit": 0,
-      "tus": 2,
-      "bag": {
-        "tur": "kenar",
-        "kenar1": {
-          "x": "Salon – hol.r0",
-          "y": "D1.a0",
-          "z": null
-        },
-        "kayma": {
-          "x": -14,
-          "y": -1.5,
-          "z": 110
-        },
-        "kenar2": {
-          "y": null,
-          "x": null
-        }
-      }
-    },
-    {
-      "id": "320",
-      "oda": "Salon",
-      "tur": "Kumanda",
-      "durum": "yeni",
-      "devre": null,
-      "x": 506,
-      "y": 528,
-      "z": 110,
-      "hamZ": 118,
-      "ad": "L0",
-      "yuz": "M_G/a0",
-      "gerekce": "Gezi 1",
-      "frame": "Hol kapısı · koltuk tarafı",
-      "unit": 0,
-      "tus": 2,
-      "bag": {
-        "tur": "kenar",
-        "kenar1": {
-          "x": "Salon – hol.r1",
-          "y": null,
-          "z": null
-        },
-        "kayma": {
-          "x": 14,
-          "y": 528,
-          "z": 110
-        },
-        "kenar2": {
-          "x": null
-        }
-      }
-    },
-    {
-      "id": "321",
-      "oda": "Salon",
-      "tur": "Kumanda",
-      "durum": "yeni",
-      "devre": null,
-      "x": 506,
-      "y": 528,
-      "z": 110,
-      "hamZ": 118,
-      "ad": "SPA",
-      "yuz": "M_G/a0",
-      "gerekce": "Gezi 1",
-      "frame": "Hol kapısı · koltuk tarafı",
-      "unit": 0,
-      "tus": 3,
-      "bag": {
-        "tur": "kenar",
-        "kenar1": {
-          "x": "Salon – hol.r1",
-          "y": null,
-          "z": null
-        },
-        "kayma": {
-          "x": 14,
-          "y": 528,
-          "z": 110
-        },
-        "kenar2": {
-          "x": null
-        }
-      }
-    },
-    {
-      "id": "322",
-      "oda": "Salon",
-      "tur": "Kumanda",
-      "durum": "taşındı",
-      "devre": null,
-      "x": 389,
-      "y": 527.375,
-      "z": 110,
-      "hamZ": 118,
-      "ad": "Mutfak orta ışığı",
-      "yuz": "D1/a0",
-      "gerekce": "Hol kapısı yanında üçüncü tuş",
-      "unit": 0,
-      "tus": 3,
-      "bag": {
-        "tur": "kenar",
-        "kenar1": {
-          "x": "Salon – hol.r0",
-          "y": "D1.a0",
-          "z": null
-        },
-        "kayma": {
-          "x": -14,
+          "x": -14.0,
           "y": -1.5,
           "z": 110
         },
@@ -5988,10 +5932,89 @@
         }
       },
       "eskiYer": {
-        "x": 292,
-        "y": 549.04,
+        "x": 506,
+        "y": 528,
         "z": 110,
-        "yuz": "D2/a0"
+        "yuz": "M_G/a0"
+      }
+    },
+    {
+      "id": "321",
+      "oda": "Salon",
+      "tur": "Kumanda",
+      "durum": "taşındı",
+      "devre": null,
+      "x": 381.9,
+      "y": 527.375,
+      "z": 110,
+      "hamZ": 118,
+      "ad": "Spot A",
+      "yuz": "D1/a0",
+      "gerekce": "Kapıdan mutfağa tek beşli çerçeve",
+      "frame": "Hol kapısı · mutfak tarafı",
+      "unit": 1,
+      "tus": 2,
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": "Salon – hol.r0",
+          "y": "D1.a0",
+          "z": null
+        },
+        "kayma": {
+          "x": -21.1,
+          "y": -1.5,
+          "z": 110
+        },
+        "kenar2": {
+          "y": null,
+          "x": null
+        }
+      },
+      "eskiYer": {
+        "x": 506,
+        "y": 528,
+        "z": 110,
+        "yuz": "M_G/a0"
+      }
+    },
+    {
+      "id": "322",
+      "oda": "Salon",
+      "tur": "Kumanda",
+      "durum": "taşındı",
+      "devre": null,
+      "x": 360.6,
+      "y": 527.375,
+      "z": 110,
+      "hamZ": 118,
+      "ad": "Mutfak orta ışığı",
+      "yuz": "D1/a0",
+      "gerekce": "Kapıdan mutfağa tek beşli çerçeve",
+      "unit": 4,
+      "tus": 5,
+      "bag": {
+        "tur": "kenar",
+        "kenar1": {
+          "x": "Salon – hol.r0",
+          "y": "D1.a0",
+          "z": null
+        },
+        "kayma": {
+          "x": -42.4,
+          "y": -1.5,
+          "z": 110
+        },
+        "kenar2": {
+          "y": null,
+          "x": null
+        }
+      },
+      "eskiYer": {
+        "x": 389,
+        "y": 527.375,
+        "z": 110,
+        "yuz": "D1/a0"
       },
       "frame": "Hol kapısı · mutfak tarafı"
     },
@@ -6311,7 +6334,7 @@
   "gruplar": [
     {
       "id": "L0",
-      "ad": "Salon orta ışığı",
+      "ad": "Salon orta lamba",
       "armaturler": [
         "02"
       ],
@@ -6400,7 +6423,7 @@
         "112"
       ],
       "tetik": "tus",
-      "ad": "Spotlar 1"
+      "ad": "Spot A"
     },
     {
       "id": "SPB",
@@ -6417,7 +6440,7 @@
         "30"
       ],
       "tetik": "tus",
-      "ad": "Spotlar 2"
+      "ad": "Spot B"
     },
     {
       "id": "H1",
@@ -6522,11 +6545,11 @@
         "205"
       ],
       "tetik": "tus",
-      "ad": "Tavan LED"
+      "ad": "Tavan içi şerit LED"
     },
     {
       "id": "HLED",
-      "ad": "Tavan LED",
+      "ad": "Tavan içi şerit LED",
       "armaturler": [
         "206",
         "207",
@@ -6610,7 +6633,7 @@
     },
     {
       "id": "67",
-      "cerceve": "Hol kapısı · koltuk tarafı",
+      "cerceve": "TV arkası",
       "tus": 1,
       "gruplar": [
         "TVL"
@@ -6798,7 +6821,7 @@
     {
       "id": "318",
       "cerceve": "Hol kapısı · mutfak tarafı",
-      "tus": 1,
+      "tus": 3,
       "gruplar": [
         "SPB"
       ],
@@ -6809,7 +6832,7 @@
     {
       "id": "319",
       "cerceve": "Hol kapısı · mutfak tarafı",
-      "tus": 2,
+      "tus": 4,
       "gruplar": [
         "LED"
       ],
@@ -6819,8 +6842,8 @@
     },
     {
       "id": "320",
-      "cerceve": "Hol kapısı · koltuk tarafı",
-      "tus": 2,
+      "cerceve": "Hol kapısı · mutfak tarafı",
+      "tus": 1,
       "gruplar": [
         "L0"
       ],
@@ -6830,8 +6853,8 @@
     },
     {
       "id": "321",
-      "cerceve": "Hol kapısı · koltuk tarafı",
-      "tus": 3,
+      "cerceve": "Hol kapısı · mutfak tarafı",
+      "tus": 2,
       "gruplar": [
         "SPA"
       ],
@@ -6842,7 +6865,7 @@
     {
       "id": "322",
       "cerceve": "Hol kapısı · mutfak tarafı",
-      "tus": 3,
+      "tus": 5,
       "gruplar": [
         "L1"
       ],

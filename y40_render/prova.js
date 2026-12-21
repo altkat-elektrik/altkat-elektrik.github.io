@@ -333,7 +333,7 @@ function totals(){
  count('Priz',n=>n.tur==='Priz');count('Priz çerçevesi',n=>n.tur==='Priz',false,true);count('Tuş',n=>keys[n.id]);count('Klima',n=>/klima/i.test(n.ad));count('Kombi',n=>n.tur==='Hat'&&/kombi/i.test(n.ad))
  count('Orta / tavan',n=>ceiling(n)&&!n.son&&!Object.values(S.spotSirasi).flat().includes(n.id))
  count('Spot',n=>Object.values(S.spotSirasi).flat().includes(n.id))
- for(let [title,re] of [['Okuma apliği',/^AP/],['Ayna',/^AY$/],['Şifonyer',/^SF$/],['Gece',/^(HG|CG)$/],['Tavan LED · m',/^(LED|HLED)$/],['TV LED · m',/^TVL$/],['Tezgâh · m',/^ALT$/],['Kahve · m',/^KLED$/],['Dolap içi · m',/^(CD|GD|ED|BD)$/]])count(title,n=>re.test(n.grup),title.includes('·'))
+ for(let [title,re] of [['Okuma apliği',/^AP/],['Ayna',/^AY$/],['Şifonyer',/^SF$/],['Gece',/^(HG|CG)$/],['Tavan içi şerit LED · m',/^(LED|HLED)$/],['TV LED · m',/^TVL$/],['Tezgâh · m',/^ALT$/],['Kahve · m',/^KLED$/],['Dolap içi · m',/^(CD|GD|ED|BD)$/]])count(title,n=>re.test(n.grup),title.includes('·'))
  return {room,cells}
  })
  window.sayim=log.join('\n')+'\n'
@@ -381,14 +381,14 @@ function label(n){
 let pulse=null,inside=false,popup=null,flashTimer;const localGroups=()=>S.gruplar.filter(g=>g.armaturler.some(id=>ns[id].oda===room))
 let numbers=false
 function source(n){
- return n.oda+' · '+({106:'şifonyer',62:'kahve dolabı',259:'lavabo yanı',261:'tezgâh sonu',67:'Hol kapısı · koltuk tarafı',88:'banyo kapısı',89:'banyo kapısı',274:'çamaşır kapısı',275:'çamaşır kapısı'}[n.id]||
+ return n.oda+' · '+({106:'şifonyer',62:'kahve dolabı',259:'lavabo yanı',261:'tezgâh sonu',67:'TV arkası',88:'banyo kapısı',89:'banyo kapısı',274:'çamaşır kapısı',275:'çamaşır kapısı'}[n.id]||
  (n.oda==='Ebeveyn'&&n.z<90?(n.x>700?'sağ yatak başı':'sol yatak başı'):n.oda==='Salon'&&n.y<200?'balkon kapısı':n.oda==='Çocuk'&&n.x<100?'yatak başı':n.oda==='Hol'?(n.y>750?'yatak odası yanı':n.y>650?'giriş':'salon yanı'):'kapı'))
 }
 const fold=(name,body)=>body?'<details><summary>'+name+'</summary>'+body+'</details>':''
 const controls=g=>S.anahtarlar.filter(t=>t.islev!=='kapat'&&t.gruplar.includes(g)).map(t=>ns[t.id])
 function grouped(){
 return '<main>'+frames.filter(publicFrame).filter(f=>(f.oda===room||room==='Mutfak'&&f.nodes.some(n=>n.id==='322'))&&f.nodes.some(n=>keys[n.id])).map(f=>{
- let list=f.nodes.filter(n=>keys[n.id]),n=list[0],title=({301:'Giriş kapısı yanı',259:'Tezgâh',62:'Kahve rafı',237:'Kapı yanı',82:'Kapı yanı',94:'Kapı yanı',96:'Kapı yanı',67:'Hol kapısı · koltuk tarafı'})[n.id]||n.frame||'Kapı yanı'
+ let list=f.nodes.filter(n=>keys[n.id]),n=list[0],title=({301:'Giriş kapısı yanı',259:'Tezgâh',62:'Kahve rafı',237:'Kapı yanı',82:'Kapı yanı',94:'Kapı yanı',96:'Kapı yanı',67:'TV arkası'})[n.id]||n.frame||'Kapı yanı'
  return '<section class="plate"><header>'+title+'<button aria-label="Yakından bak" data-act="near:'+n.id+'">'+glyph('target')+'</button></header><div>'+f.nodes.map(t=>keys[t.id]?'<label for="switch'+t.id+'" class="'+(on(t)?'on':'')+'">'+(on(t)?'●':'○')+'</label>':'<b>• •</b>').join('')+'</div><footer><span class="isimler">'+list.map(t=>button('<i></i>'+label(t),'key:'+t.id,on(t)?'yanik':'').replace('<button ','<button id="switch'+t.id+'" ')).join('')+'</span><small>'+vertical(n)+'</small></footer>'+(list.some(t=>t.id==='310')&&state.L4?'<small style="display:block;line-height:1.6">310 · Orta<br>07 · Tavan<br>40 · '+label(ns['40'])+(ns['41']?'<br>41 · '+label(ns['41']):'')+'</small>':'')+'</section>'
 }).join('')+'</main>'
 }
@@ -416,7 +416,7 @@ function closeUp(n,ms=700){
 }
 function tour(){
  let list=localGroups().filter(g=>g.tetik!=='kapak')
- let steps=[/orta ışığı|tavan ışığı|Makine|Sol lamba/,/^Spotlar 1/,/^Spotlar 2/,/^Spot/,/Tavan LED/].map(re=>list.filter(g=>re.test(g.ad))).filter(l=>l.length)
+ let steps=[/orta lamba|orta ışığı|tavan ışığı|Makine|Sol lamba/,/^(Spotlar 1|Spot A)/,/^(Spotlar 2|Spot B)/,/^Spot/,/Tavan içi şerit LED/].map(re=>list.filter(g=>re.test(g.ad))).filter(l=>l.length)
  if(!steps.length||steps.at(-1).length!==list.length)steps.push(list)
  steps.push([])
  if(loopRoom!==room)stepIndex=-1
